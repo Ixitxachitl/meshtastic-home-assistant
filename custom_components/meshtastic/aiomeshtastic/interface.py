@@ -6,19 +6,23 @@
 
 import asyncio
 import contextlib
-import datetime
+import datetime as dt
 import enum
 import functools
 import itertools
 import random
+import time
+import zoneinfo
 from collections import defaultdict, deque
-from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, MutableMapping
+from collections.abc import AsyncIterator, Awaitable, Callable, Coroutine, Mapping, MutableMapping
 from dataclasses import dataclass
+from importlib import resources
 from pathlib import Path
 from types import MappingProxyType, TracebackType
 from typing import (
     Any,
     Self,
+    cast,
 )
 
 from homeassistant.util.ssl import get_default_context
@@ -30,9 +34,10 @@ try:
     _has_aiomqtt = True
 except ImportError:
     _has_aiomqtt = False
-import google
+from google.protobuf import json_format
 from google.protobuf.message import Message
 
+from .admin import changes_gateway, gateway_admin
 from .connection import (
     ClientApiConnection,
     ClientApiConnectionPacketStreamListener,
@@ -53,6 +58,42 @@ from .protobuf import (
     telemetry_pb2,
 )
 from .protobuf.mesh_pb2 import MeshPacket
+
+# nanopb limits on MqttClientProxyMessage (mesh.options); firmware cannot decode anything larger.
+# A string's max_size counts its terminating NUL, so the 60 byte topic field holds 59 bytes of text.
+_MQTT_PROXY_TOPIC_MAX_SIZE = 59
+_MQTT_PROXY_DATA_MAX_SIZE = 435
+
+# broker messages waiting for the radio; a slow link (Bluetooth) drops the excess instead of growing without bound
+_MQTT_MAX_QUEUED_INCOMING_MESSAGES = 100
+_MQTT_MAX_PORT = 65535
+
+
+def _fits_mqtt_proxy_message(message: "aiomqtt.Message") -> bool:
+    """Return whether the radio can take a broker message as a ``MqttClientProxyMessage``."""
+    payload = message.payload
+    return (
+        isinstance(payload, bytes | bytearray)
+        and 0 < len(payload) <= _MQTT_PROXY_DATA_MAX_SIZE
+        and len(message.topic.value.encode("utf-8")) <= _MQTT_PROXY_TOPIC_MAX_SIZE
+    )
+
+
+class _MqttDownlinkQueue(asyncio.Queue):
+    """
+    aiomqtt's incoming queue, refusing messages the radio cannot take.
+
+    Filtering on the way in means they never hold memory or a place in the bounded queue, so a burst
+    of them cannot crowd out a downlink that fits.
+    """
+
+    def put_nowait(self, item: "aiomqtt.Message") -> None:
+        if _fits_mqtt_proxy_message(item):
+            super().put_nowait(item)
+
+
+# preset names firmware does not derive by title-casing the enum (DisplayFormatters::getModemPresetDisplayName)
+_MQTT_PRESET_CHANNEL_IDS = {"LONG_MODERATE": "LongMod"}
 
 
 class MeshInterfaceError(MeshtasticError):
@@ -77,7 +118,7 @@ class MeshNode:
 
 @dataclass
 class MeshChannel:
-    index: int
+    index: int | None
     name: str
 
 
@@ -91,7 +132,7 @@ def process_while_running(f):  # noqa: ANN001, ANN201
             except asyncio.CancelledError:
                 self._logger.debug("Processing while running, aborting, function: %s", f.__name__)
                 raise
-            except:  # noqa: E722
+            except Exception:
                 self._logger.debug(
                     "Processing while running failed, restarting soon, function: %s", f.__name__, exc_info=True
                 )
@@ -113,6 +154,49 @@ class TelemetryType(enum.StrEnum):
     AIR_QUALITY_METRICS = "air_quality_metrics"
 
 
+class ConnectionState(enum.StrEnum):
+    CONNECTED = "connected"
+    RECONNECTING = "reconnecting"
+    # still retrying, but the fast backoff ladder is exhausted
+    FAILED = "failed"
+
+
+# firmware restarts this long after a commit, a reset or a setting that needs it
+_RESTART_DELAY_S = 7.0
+# a TCP gateway sends nothing when it restarts, so its connection is checked this long after it should have
+_RESTART_PROBE_GRACE_S = 5.0
+_RESTART_PROBE_TIMEOUT_S = 15.0
+# a stream transport can take a while to re-enumerate after the radio reboots; retry its restart with this backoff
+_REBOOT_RESTART_RETRY_S = 2.0
+_REBOOT_RESTART_RETRY_MAX_S = 30.0
+_REBOOT_CONFIG_TIMEOUT_S = 60.0
+
+
+# admin that restarts the radio after its own delay, and the firmware timer each sets: a negative delay cancels it
+def posix_tz_string(zone: str) -> str | None:
+    """Return the POSIX TZ string a TZif file carries as its last line, which is what the firmware's tzdef takes."""
+    try:
+        zoneinfo.ZoneInfo(zone)  # rejects a name that is not a zone, a path among them
+        data = _read_tzif(zone)
+        if not data.startswith(b"TZif") or not data.endswith(b"\n"):
+            return None
+        footer = data[:-1].rsplit(b"\n", 1)[-1].decode("ascii")
+    except Exception:  # noqa: BLE001
+        return None
+    return footer if footer.isprintable() and footer else None
+
+
+def _read_tzif(zone: str) -> bytes:
+    for root in zoneinfo.TZPATH:
+        file = Path(root) / zone
+        if file.is_file():
+            return file.read_bytes()
+    return resources.files("tzdata.zoneinfo").joinpath(*zone.split("/")).read_bytes()
+
+
+_RESTART_TIMERS = {"reboot_seconds": "reboot", "reboot_ota_seconds": "reboot", "shutdown_seconds": "shutdown"}
+
+
 class MeshInterface:
     PKC_CHANNEL_INDEX = 8
 
@@ -126,15 +210,18 @@ class MeshInterface:
         debug_out: bool = False,
         no_proto: bool = False,
         no_nodes: bool = False,
-        heartbeat_interval: datetime.timedelta | None = None,
-        acknowledgement_timeout: datetime.timedelta | None = None,
-        response_timeout: datetime.timedelta | None = None,
+        heartbeat_interval: dt.timedelta | None = None,
+        acknowledgement_timeout: dt.timedelta | None = None,
+        response_timeout: dt.timedelta | None = None,
         enable_mqtt_proxy: bool = True,
     ) -> None:
+        """Initialize radio state, packet listeners, and optional MQTT proxy lifecycle state."""
         self._logger = LOGGER.getChild(self.__class__.__name__)
         self._connection = connection
         self._is_running = asyncio.Event()
         self._is_stopped = asyncio.Event()
+        self._reboot_restart: asyncio.Task | None = None
+        self._stop_requested = False
 
         self.debug_out = debug_out
         self.no_nodes = no_nodes
@@ -162,14 +249,21 @@ class MeshInterface:
         self._background_tasks: set[asyncio.Task] = set()
 
         self._reconnect_lock = asyncio.Lock()
-        self._reconnect_done = asyncio.Event()
         self._listen_lock = asyncio.Lock()
 
         self._packet_stream_listeners: list[ClientApiConnectionPacketStreamListener] = []
-        self._app_listeners: dict[portnums_pb2.PortNum, list[Callable[[MeshNode, Packet], Awaitable[None]]]] = (
-            defaultdict(list)
-        )
-        self._previous_reconnects = deque(maxlen=10)
+        self._app_listeners: dict[
+            portnums_pb2.PortNum.ValueType, list[Callable[[MeshNode, Packet], Awaitable[None]]]
+        ] = defaultdict(list)
+        self._previous_reconnects: deque[dt.datetime] = deque(maxlen=10)
+        self._connection_state = ConnectionState.CONNECTED
+        self._connection_state_listeners: list[Callable[[ConnectionState], None]] = []
+
+        # every client's admin writes reach the radio, so restarts are watched here
+        self._restart_probe: asyncio.Task | None = None
+        # when to check the connection, and the firmware timer that restart is on, if any
+        self._restart_checks: list[tuple[float, str | None]] = []
+        self._restart_checks_changed = asyncio.Event()
 
         # MQTT client for persistent connection
         self._mqtt_proxy_enabled = enable_mqtt_proxy
@@ -180,13 +274,15 @@ class MeshInterface:
         if self._mqtt_proxy_enabled:
             self._mqtt_client: aiomqtt.Client | None = None
             self._mqtt_connected = False
+            self._mqtt_config_changed = asyncio.Event()
             self._mqtt_connection_task: asyncio.Task | None = None
-            self._mqtt_config: dict[str, str] | None = None
+            self._mqtt_config: dict[str, Any] | None = None
 
     def add_packet_app_listener(
         self,
-        packet_type: portnums_pb2.PortNum,
-        callback: Callable[[MeshNode, Message | Packet | dict], Awaitable[None]],
+        packet_type: portnums_pb2.PortNum.ValueType,
+        # the payload is a Packet, a dict or the decoded message, as the as_packet / as_dict flags select
+        callback: Callable[[MeshNode, Any], Awaitable[None]],
         *,
         as_dict: bool = False,
         as_packet: bool = False,
@@ -197,7 +293,7 @@ class MeshInterface:
 
         async def wrapper(node: MeshNode, source: Packet) -> None:
             if as_dict:
-                await callback(node, google.protobuf.json_format.MessageToDict(source.app_payload))
+                await callback(node, json_format.MessageToDict(source.app_payload))
             elif as_packet:
                 await callback(node, source)
             else:
@@ -205,6 +301,30 @@ class MeshInterface:
 
         self._app_listeners[packet_type].append(wrapper)
         return lambda: self._app_listeners[packet_type].remove(wrapper)
+
+    @property
+    def connection_state(self) -> ConnectionState:
+        return self._connection_state
+
+    def add_connection_state_listener(self, listener: Callable[[ConnectionState], None]) -> Callable[[], None]:
+        """Call listener on every change of the connection state; returns the remover."""
+        self._connection_state_listeners.append(listener)
+
+        def remove() -> None:
+            with contextlib.suppress(ValueError):
+                self._connection_state_listeners.remove(listener)
+
+        return remove
+
+    def _set_connection_state(self, state: ConnectionState) -> None:
+        if state == self._connection_state:
+            return
+        self._connection_state = state
+        for listener in list(self._connection_state_listeners):
+            try:
+                listener(state)
+            except Exception:
+                self._logger.exception("Connection state listener failed")
 
     def nodes(self) -> Mapping[int, Mapping[str, Any]]:
         return MappingProxyType(self._node_database)
@@ -221,6 +341,12 @@ class MeshInterface:
             return node
 
         return MappingProxyType(node)
+
+    def connected_node_info(self) -> mesh_pb2.MyNodeInfo | None:
+        if not self._connected_node_ready.is_set():
+            return None
+
+        return self._connected_node_info
 
     def connected_node_metadata(self) -> mesh_pb2.DeviceMetadata | None:
         if not self._connected_node_ready.is_set():
@@ -251,6 +377,7 @@ class MeshInterface:
         short_name: str | None = None,
         long_name: str | None = None,
     ) -> MeshNode | None:
+        """Find a node by number or available user fields, synthesizing a missing user ID."""
         if node_id is None and user_id is None and short_name is None and long_name is None:
             msg = "Most provide node_id, user_id, short_name or long_name"
             raise ValueError(msg)
@@ -260,12 +387,13 @@ class MeshInterface:
         else:
 
             def matches(node_info: Mapping[str, Any]) -> bool:
-                if user_id is not None and node_info["user"]["id"] == user_id:
+                """Match only available user metadata against the requested identifiers."""
+                if user_id is not None and node_info.get("user", {}).get("id") == user_id:
                     return True
-                if short_name is not None and node_info["user"]["shortName"] == short_name:
+                if short_name is not None and node_info.get("user", {}).get("shortName", "") == short_name:
                     return True
 
-                return bool(long_name is not None and node_info["user"]["longName"] == long_name)
+                return bool(long_name is not None and node_info.get("user", {}).get("longName", "") == long_name)
 
             node_info = next((node_info for node_info in self._node_database.values() if matches(node_info)), None)
 
@@ -274,9 +402,9 @@ class MeshInterface:
 
         return MeshNode(
             id=node_info["num"],
-            user_id=node_info["user"]["id"],
-            short_name=node_info["user"]["shortName"],
-            long_name=node_info["user"]["longName"],
+            user_id=node_info.get("user", {}).get("id") or f"!{node_info['num']:08x}",
+            short_name=node_info.get("user", {}).get("shortName", ""),
+            long_name=node_info.get("user", {}).get("longName", ""),
         )
 
     def find_channel(self, index: int | None = None, name: str | None = None) -> MeshChannel | None:
@@ -287,8 +415,10 @@ class MeshInterface:
         if self._connected_node_info is None:
             return None
 
+        assert self._connected_node_channels is not None  # noqa: S101  # len() below would raise on None
+        channel: channel_pb2.Channel | None
         if index is not None:
-            if len(self._connected_node_channels) < index:
+            if len(self._connected_node_channels) <= index:
                 return None
 
             channel = self._connected_node_channels[index]
@@ -321,6 +451,7 @@ class MeshInterface:
         await self.stop()
 
     async def start(self) -> None:
+        self._connection.on_write = self._on_write
         await self._connection.connect()
         self._is_running.set()
         self._is_stopped.clear()
@@ -340,14 +471,35 @@ class MeshInterface:
             self._add_background_task(self._init_mqtt_client(), name="init-mqtt-client")
 
     async def stop(self) -> None:
-        if not self._is_running.is_set():
+        # stays authoritative until the teardown is done: no reboot restart may open the transport meanwhile
+        self._stop_requested = True
+        try:
+            await self._stop(close_packet_streams=True)
+        finally:
+            self._stop_requested = False
+
+    async def _stop(self, *, close_packet_streams: bool) -> None:
+        # before the guard: a restart that failed leaves the interface stopped with subscribers still open
+        cancelled_restart = False
+        if close_packet_streams:
+            # a stop that is asked for ends a restart still retrying after a reboot, which the guard below would miss
+            restart, self._reboot_restart = self._reboot_restart, None
+            if restart is not None and restart is not asyncio.current_task() and not restart.done():
+                await self._cancel_task(restart)
+                cancelled_restart = True
+            await self._close_packet_streams()
+
+        # a cancelled restart may have cleared the running flag before it released the transport, so tear down anyway
+        if not self._is_running.is_set() and not cancelled_restart:
             return
 
         self._is_running.clear()
         self._connected_node_ready.clear()
         self._is_stopped.set()
 
-        await self._close_packet_streams()
+        # the reboot handler calls stop() from a background task; cancelling it here would skip the start() after
+        self._background_tasks.discard(asyncio.current_task())
+
         await self._cancel_processing_tasks()
         await self._cancel_background_tasks()
 
@@ -357,7 +509,12 @@ class MeshInterface:
 
         with contextlib.suppress(Exception):
             await self._connection.send_disconnect()
-        await self._connection.disconnect()
+        if cancelled_restart:
+            # the restart may not have connected at all, so a failing disconnect is expected here
+            with contextlib.suppress(Exception):
+                await self._connection.disconnect()
+        else:
+            await self._connection.disconnect()
 
     async def _close_packet_streams(self) -> None:
         if not self._packet_stream_listeners:
@@ -401,15 +558,16 @@ class MeshInterface:
         return self._connected_node_ready.is_set()
 
     async def _init_mqtt_client(self) -> None:
-        """Initialize the MQTT client if MQTT is enabled in the module config."""
+        """Start the manager even if MQTT is initially disabled on the radio."""
         if not await self.connected_node_ready():
-            self._logger.debug("Node not ready, not initializing MQTT client")
             return
+        self._mqtt_connection_task = self._add_background_task(self._maintain_mqtt_connection(), name="mqtt-connection")
 
+    def _read_mqtt_connection_config(self) -> dict[str, Any] | None:
+        """Read the current broker settings without losing the bounded incoming queue."""
         mqtt_config = self._connected_node_module_config.mqtt
         if not mqtt_config.enabled or not mqtt_config.proxy_to_client_enabled:
-            self._logger.debug("MQTT not enabled in module config, not initializing client")
-            return
+            return None
 
         # Get MQTT configuration
         broker = mqtt_config.address or "mqtt.meshtastic.org"
@@ -420,31 +578,40 @@ class MeshInterface:
         # Parse broker address
         hostname = broker.split(":", 1)[0]
         default_port = 8883 if use_tls else 1883
-        port = int(broker.split(":", 1)[1]) if ":" in broker else default_port
+        port_text = broker.split(":", 1)[1] if ":" in broker else str(default_port)
+        if not port_text.isdecimal() or not hostname or not 1 <= int(port_text) <= _MQTT_MAX_PORT:
+            msg = "Invalid MQTT broker address or port"
+            raise ValueError(msg)
+        port = int(port_text)
 
         # Get node ID for client identifier
+        assert self._connected_node_info is not None  # noqa: S101  # dereferenced on the next line
         node_id = self._connected_node_info.my_node_num
         client_id = f"!{node_id:08x}"
 
         self._logger.info("Initializing MQTT client")
 
         # Create MQTT client configuration
-        self._mqtt_config = {
+        return {
             "hostname": hostname,
             "port": port,
             "username": username or None,
             "password": password or None,
             "tls_context": get_default_context() if use_tls else None,
             "identifier": client_id,
+            "max_queued_incoming_messages": _MQTT_MAX_QUEUED_INCOMING_MESSAGES,
+            "queue_type": _MqttDownlinkQueue,
         }
 
-        # Start connection task
-        self._mqtt_connection_task = self._add_background_task(self._maintain_mqtt_connection(), name="mqtt-connection")
-
     async def _maintain_mqtt_connection(self) -> None:
-        """Maintains the MQTT connection and handles reconnections."""
-        while self.is_running:
+        """Maintains the MQTT connection, forwards downlink to the radio and handles reconnections."""
+        while self.is_running and not self._is_stopped.is_set():
             try:
+                self._mqtt_config_changed.clear()
+                self._mqtt_config = self._read_mqtt_connection_config()
+                if self._mqtt_config is None:
+                    await self._wait_for_mqtt_config_change()
+                    continue
                 self._logger.debug("Connecting to MQTT broker")
 
                 self._mqtt_client = aiomqtt.Client(**self._mqtt_config)
@@ -454,15 +621,17 @@ class MeshInterface:
                     self._mqtt_connected = True
                     self._logger.debug("Connected to MQTT broker")
 
-                    # Wait until the interface is stopped
-                    await self._is_stopped.wait()
+                    await self._subscribe_to_downlink_topics()
+                    await self._forward_mqtt_downlink_until_stopped()
 
-                # Interface stopped, don't reconnect
-                break
-            except MqttError as e:
+                if self._is_stopped.is_set():
+                    break
+                continue
+            except (MqttError, ValueError) as e:
                 self._logger.warning("Meshtastic MQTT proxy connection error: %s", e)
             finally:
                 self._mqtt_connected = False
+                self._mqtt_client = None
                 self._logger.debug("MQTT connection closed")
 
             # Wait before attempting to reconnect
@@ -471,6 +640,113 @@ class MeshInterface:
                 await asyncio.sleep(5)
             except asyncio.CancelledError:
                 break
+
+    def channel_id(self, channel: channel_pb2.Channel) -> str:
+        """
+        Return the channel id firmware uses in MQTT topics (``Channels::getGlobalId``).
+
+        An unnamed channel is named after the modem preset, or "Custom" when no preset is used.
+        """
+        if channel.settings.name:
+            return channel.settings.name
+        lora = self._connected_node_local_config.lora
+        if not lora.use_preset:
+            return "Custom"
+        try:
+            preset = config_pb2.Config.LoRaConfig.ModemPreset.Name(lora.modem_preset)
+        except ValueError:
+            return "Invalid"
+        return _MQTT_PRESET_CHANNEL_IDS.get(preset) or "".join(part.capitalize() for part in preset.split("_"))
+
+    def _mqtt_downlink_topics(self) -> list[str]:
+        """
+        Return the topics firmware subscribes to itself when it reaches the broker directly.
+
+        Mirrors ``MQTT::sendSubscriptions``: one topic per channel with downlink enabled, plus the
+        PKI topic when any channel has downlink. In client proxy mode firmware subscribes to nothing,
+        so the client has to.
+        """
+        root = self._connected_node_module_config.mqtt.root or "msh"
+        channel_ids = dict.fromkeys(
+            self.channel_id(channel)
+            for channel in self._connected_node_channels or []
+            if channel.role != channel_pb2.Channel.Role.DISABLED and channel.settings.downlink_enabled
+        )
+        if not channel_ids:
+            return []
+        return [f"{root}/2/e/{channel_id}/+" for channel_id in channel_ids] + [f"{root}/2/e/PKI/+"]
+
+    async def _subscribe_to_downlink_topics(self) -> None:
+        for topic in self._mqtt_downlink_topics():
+            self._logger.debug("Subscribing to MQTT topic %s", topic)
+            try:
+                assert self._mqtt_client is not None  # noqa: S101  # dereferenced on the next line
+                await self._mqtt_client.subscribe(topic, qos=1)
+            except ValueError:
+                # a channel name holding "+" or "#" makes an invalid filter; skip it, keep the connection
+                self._logger.warning("Not subscribing to invalid MQTT topic filter %s", topic)
+
+    async def _wait_for_mqtt_config_change(self) -> None:
+        """Wait while disabled, waking on a configuration update or shutdown."""
+        changed = asyncio.create_task(self._mqtt_config_changed.wait())
+        stopped = asyncio.create_task(self._is_stopped.wait())
+        try:
+            await asyncio.wait({changed, stopped}, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            for task in (changed, stopped):
+                task.cancel()
+            await asyncio.gather(changed, stopped, return_exceptions=True)
+
+    async def _forward_mqtt_downlink_until_stopped(self) -> None:
+        """Forward until shutdown, configuration change, or broker disconnection."""
+        forward_task = asyncio.create_task(self._forward_mqtt_downlink())
+        changed_task = asyncio.create_task(self._mqtt_config_changed.wait())
+        stopped_task = asyncio.create_task(self._is_stopped.wait())
+        tasks = {forward_task, changed_task, stopped_task}
+        try:
+            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            if self._is_stopped.is_set() or self._mqtt_config_changed.is_set():
+                return
+            if forward_task in done:
+                forward_task.result()
+                msg = "MQTT message stream ended"
+                raise MqttError(msg)
+        finally:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def _forward_mqtt_downlink(self) -> None:
+        assert self._mqtt_client is not None  # noqa: S101  # dereferenced on the next line
+        async for message in self._mqtt_client.messages:
+            await self._forward_mqtt_message_to_radio(message)
+
+    async def _forward_mqtt_message_to_radio(self, message: "aiomqtt.Message") -> None:
+        """
+        Hand a broker message to the radio as a ``MqttClientProxyMessage``.
+
+        Firmware decides what to do with it: it drops envelopes for channels without downlink enabled
+        and turns our own gateway's packets into implicit ACKs, so nothing is filtered here beyond what
+        the protobuf can carry.
+        """
+        topic = message.topic.value
+        payload = message.payload
+        if not _fits_mqtt_proxy_message(message):
+            self._logger.debug("Ignoring MQTT message the radio cannot take on %s", topic)
+            return
+
+        to_radio = mesh_pb2.ToRadio(
+            mqttClientProxyMessage=mesh_pb2.MqttClientProxyMessage(
+                topic=topic, data=bytes(payload), retained=message.retain
+            )
+        )
+        try:
+            sent = await self._connection.send_packet(to_radio)
+        except Exception:
+            self._logger.exception("Error forwarding MQTT message to radio")
+            return
+        if not sent:
+            self._logger.warning("Radio did not accept MQTT message on %s", topic)
 
     async def _handle_mqtt_client_proxy_message(self, message: mesh_pb2.MqttClientProxyMessage) -> None:
         """
@@ -516,38 +792,93 @@ class MeshInterface:
     async def _heartbeat_loop(self) -> None:
         while True:
             await asyncio.sleep(self._heartbeat_interval_s)
-            try:
-                if self._reconnect_lock.locked():
-                    self._logger.debug("Skipping heartbeat during reconnect")
-                    continue
-                self._logger.debug("Sending heartbeat")
-                if self._connected_node_ready.is_set():
-                    # perform request with an actual response from node, self._connection.send_heartbeat() does not
-                    # reliably work to detect broken connections as there is no response
-                    await self.request_connection_status()
-                else:
-                    # use as fallback when we did not succeed to connect, and we don't have a node id
-                    await self._connection.send_heartbeat()
-            except Exception:  # noqa: BLE001
-                self._logger.info("Heartbeat failed, reconnecting", exc_info=True)
-                await self._reconnect_while_running(force=True)
+            await self._check_connection("Heartbeat")
+
+    async def _check_connection(self, kind: str, timeout: float = UNDEFINED) -> None:  # noqa: ASYNC109
+        if self._reconnect_lock.locked():
+            self._logger.debug("Skipping %s during reconnect", kind.lower())
+            return
+        try:
+            self._logger.debug("Sending %s", kind.lower())
+            if self._connected_node_ready.is_set():
+                # perform request with an actual response from node, self._connection.send_heartbeat() does not
+                # reliably work to detect broken connections as there is no response
+                await self.request_connection_status(timeout=timeout)
             else:
-                self._logger.debug("Heartbeat success")
+                # use as fallback when we did not succeed to connect, and we don't have a node id
+                await self._connection.send_heartbeat()
+        except Exception:
+            self._logger.info("%s failed, reconnecting", kind, exc_info=True)
+            await self._reconnect_while_running(force=True)
+        else:
+            self._logger.debug("%s success", kind)
 
-    async def _process_connected_node_packets(self, packet: mesh_pb2.FromRadio) -> None:
+    def _on_write(self, to_radio: mesh_pb2.ToRadio) -> None:
+        if not self._is_running.is_set() or self._connected_node_info is None:
+            return  # a send finishing during stop(), whose tasks are already cancelled, or no gateway yet
+        admin = gateway_admin(to_radio, self._connected_node_info.my_node_num)
+        if admin is not None and changes_gateway(admin):
+            # an admin write to the gateway, from Home Assistant or any client, may make the radio restart
+            variant = admin.WhichOneof("payload_variant")
+            self._schedule_restart_check(variant, getattr(admin, variant) if variant in _RESTART_TIMERS else None)
+
+    def _schedule_restart_check(self, variant: str | None, seconds: int | None) -> None:
+        # whether a write restarts the radio is the firmware's decision, so every one is followed by a check
+        timer = _RESTART_TIMERS.get(variant or "")
+        if seconds is not None and seconds < 0:
+            self._restart_checks = [check for check in self._restart_checks if check[1] != timer]
+        else:
+            # a later write's check covers every earlier one on the same timer due before it, so a burst is checked
+            # once; one on another timer stays, as cancelling this one must not cancel it
+            due = time.monotonic() + (_RESTART_DELAY_S if seconds is None else seconds) + _RESTART_PROBE_GRACE_S
+            self._restart_checks = [check for check in self._restart_checks if check[1] != timer or check[0] > due] + [
+                (due, timer)
+            ]
+        self._restart_checks_changed.set()
+        if self._restart_checks and (self._restart_probe is None or self._restart_probe.done()):
+            self._restart_probe = self._add_background_task(self._probe_restart(), name="restart-probe")
+
+    async def _probe_restart(self) -> None:
+        # writes add and replace checks while this waits or checks, so the list is read again each time
+        while self._restart_checks:
+            wait = min(due for due, _ in self._restart_checks) - time.monotonic()
+            if wait > 0:
+                self._restart_checks_changed.clear()
+                with contextlib.suppress(TimeoutError):
+                    await asyncio.wait_for(self._restart_checks_changed.wait(), wait)
+                continue
+            now = time.monotonic()
+            self._restart_checks = [check for check in self._restart_checks if check[0] > now]
+            await self._check_connection("Restart check", _RESTART_PROBE_TIMEOUT_S)
+
+    async def _process_connected_node_packets(self, packet: mesh_pb2.FromRadio) -> None:  # noqa: PLR0912
+        """Apply radio state updates and signal MQTT refreshes after channel changes."""
         if packet.HasField("rebooted") and packet.rebooted:
-
-            async def reconnect() -> None:
-                await self.stop()
-                await self.start()
-
-            self._add_background_task(reconnect(), name="reconnect")
+            if not self._stop_requested and (self._reboot_restart is None or self._reboot_restart.done()):
+                self._reboot_restart = self._add_background_task(self._restart_after_reboot(), name="reconnect")
         elif packet.HasField("my_info"):
             self._connected_node_info = packet.my_info
         elif packet.HasField("metadata"):
             self._connected_node_metadata = packet.metadata
         elif packet.HasField("channel"):
-            self._connected_node_channels.append(packet.channel)
+            # replace by index: a bootstrap requested by another party (e.g. a TCP proxy client) resends all channels
+            channels = self._connected_node_channels
+            if channels is None:
+                channels = self._connected_node_channels = []
+            # Other packet listeners receive the same FromRadio; don't retain their mutable submessage.
+            channel = channel_pb2.Channel()
+            channel.CopyFrom(packet.channel)
+            for i, existing in enumerate(channels):
+                if existing.index == channel.index:
+                    changed = existing != channel
+                    channels[i] = channel
+                    break
+            else:
+                changed = True
+                channels.append(channel)
+                channels.sort(key=lambda c: c.index)
+            if changed and self._mqtt_proxy_enabled:
+                self._mqtt_config_changed.set()
         elif packet.HasField("queueStatus"):
             self._connected_node_queue_status = packet.queueStatus
         elif packet.HasField("log_record"):
@@ -560,6 +891,7 @@ class MeshInterface:
             await self._handle_mqtt_client_proxy_message(packet.mqttClientProxyMessage)
 
     def _process_connected_node_config(self, config: config_pb2.Config) -> None:
+        """Merge local configuration fields and refresh MQTT topics after LoRa updates."""
         if config.HasField("device"):
             self._connected_node_local_config.device.CopyFrom(config.device)
         if config.HasField("position"):
@@ -571,15 +903,28 @@ class MeshInterface:
         if config.HasField("display"):
             self._connected_node_local_config.display.CopyFrom(config.display)
         if config.HasField("lora"):
+            changed = (
+                not self._connected_node_local_config.HasField("lora")
+                or self._connected_node_local_config.lora != config.lora
+            )
             self._connected_node_local_config.lora.CopyFrom(config.lora)
+            if changed and self._mqtt_proxy_enabled:
+                self._mqtt_config_changed.set()
         if config.HasField("bluetooth"):
             self._connected_node_local_config.bluetooth.CopyFrom(config.bluetooth)
         if config.HasField("security"):
             self._connected_node_local_config.security.CopyFrom(config.security)
 
     def _process_connected_node_module_config(self, module_config: module_config_pb2.ModuleConfig) -> None:  # noqa: PLR0912
+        """Merge module configuration fields and wake the MQTT manager when settings change."""
         if module_config.HasField("mqtt"):
+            changed = (
+                not self._connected_node_module_config.HasField("mqtt")
+                or self._connected_node_module_config.mqtt != module_config.mqtt
+            )
             self._connected_node_module_config.mqtt.CopyFrom(module_config.mqtt)
+            if changed and self._mqtt_proxy_enabled:
+                self._mqtt_config_changed.set()
         if module_config.HasField("serial"):
             self._connected_node_module_config.serial.CopyFrom(module_config.serial)
         if module_config.HasField("external_notification"):
@@ -617,7 +962,7 @@ class MeshInterface:
             await self._process_packet_for_app_listener(from_radio)
 
     async def _process_packet_for_app_listener(self, from_radio: mesh_pb2.FromRadio) -> None:  # noqa: PLR0912
-        packet = Packet(from_radio)
+        packet: Packet[Any] = Packet(from_radio)
         if packet.mesh_packet is None:
             return
 
@@ -632,22 +977,22 @@ class MeshInterface:
             self._logger.debug("Packet has no payload: %s", repr(packet.data).replace("\n", ""))
             return
 
-        node_id = int(packet.from_id)
+        node_id = int(cast("int", packet.from_id))
         node = self.find_node(node_id) or MeshNode.stub_node(node_id)
 
         if packet.port_num == portnums_pb2.PortNum.TELEMETRY_APP:
             telemetry = packet.app_payload
-            telemetry_info = google.protobuf.json_format.MessageToDict(telemetry)
+            telemetry_info = json_format.MessageToDict(telemetry)
             if node_id in self._node_database:
                 await self._node_database_update(node_id, **telemetry_info)
         elif packet.port_num == portnums_pb2.PortNum.POSITION_APP:
             position = packet.app_payload
-            position_info = google.protobuf.json_format.MessageToDict(position)
+            position_info = json_format.MessageToDict(position)
             if node_id in self._node_database:
                 await self._node_database_update(node_id, position=position_info)
         elif packet.port_num == portnums_pb2.PortNum.NODEINFO_APP:
             node_info = packet.app_payload
-            node_info_dict = google.protobuf.json_format.MessageToDict(node_info)
+            node_info_dict = json_format.MessageToDict(node_info)
             if node_id in self._node_database:
                 await self._node_database_update(node_id, **node_info_dict)
             else:
@@ -660,12 +1005,12 @@ class MeshInterface:
             self._add_background_task(listener(node, packet), name=f"app-listener-{packet.port_num}")
 
     async def _process_node_info(self, packet: mesh_pb2.FromRadio) -> None:
-        p = Packet(packet)
+        p: Packet[Any] = Packet(packet)
         if packet.HasField("node_info"):
             node_info = packet.node_info
             node_id = node_info.num
             try:
-                node_info_dict = google.protobuf.json_format.MessageToDict(node_info)
+                node_info_dict = json_format.MessageToDict(node_info)
                 db_node = self._get_or_create_node(node_info.num)
                 db_node.update(node_info_dict)
 
@@ -676,7 +1021,7 @@ class MeshInterface:
                         listener(node, node_info_packet), name=f"app-listener-{portnums_pb2.PortNum.NODEINFO_APP}"
                     )
 
-            except:  # noqa: E722
+            except Exception:
                 self._logger.warning("Failed to process node info", exc_info=True)
 
         # rx_time is 0 on packets the radio could not timestamp; writing it would
@@ -753,128 +1098,143 @@ class MeshInterface:
                 except Exception:  # noqa: BLE001
                     await self._reconnect_while_running()
 
-    async def _reconnect_while_running(self, *, force: bool = False) -> None:  # noqa: PLR0915
+    async def _reconnect_while_running(self, *, force: bool = False) -> None:
+        # Keep ownership across retry delays. A probe reconnecting during backoff
+        # can report success while the packet loop is still asleep.
+        in_progress = self._reconnect_lock.locked()
+        async with self._reconnect_lock:
+            if in_progress:
+                return
+            await self._retry_connection(force=force)
+
+    async def _retry_connection(self, *, force: bool) -> None:
         force_reconnect = force
         reconnect_counter_max = 6
         reconnect_counter = -1
-        now = datetime.datetime.now(tz=datetime.UTC)
+        if self.is_running:
+            self._set_connection_state(ConnectionState.RECONNECTING)
+        now = dt.datetime.now(tz=dt.UTC)
         self._previous_reconnects.append(now)
-        recent_reconnects = [t for t in self._previous_reconnects if (now - t) <= datetime.timedelta(seconds=30)]
+        recent_reconnects = [t for t in self._previous_reconnects if (now - t) <= dt.timedelta(seconds=30)]
         if len(recent_reconnects) >= reconnect_counter_max:
             backoff = float(random.randint(30, 60))  # noqa: S311
             self._logger.debug("Too many reconnects in last 30 seconds, waiting %.0f seconds", backoff)
+            self._set_connection_state(ConnectionState.FAILED)
             await asyncio.sleep(backoff)
             force_reconnect = True
 
         while self.is_running:
             if reconnect_counter < reconnect_counter_max:
                 reconnect_counter += 1
+            else:
+                self._set_connection_state(ConnectionState.FAILED)
             reconnect_delay = float(random.randint(2**reconnect_counter, 2 ** (reconnect_counter + 1)))  # noqa: S311
 
             try:
-                if self._reconnect_lock.locked():
-                    # other reconnect in progress, wait and return here (we don't want to queue multiple reconnect at
-                    # the reconnect lock below)
-                    self._logger.debug("Other reconnect in progress")
-                    await self._reconnect_done.wait()
-                    return
+                self._logger.debug("Starting to reconnect")
+                await asyncio.wait_for(self._connection.reconnect(force=force_reconnect), timeout=30)
+                self._logger.debug("Reconnect connection succeeded, requesting config")
 
-                async with self._reconnect_lock:
-                    self._reconnect_done.clear()
-                    self._logger.debug("Starting to reconnect")
-                    try:
-                        await asyncio.wait_for(self._connection.reconnect(force=force_reconnect), timeout=30)
-                    except TimeoutError:
-                        self._logger.debug(
-                            "Reconnect connection did timeout, retrying in %.0f seconds", reconnect_delay
-                        )
-                        await asyncio.sleep(reconnect_delay)
-
-                        continue
-                    else:
-                        self._logger.debug("Reconnect connection succeeded, requesting config")
-
-                    try:
-                        await asyncio.wait_for(self._connection.request_config(minimal=self.no_nodes), timeout=60)
-                        if not self._connected_node_ready.is_set():
-                            self._logger.debug("Completed first request config as part of reconnect")
-                            self._connected_node_ready.set()
-                    except TimeoutError:
-                        self._logger.debug(
-                            "Reconnect requesting config did timeout, forcing next reconnect in %.0f seconds",
-                            reconnect_delay,
-                        )
-                        force_reconnect = True
-                        await asyncio.sleep(reconnect_delay)
-                        continue
-                    else:
-                        force_reconnect = False
-                        self._logger.debug("Reconnect finished")
-                        self._reconnect_done.set()
-                        return
-
+                # A broken stream can still report connected. If configuration fails,
+                # the next attempt must reopen the transport.
+                force_reconnect = True
+                # The packet loop is not listening during recovery, so apply the bootstrap here.
+                configured = await asyncio.wait_for(
+                    self._connection.request_config(
+                        minimal=self.no_nodes, on_packet=self._process_connected_node_packets
+                    ),
+                    timeout=60,
+                )
             except asyncio.CancelledError:
                 self._logger.debug("Reconnecting cancelled", exc_info=True)
                 break
-            except:  # noqa: E722
+            except Exception:  # noqa: BLE001
                 self._logger.debug("Reconnecting failed, retrying in %.0f seconds", reconnect_delay)
-                await asyncio.sleep(reconnect_delay)
+            else:
+                if configured:
+                    self._connected_node_ready.set()
+                    self._logger.debug("Reconnect finished")
+                    self._set_connection_state(ConnectionState.CONNECTED)
+                    return
+                self._logger.debug("Configuration ended early, retrying in %.0f seconds", reconnect_delay)
+
+            await asyncio.sleep(reconnect_delay)
+
+    async def _restart_after_reboot(self) -> None:
+        """Bring the interface back after the radio reported a reboot, retrying until it answers or stop() is called."""
+        self._set_connection_state(ConnectionState.RECONNECTING)
+        # subscribers of the packet streams outlive the restart, they do not resubscribe
+        await self._stop(close_packet_streams=False)
+        delay = _REBOOT_RESTART_RETRY_S
+        while not self._stop_requested:
+            try:
+                await self.start()
+                # start() clears the node database and requests the config in the background
+                await asyncio.wait_for(self.connected_node_ready(), timeout=_REBOOT_CONFIG_TIMEOUT_S)
+            except Exception:
+                self._logger.warning(
+                    "Could not reconnect to the rebooted radio, retrying in %.0f seconds", delay, exc_info=True
+                )
+                self._set_connection_state(ConnectionState.FAILED)
+                # drop a half-started attempt, the next start() opens the transport again
+                await self._stop(close_packet_streams=False)
+                await asyncio.sleep(delay)
+                delay = min(delay * 2, _REBOOT_RESTART_RETRY_MAX_S)
+            else:
+                self._set_connection_state(ConnectionState.CONNECTED)
+                return
 
     async def _start_config(self) -> None:
         async with self._connected_node_config_lock:
             self._connected_node_ready.clear()
-            self._connected_node_info: mesh_pb2.MyNodeInfo | None = None
-            self._connected_node_metadata: mesh_pb2.DeviceMetadata | None = None
-            self._connected_node_channels: list[channel_pb2.Channel] | None = []
-            self._connected_node_queue_status: mesh_pb2.QueueStatus | None = None
+            self._connected_node_info = None
+            self._connected_node_metadata = None
+            self._connected_node_channels = []
+            self._connected_node_queue_status = None
             self._node_database = {}
 
             await self._connection.request_config(minimal=self.no_nodes)
             self._connected_node_ready.set()
 
     def _add_background_task(self, coro: Awaitable[None], name: str | None = None) -> asyncio.Task:
-        task = asyncio.create_task(coro, name=name)
+        task = asyncio.create_task(cast("Coroutine[Any, Any, None]", coro), name=name)
         self._background_tasks.add(task)
         task.add_done_callback(self._background_tasks.discard)
         return task
 
     async def send_time(self, node: int | None = None) -> None:
-        now = datetime.datetime.now(tz=datetime.UTC)
+        now = dt.datetime.now(tz=dt.UTC)
         time_secs = int(now.timestamp())
         admin_message = admin_pb2.AdminMessage()
         admin_message.set_time_only = time_secs
         await self.send_admin_message_await_response(node=node, message=admin_message, expect_response=False)
 
-    async def write_timezone_if_needed(self, node: int | None = None) -> bool:
-        tz_string = await asyncio.get_running_loop().run_in_executor(None, self._get_tz_string)
+    async def write_timezone_if_unset(self, zone: str, node: int | None = None) -> bool:
+        # a zone already on the radio is the user's choice, and writing the device config restarts the radio
+        device_config = await self.request_device_config(node=node)
+        if device_config.tzdef:
+            return False
+
+        tz_string = await asyncio.get_running_loop().run_in_executor(None, posix_tz_string, zone)
         if tz_string is None:
             return False
 
-        device_config = await self.request_device_config(node=node)
-        if not device_config.tzdef or device_config.tzdef != tz_string:
-            device_config.tzdef = tz_string
-            await self.write_device_config(device_config, node=node)
-            return True
-        return False
+        device_config.tzdef = tz_string
+        await self.write_device_config(device_config, node=node)
+        return True
 
-    def _get_tz_string(self) -> str | None:
-        try:
-            now = datetime.datetime.now()  # noqa: DTZ005
-            local_now = now.astimezone()
-            local_tz = local_now.tzinfo
-            local_tzname = local_tz.tzname(local_now)
-            zoneinfo_file = Path("/usr/share/zoneinfo/" + local_tzname)
-            with zoneinfo_file.open("rb") as file:
-                data = file.read().split(b"\n")[-2]
-                return data.decode("utf-8")
-        except:  # noqa: E722
-            return None
-
-    async def request_connection_status(self, node: int | None = None) -> connection_status_pb2.DeviceConnectionStatus:
+    async def request_connection_status(
+        self,
+        node: int | None = None,
+        *,
+        timeout: float = UNDEFINED,  # noqa: ASYNC109
+    ) -> connection_status_pb2.DeviceConnectionStatus:
         admin_message = admin_pb2.AdminMessage()
         admin_message.get_device_connection_status_request = True
 
-        response = await self.send_admin_message_await_response(node=node, message=admin_message, expect_response=True)
+        response = await self.send_admin_message_await_response(
+            node=node, message=admin_message, timeout=timeout, expect_response=True
+        )
         return response.app_payload.get_device_connection_status_response
 
     async def request_device_config(self, node: int | None = None) -> config_pb2.Config.DeviceConfig:
@@ -908,6 +1268,49 @@ class MeshInterface:
         admin_message.set_config.CopyFrom(config)
 
         await self.send_admin_message_await_response(node=node, message=admin_message, expect_response=False)
+
+    async def write_channel(self, channel: channel_pb2.Channel, node: int | None = None) -> None:
+        """Store a channel on ``node`` (default: own node); the firmware applies it without a reboot."""
+        admin_message = admin_pb2.AdminMessage()
+        admin_message.set_channel.CopyFrom(channel)
+        await self.send_admin_message_await_response(node=node, message=admin_message, expect_response=False)
+        if node is None:
+            self._store_connected_node_channel(channel)
+
+    async def request_channel(self, index: int, node: int | None = None) -> channel_pb2.Channel:
+        """Read a channel back from ``node`` (default: own node) and refresh the local copy."""
+        admin_message = admin_pb2.AdminMessage()
+        admin_message.get_channel_request = index + 1
+        response = await self.send_admin_message_await_response(node=node, message=admin_message)
+        channel = response.app_payload.get_channel_response
+        if node is None:
+            self._store_connected_node_channel(channel)
+        return channel
+
+    def _store_connected_node_channel(self, channel: channel_pb2.Channel) -> None:
+        if self._connected_node_channels is None:
+            return
+        while len(self._connected_node_channels) <= channel.index:
+            self._connected_node_channels.append(channel_pb2.Channel(index=len(self._connected_node_channels)))
+        stored = channel_pb2.Channel()
+        stored.CopyFrom(channel)
+        self._connected_node_channels[channel.index] = stored
+
+    async def set_favorite_node(self, node_id: int, *, favorite: bool = True, node: int | None = None) -> None:
+        """Mark ``node_id`` as a favorite (or remove the mark) in the node database of ``node`` (default: own node)."""
+        admin_message = admin_pb2.AdminMessage()
+        if favorite:
+            admin_message.set_favorite_node = node_id
+        else:
+            admin_message.remove_favorite_node = node_id
+
+        await self.send_admin_message_await_response(node=node, message=admin_message, expect_response=False)
+
+        if node is None:
+            # the device does not announce the change, mirror it in the local copy of the node database (which
+            # may not have the node yet, e.g. a sender only known from its messages)
+            self._get_or_create_node(node_id)
+            await self._node_database_update(node_id, isFavorite=favorite)
 
     async def request_telemetry(
         self,
@@ -956,7 +1359,7 @@ class MeshInterface:
     async def _send_message_await_response(  # noqa: PLR0913
         self,
         node: int,
-        message: google.protobuf.message.Message | bytes,
+        message: Message | bytes,
         port_num: portnums_pb2.PortNum.ValueType,
         channel_index: int | None = None,
         from_node: int | None = None,
@@ -968,7 +1371,7 @@ class MeshInterface:
             timeout if timeout is not UNDEFINED else (self._response_timeout if want_response else self._ack_timeout)
         )
         ack_received = asyncio.Event()
-        error_queue = asyncio.Queue()
+        error_queue: asyncio.Queue[MeshRoutingError] = asyncio.Queue()
 
         async def on_ack(packet: Packet[mesh_pb2.Routing]) -> None:
             ack_received.set()
@@ -990,27 +1393,26 @@ class MeshInterface:
             )
         )
 
-        done, pending = await asyncio.wait(
-            [abort_on_error_task, send_packet_task], timeout=actual_timeout, return_when=asyncio.FIRST_COMPLETED
-        )
-
         try:
+            done, _ = await asyncio.wait(
+                [abort_on_error_task, send_packet_task], timeout=actual_timeout, return_when=asyncio.FIRST_COMPLETED
+            )
             if done == {abort_on_error_task}:
-                raise next(iter(done)).result()
+                raise cast("MeshRoutingError", next(iter(done)).result())
             if done == {send_packet_task}:
-                return next(iter(done)).result()
+                return cast("Packet", next(iter(done)).result())
             if not ack_received.is_set():
                 msg = f"No acknowledgement received within {actual_timeout} seconds"
                 raise MeshInterfaceRequestError(msg)
             msg = f"No response received within {actual_timeout} seconds"
             raise MeshInterfaceRequestError(msg)
-        finally:
-            for p in pending:
-                p.cancel()
+        finally:  # also when the request itself is cancelled
+            abort_on_error_task.cancel()
+            send_packet_task.cancel()
 
     async def send_admin_message(
         self, node: int, message: admin_pb2.AdminMessage, *, ack: bool = True
-    ) -> None | tuple[mesh_pb2.Data, mesh_pb2.FromRadio]:
+    ) -> Packet | None:
         return await self._connection.send_mesh_packet(
             channel_index=self._get_admin_channel_index(node=node),
             to_node=node,
@@ -1031,6 +1433,7 @@ class MeshInterface:
     ) -> Packet[admin_pb2.AdminMessage]:
         if node is None:
             await self._connected_node_ready.wait()
+            assert self._connected_node_info is not None  # noqa: S101  # dereferenced on the next line
             node = self._connected_node_info.my_node_num
         return await self._send_message_await_response(
             node=node,
@@ -1042,6 +1445,7 @@ class MeshInterface:
         )
 
     def _get_admin_channel_index(self, node: int) -> int:
+        assert self._connected_node_info is not None  # noqa: S101  # dereferenced on the next line
         if node == self._connected_node_info.my_node_num:
             return 0
 
@@ -1058,14 +1462,22 @@ class MeshInterface:
     async def send_text_message(  # noqa: PLR0912, PLR0913
         self,
         text: str,
-        destination: MeshNode | MeshChannel | int | str = None,
+        destination: MeshNode | MeshChannel | int | str | None = None,
         *,
         want_ack: bool = False,
         channel_index: int | None = None,
-        priority: MeshPacket.Priority | None = None,
+        priority: MeshPacket.Priority.ValueType | None = None,
+        packet_id: int | None = None,
         reply_id: int | None = None,
+        is_reaction: bool = False,
         on_message_sent: Callable[[Packet], Awaitable[None]] | None = None,
-    ) -> None:
+    ) -> Packet | None:
+        """
+        Send a text message.
+
+        ``reply_id`` is the id of the packet it answers; ``packet_id`` lets the caller choose the id of the new
+        packet (see ``generate_packet_id``) to refer to it before it is acknowledged.
+        """
         if isinstance(destination, MeshNode):
             to_node = destination.id
             channel_index = None
@@ -1086,7 +1498,8 @@ class MeshInterface:
             to_node = self.BROADCAST_NUM
 
         if channel_index is not None:
-            if len(self._connected_node_channels) < channel_index:
+            assert self._connected_node_channels is not None  # noqa: S101  # len() below would raise on None
+            if len(self._connected_node_channels) <= channel_index:
                 msg = "Unavailable channel index"
                 raise ValueError(msg)
 
@@ -1095,6 +1508,12 @@ class MeshInterface:
                 msg = f"Channel #{channel_index} is disabled"
                 raise ValueError(msg)
 
+        # 0 is the protobuf default for "not a reply", so it can't be the message a reaction refers to
+        if is_reaction and not reply_id:
+            msg = "reply_id is required when sending a reaction"
+            raise ValueError(msg)
+
+        out_callback: Callable[[Packet], Awaitable[None]] | None
         if on_message_sent is not None:
 
             async def out_callback(packet: Packet) -> None:
@@ -1102,6 +1521,7 @@ class MeshInterface:
         else:
             out_callback = None
 
+        assert self._connected_node_info is not None  # noqa: S101  # dereferenced in the call below
         return await self._connection.send_mesh_packet(
             channel_index=channel_index,
             to_node=to_node,
@@ -1111,9 +1531,14 @@ class MeshInterface:
             priority=priority or (MeshPacket.Priority.RELIABLE if want_ack else MeshPacket.Priority.DEFAULT),
             want_response=False,
             ack=want_ack,
+            packet_id=packet_id,
             reply_id=reply_id,
+            emoji=is_reaction,
             out_callback=out_callback,
         )
+
+    def generate_packet_id(self) -> int:
+        return self._connection.generate_packet_id()
 
     async def _notify_node_update(self, node_id: int) -> None:
         node = self.find_node(node_id) or MeshNode.stub_node(node_id)

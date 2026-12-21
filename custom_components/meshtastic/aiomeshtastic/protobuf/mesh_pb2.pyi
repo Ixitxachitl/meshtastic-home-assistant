@@ -634,6 +634,30 @@ class _HardwareModelEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._
     """
     Seeed Studio MeshPager X2
     """
+    T_CONNECT_PRO: _HardwareModel.ValueType  # 147
+    """
+    Lilygo T-CONNECT PRO
+    """
+    AXIOMETA_GENESIS_MINI: _HardwareModel.ValueType  # 148
+    """
+    Axiometa Axiometa Genesis Mini
+    """
+    MAKERFABS_NOMAD_TERMINAL: _HardwareModel.ValueType  # 149
+    """
+    MakerFabs Nomad Terminal
+    """
+    THINKNODE_MX: _HardwareModel.ValueType  # 150
+    """
+    Elecrow ThinkNode MX
+    """
+    NODARA: _HardwareModel.ValueType  # 151
+    """
+    Radioddity Nodara
+    """
+    HELTEC_MESH_POCKET_V2: _HardwareModel.ValueType  # 152
+    """
+    Heltec Magnetic Power Bank V2
+    """
     PRIVATE_HW: _HardwareModel.ValueType  # 255
     """
     ------------------------------------------------------------------------------------------------------------------------------------------
@@ -1251,13 +1275,37 @@ MESHPAGER_X2: HardwareModel.ValueType  # 146
 """
 Seeed Studio MeshPager X2
 """
+T_CONNECT_PRO: HardwareModel.ValueType  # 147
+"""
+Lilygo T-CONNECT PRO
+"""
+AXIOMETA_GENESIS_MINI: HardwareModel.ValueType  # 148
+"""
+Axiometa Axiometa Genesis Mini
+"""
+MAKERFABS_NOMAD_TERMINAL: HardwareModel.ValueType  # 149
+"""
+MakerFabs Nomad Terminal
+"""
+THINKNODE_MX: HardwareModel.ValueType  # 150
+"""
+Elecrow ThinkNode MX
+"""
+NODARA: HardwareModel.ValueType  # 151
+"""
+Radioddity Nodara
+"""
+HELTEC_MESH_POCKET_V2: HardwareModel.ValueType  # 152
+"""
+Heltec Magnetic Power Bank V2
+"""
 PRIVATE_HW: HardwareModel.ValueType  # 255
 """
 ------------------------------------------------------------------------------------------------------------------------------------------
 Reserved ID For developing private Ports. These will show up in live traffic sparsely, so we can use a high number. Keep it within 8 bits.
 ------------------------------------------------------------------------------------------------------------------------------------------
 """
-Global___HardwareModel: typing_extensions.TypeAlias = HardwareModel
+global___HardwareModel = HardwareModel
 
 class _Constants:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -1293,7 +1341,7 @@ From mesh.options
 note: this payload length is ONLY the bytes that are sent inside of the Data protobuf (excluding protobuf overhead). The 16 byte header is
 outside of this envelope
 """
-Global___Constants: typing_extensions.TypeAlias = Constants
+global___Constants = Constants
 
 class _CriticalErrorCode:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -1430,7 +1478,7 @@ Corruption was detected on the flash filesystem but we were unable to repair thi
 NOTE: Your node will probably need to be reconfigured the next time it reboots (it will lose the region code etc...)
 If you see this failure in the field please post in the forum because we are interested in seeing if this is occurring in the field.
 """
-Global___CriticalErrorCode: typing_extensions.TypeAlias = CriticalErrorCode
+global___CriticalErrorCode = CriticalErrorCode
 
 class _FirmwareEdition:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -1525,7 +1573,7 @@ DIY_EDITION: FirmwareEdition.ValueType  # 127
 """
 Placeholder for DIY and unofficial events
 """
-Global___FirmwareEdition: typing_extensions.TypeAlias = FirmwareEdition
+global___FirmwareEdition = FirmwareEdition
 
 class _ExcludedModules:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -1596,6 +1644,22 @@ class _ExcludedModulesEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper
     NETWORK_CONFIG: _ExcludedModules.ValueType  # 16384
     """
     Network config (not technically a module, but used to indicate network capabilities)
+    """
+    STATUSMESSAGE_CONFIG: _ExcludedModules.ValueType  # 32768
+    """
+    Status Message module
+    """
+    TRAFFICMANAGEMENT_CONFIG: _ExcludedModules.ValueType  # 65536
+    """
+    Traffic Management module
+    """
+    TAK_CONFIG: _ExcludedModules.ValueType  # 131072
+    """
+    TAK module
+    """
+    MESHBEACON_CONFIG: _ExcludedModules.ValueType  # 262144
+    """
+    Mesh Beacon module
     """
 
 class ExcludedModules(_ExcludedModules, metaclass=_ExcludedModulesEnumTypeWrapper):
@@ -1669,7 +1733,23 @@ NETWORK_CONFIG: ExcludedModules.ValueType  # 16384
 """
 Network config (not technically a module, but used to indicate network capabilities)
 """
-Global___ExcludedModules: typing_extensions.TypeAlias = ExcludedModules
+STATUSMESSAGE_CONFIG: ExcludedModules.ValueType  # 32768
+"""
+Status Message module
+"""
+TRAFFICMANAGEMENT_CONFIG: ExcludedModules.ValueType  # 65536
+"""
+Traffic Management module
+"""
+TAK_CONFIG: ExcludedModules.ValueType  # 131072
+"""
+TAK module
+"""
+MESHBEACON_CONFIG: ExcludedModules.ValueType  # 262144
+"""
+Mesh Beacon module
+"""
+global___ExcludedModules = ExcludedModules
 
 @typing.final
 class Position(google.protobuf.message.Message):
@@ -1821,11 +1901,11 @@ class Position(google.protobuf.message.Message):
     the mesh (because there are devices on the mesh without GPS or RTC).
     seconds since 1970
     """
-    location_source: Global___Position.LocSource.ValueType
+    location_source: global___Position.LocSource.ValueType
     """
     TODO: REPLACE
     """
-    altitude_source: Global___Position.AltSource.ValueType
+    altitude_source: global___Position.AltSource.ValueType
     """
     TODO: REPLACE
     """
@@ -1919,8 +1999,8 @@ class Position(google.protobuf.message.Message):
         longitude_i: builtins.int | None = ...,
         altitude: builtins.int | None = ...,
         time: builtins.int = ...,
-        location_source: Global___Position.LocSource.ValueType = ...,
-        altitude_source: Global___Position.AltSource.ValueType = ...,
+        location_source: global___Position.LocSource.ValueType = ...,
+        altitude_source: global___Position.AltSource.ValueType = ...,
         timestamp: builtins.int = ...,
         timestamp_millis_adjust: builtins.int = ...,
         altitude_hae: builtins.int | None = ...,
@@ -1939,40 +2019,24 @@ class Position(google.protobuf.message.Message):
         seq_number: builtins.int = ...,
         precision_bits: builtins.int = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_altitude", b"_altitude", "_altitude_geoidal_separation", b"_altitude_geoidal_separation", "_altitude_hae", b"_altitude_hae", "_ground_speed", b"_ground_speed", "_ground_track", b"_ground_track", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "altitude", b"altitude", "altitude_geoidal_separation", b"altitude_geoidal_separation", "altitude_hae", b"altitude_hae", "ground_speed", b"ground_speed", "ground_track", b"ground_track", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["HDOP", b"HDOP", "PDOP", b"PDOP", "VDOP", b"VDOP", "_altitude", b"_altitude", "_altitude_geoidal_separation", b"_altitude_geoidal_separation", "_altitude_hae", b"_altitude_hae", "_ground_speed", b"_ground_speed", "_ground_track", b"_ground_track", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "altitude", b"altitude", "altitude_geoidal_separation", b"altitude_geoidal_separation", "altitude_hae", b"altitude_hae", "altitude_source", b"altitude_source", "fix_quality", b"fix_quality", "fix_type", b"fix_type", "gps_accuracy", b"gps_accuracy", "ground_speed", b"ground_speed", "ground_track", b"ground_track", "latitude_i", b"latitude_i", "location_source", b"location_source", "longitude_i", b"longitude_i", "next_update", b"next_update", "precision_bits", b"precision_bits", "sats_in_view", b"sats_in_view", "sensor_id", b"sensor_id", "seq_number", b"seq_number", "time", b"time", "timestamp", b"timestamp", "timestamp_millis_adjust", b"timestamp_millis_adjust"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__altitude: typing_extensions.TypeAlias = typing.Literal["altitude"]
-    _WhichOneofArgType__altitude: typing_extensions.TypeAlias = typing.Literal["_altitude", b"_altitude"]
-    _WhichOneofReturnType__altitude_geoidal_separation: typing_extensions.TypeAlias = typing.Literal["altitude_geoidal_separation"]
-    _WhichOneofArgType__altitude_geoidal_separation: typing_extensions.TypeAlias = typing.Literal["_altitude_geoidal_separation", b"_altitude_geoidal_separation"]
-    _WhichOneofReturnType__altitude_hae: typing_extensions.TypeAlias = typing.Literal["altitude_hae"]
-    _WhichOneofArgType__altitude_hae: typing_extensions.TypeAlias = typing.Literal["_altitude_hae", b"_altitude_hae"]
-    _WhichOneofReturnType__ground_speed: typing_extensions.TypeAlias = typing.Literal["ground_speed"]
-    _WhichOneofArgType__ground_speed: typing_extensions.TypeAlias = typing.Literal["_ground_speed", b"_ground_speed"]
-    _WhichOneofReturnType__ground_track: typing_extensions.TypeAlias = typing.Literal["ground_track"]
-    _WhichOneofArgType__ground_track: typing_extensions.TypeAlias = typing.Literal["_ground_track", b"_ground_track"]
-    _WhichOneofReturnType__latitude_i: typing_extensions.TypeAlias = typing.Literal["latitude_i"]
-    _WhichOneofArgType__latitude_i: typing_extensions.TypeAlias = typing.Literal["_latitude_i", b"_latitude_i"]
-    _WhichOneofReturnType__longitude_i: typing_extensions.TypeAlias = typing.Literal["longitude_i"]
-    _WhichOneofArgType__longitude_i: typing_extensions.TypeAlias = typing.Literal["_longitude_i", b"_longitude_i"]
+    def HasField(self, field_name: typing.Literal["_altitude", b"_altitude", "_altitude_geoidal_separation", b"_altitude_geoidal_separation", "_altitude_hae", b"_altitude_hae", "_ground_speed", b"_ground_speed", "_ground_track", b"_ground_track", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "altitude", b"altitude", "altitude_geoidal_separation", b"altitude_geoidal_separation", "altitude_hae", b"altitude_hae", "ground_speed", b"ground_speed", "ground_track", b"ground_track", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["HDOP", b"HDOP", "PDOP", b"PDOP", "VDOP", b"VDOP", "_altitude", b"_altitude", "_altitude_geoidal_separation", b"_altitude_geoidal_separation", "_altitude_hae", b"_altitude_hae", "_ground_speed", b"_ground_speed", "_ground_track", b"_ground_track", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "altitude", b"altitude", "altitude_geoidal_separation", b"altitude_geoidal_separation", "altitude_hae", b"altitude_hae", "altitude_source", b"altitude_source", "fix_quality", b"fix_quality", "fix_type", b"fix_type", "gps_accuracy", b"gps_accuracy", "ground_speed", b"ground_speed", "ground_track", b"ground_track", "latitude_i", b"latitude_i", "location_source", b"location_source", "longitude_i", b"longitude_i", "next_update", b"next_update", "precision_bits", b"precision_bits", "sats_in_view", b"sats_in_view", "sensor_id", b"sensor_id", "seq_number", b"seq_number", "time", b"time", "timestamp", b"timestamp", "timestamp_millis_adjust", b"timestamp_millis_adjust"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__altitude) -> _WhichOneofReturnType__altitude | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_altitude", b"_altitude"]) -> typing.Literal["altitude"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__altitude_geoidal_separation) -> _WhichOneofReturnType__altitude_geoidal_separation | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_altitude_geoidal_separation", b"_altitude_geoidal_separation"]) -> typing.Literal["altitude_geoidal_separation"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__altitude_hae) -> _WhichOneofReturnType__altitude_hae | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_altitude_hae", b"_altitude_hae"]) -> typing.Literal["altitude_hae"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__ground_speed) -> _WhichOneofReturnType__ground_speed | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_ground_speed", b"_ground_speed"]) -> typing.Literal["ground_speed"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__ground_track) -> _WhichOneofReturnType__ground_track | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_ground_track", b"_ground_track"]) -> typing.Literal["ground_track"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__latitude_i) -> _WhichOneofReturnType__latitude_i | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_latitude_i", b"_latitude_i"]) -> typing.Literal["latitude_i"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__longitude_i) -> _WhichOneofReturnType__longitude_i | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_longitude_i", b"_longitude_i"]) -> typing.Literal["longitude_i"] | None: ...
 
-Global___Position: typing_extensions.TypeAlias = Position
+global___Position = Position
 
 @typing.final
 class User(google.protobuf.message.Message):
@@ -2035,7 +2099,7 @@ class User(google.protobuf.message.Message):
     This is the addr of the radio.
     Not populated by the phone, but added by the esp32 when broadcasting
     """
-    hw_model: Global___HardwareModel.ValueType
+    hw_model: global___HardwareModel.ValueType
     """
     TBEAM, HELTEC, etc...
     Starting in 1.2.11 moved to hw_model enum in the NodeInfo object.
@@ -2068,21 +2132,17 @@ class User(google.protobuf.message.Message):
         long_name: builtins.str = ...,
         short_name: builtins.str = ...,
         macaddr: builtins.bytes = ...,
-        hw_model: Global___HardwareModel.ValueType = ...,
+        hw_model: global___HardwareModel.ValueType = ...,
         is_licensed: builtins.bool = ...,
         role: config_pb2.Config.DeviceConfig.Role.ValueType = ...,
         public_key: builtins.bytes = ...,
         is_unmessagable: builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_is_unmessagable", b"_is_unmessagable", "is_unmessagable", b"is_unmessagable"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_is_unmessagable", b"_is_unmessagable", "hw_model", b"hw_model", "id", b"id", "is_licensed", b"is_licensed", "is_unmessagable", b"is_unmessagable", "long_name", b"long_name", "macaddr", b"macaddr", "public_key", b"public_key", "role", b"role", "short_name", b"short_name"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__is_unmessagable: typing_extensions.TypeAlias = typing.Literal["is_unmessagable"]
-    _WhichOneofArgType__is_unmessagable: typing_extensions.TypeAlias = typing.Literal["_is_unmessagable", b"_is_unmessagable"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__is_unmessagable) -> _WhichOneofReturnType__is_unmessagable | None: ...
+    def HasField(self, field_name: typing.Literal["_is_unmessagable", b"_is_unmessagable", "is_unmessagable", b"is_unmessagable"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_is_unmessagable", b"_is_unmessagable", "hw_model", b"hw_model", "id", b"id", "is_licensed", b"is_licensed", "is_unmessagable", b"is_unmessagable", "long_name", b"long_name", "macaddr", b"macaddr", "public_key", b"public_key", "role", b"role", "short_name", b"short_name"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_is_unmessagable", b"_is_unmessagable"]) -> typing.Literal["is_unmessagable"] | None: ...
 
-Global___User: typing_extensions.TypeAlias = User
+global___User = User
 
 @typing.final
 class RouteDiscovery(google.protobuf.message.Message):
@@ -2128,10 +2188,9 @@ class RouteDiscovery(google.protobuf.message.Message):
         route_back: collections.abc.Iterable[builtins.int] | None = ...,
         snr_back: collections.abc.Iterable[builtins.int] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["route", b"route", "route_back", b"route_back", "snr_back", b"snr_back", "snr_towards", b"snr_towards"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["route", b"route", "route_back", b"route_back", "snr_back", b"snr_back", "snr_towards", b"snr_towards"]) -> None: ...
 
-Global___RouteDiscovery: typing_extensions.TypeAlias = RouteDiscovery
+global___RouteDiscovery = RouteDiscovery
 
 @typing.final
 class Routing(google.protobuf.message.Message):
@@ -2310,19 +2369,47 @@ class Routing(google.protobuf.message.Message):
     ROUTE_REQUEST_FIELD_NUMBER: builtins.int
     ROUTE_REPLY_FIELD_NUMBER: builtins.int
     ERROR_REASON_FIELD_NUMBER: builtins.int
-    error_reason: Global___Routing.Error.ValueType
+    ACK_PROOF_FIELD_NUMBER: builtins.int
+    error_reason: global___Routing.Error.ValueType
     """
     A failure in delivering a message (usually used for routing control messages, but might be provided
     in addition to ack.fail_id to provide details on the type of failure).
     """
+    ack_proof: builtins.bytes
+    """
+    Optional proof that this ack/nak was produced by the node that actually received the packet
+    identified by Data.request_id, rather than by anyone holding the channel key.
+
+    Explicit acks are usually sent on the channel, and channel traffic is encrypted but not
+    authenticated, so such an ack can be forged by any listener holding the PSK. When the
+    acknowledged packet WAS PKI encrypted, the two endpoints already share a Curve25519 secret, so
+    the receiver can prove receipt cheaply rather than signing the ack:
+
+      ack_proof = HMAC-SHA256(shared_key,
+                              "ack" | LE32(from) | LE32(to) | LE32(request_id) | routing)[0..8)
+
+    where shared_key is the same SHA256(X25519(sender_private, receiver_public)) used for PKI
+    packet encryption, and `routing` is this encoded Routing message without the ack_proof field.
+
+    Each input is load-bearing. request_id stops a captured proof being replayed against a
+    different outstanding packet. The Routing bytes stop a bit-flip turning a proven success into a
+    failure: an ack and a nak for one packet otherwise share every other input, and channel
+    encryption is CTR with no integrity check. Integers are little-endian so the value is a
+    property of the protocol rather than of the host that computed it.
+
+    Unset when no pairwise key is available, including the PKI_UNKNOWN_PUBKEY and NO_CHANNEL naks,
+    which are emitted precisely because the packet could not be decrypted. Receivers that do not
+    understand this field ignore it. It does not replace xeddsa_signature, which remains the only
+    option for traffic with no pairwise key and the only proof a third party can check.
+    """
     @property
-    def route_request(self) -> Global___RouteDiscovery:
+    def route_request(self) -> global___RouteDiscovery:
         """
         A route request going from the requester
         """
 
     @property
-    def route_reply(self) -> Global___RouteDiscovery:
+    def route_reply(self) -> global___RouteDiscovery:
         """
         A route reply
         """
@@ -2330,19 +2417,16 @@ class Routing(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        route_request: Global___RouteDiscovery | None = ...,
-        route_reply: Global___RouteDiscovery | None = ...,
-        error_reason: Global___Routing.Error.ValueType = ...,
+        route_request: global___RouteDiscovery | None = ...,
+        route_reply: global___RouteDiscovery | None = ...,
+        error_reason: global___Routing.Error.ValueType = ...,
+        ack_proof: builtins.bytes = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["error_reason", b"error_reason", "route_reply", b"route_reply", "route_request", b"route_request", "variant", b"variant"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["error_reason", b"error_reason", "route_reply", b"route_reply", "route_request", b"route_request", "variant", b"variant"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_variant: typing_extensions.TypeAlias = typing.Literal["route_request", "route_reply", "error_reason"]
-    _WhichOneofArgType_variant: typing_extensions.TypeAlias = typing.Literal["variant", b"variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_variant) -> _WhichOneofReturnType_variant | None: ...
+    def HasField(self, field_name: typing.Literal["error_reason", b"error_reason", "route_reply", b"route_reply", "route_request", b"route_request", "variant", b"variant"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["ack_proof", b"ack_proof", "error_reason", b"error_reason", "route_reply", b"route_reply", "route_request", b"route_request", "variant", b"variant"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["variant", b"variant"]) -> typing.Literal["route_request", "route_reply", "error_reason"] | None: ...
 
-Global___Routing: typing_extensions.TypeAlias = Routing
+global___Routing = Routing
 
 @typing.final
 class Data(google.protobuf.message.Message):
@@ -2428,15 +2512,11 @@ class Data(google.protobuf.message.Message):
         bitfield: builtins.int | None = ...,
         xeddsa_signature: builtins.bytes = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_bitfield", b"_bitfield", "bitfield", b"bitfield"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_bitfield", b"_bitfield", "bitfield", b"bitfield", "dest", b"dest", "emoji", b"emoji", "payload", b"payload", "portnum", b"portnum", "reply_id", b"reply_id", "request_id", b"request_id", "source", b"source", "want_response", b"want_response", "xeddsa_signature", b"xeddsa_signature"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__bitfield: typing_extensions.TypeAlias = typing.Literal["bitfield"]
-    _WhichOneofArgType__bitfield: typing_extensions.TypeAlias = typing.Literal["_bitfield", b"_bitfield"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__bitfield) -> _WhichOneofReturnType__bitfield | None: ...
+    def HasField(self, field_name: typing.Literal["_bitfield", b"_bitfield", "bitfield", b"bitfield"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_bitfield", b"_bitfield", "bitfield", b"bitfield", "dest", b"dest", "emoji", b"emoji", "payload", b"payload", "portnum", b"portnum", "reply_id", b"reply_id", "request_id", b"request_id", "source", b"source", "want_response", b"want_response", "xeddsa_signature", b"xeddsa_signature"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_bitfield", b"_bitfield"]) -> typing.Literal["bitfield"] | None: ...
 
-Global___Data: typing_extensions.TypeAlias = Data
+global___Data = Data
 
 @typing.final
 class KeyVerification(google.protobuf.message.Message):
@@ -2469,10 +2549,9 @@ class KeyVerification(google.protobuf.message.Message):
         hash1: builtins.bytes = ...,
         hash2: builtins.bytes = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["hash1", b"hash1", "hash2", b"hash2", "nonce", b"nonce"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["hash1", b"hash1", "hash2", b"hash2", "nonce", b"nonce"]) -> None: ...
 
-Global___KeyVerification: typing_extensions.TypeAlias = KeyVerification
+global___KeyVerification = KeyVerification
 
 @typing.final
 class StoreForwardPlusPlus(google.protobuf.message.Message):
@@ -2553,7 +2632,7 @@ class StoreForwardPlusPlus(google.protobuf.message.Message):
     ENCAPSULATED_FROM_FIELD_NUMBER: builtins.int
     ENCAPSULATED_RXTIME_FIELD_NUMBER: builtins.int
     CHAIN_COUNT_FIELD_NUMBER: builtins.int
-    sfpp_message_type: Global___StoreForwardPlusPlus.SFPP_message_type.ValueType
+    sfpp_message_type: global___StoreForwardPlusPlus.SFPP_message_type.ValueType
     """
     Which message type is this
     """
@@ -2596,7 +2675,7 @@ class StoreForwardPlusPlus(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        sfpp_message_type: Global___StoreForwardPlusPlus.SFPP_message_type.ValueType = ...,
+        sfpp_message_type: global___StoreForwardPlusPlus.SFPP_message_type.ValueType = ...,
         message_hash: builtins.bytes = ...,
         commit_hash: builtins.bytes = ...,
         root_hash: builtins.bytes = ...,
@@ -2607,10 +2686,9 @@ class StoreForwardPlusPlus(google.protobuf.message.Message):
         encapsulated_rxtime: builtins.int = ...,
         chain_count: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["chain_count", b"chain_count", "commit_hash", b"commit_hash", "encapsulated_from", b"encapsulated_from", "encapsulated_id", b"encapsulated_id", "encapsulated_rxtime", b"encapsulated_rxtime", "encapsulated_to", b"encapsulated_to", "message", b"message", "message_hash", b"message_hash", "root_hash", b"root_hash", "sfpp_message_type", b"sfpp_message_type"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["chain_count", b"chain_count", "commit_hash", b"commit_hash", "encapsulated_from", b"encapsulated_from", "encapsulated_id", b"encapsulated_id", "encapsulated_rxtime", b"encapsulated_rxtime", "encapsulated_to", b"encapsulated_to", "message", b"message", "message_hash", b"message_hash", "root_hash", b"root_hash", "sfpp_message_type", b"sfpp_message_type"]) -> None: ...
 
-Global___StoreForwardPlusPlus: typing_extensions.TypeAlias = StoreForwardPlusPlus
+global___StoreForwardPlusPlus = StoreForwardPlusPlus
 
 @typing.final
 class RemoteShell(google.protobuf.message.Message):
@@ -2674,7 +2752,7 @@ class RemoteShell(google.protobuf.message.Message):
     FLAGS_FIELD_NUMBER: builtins.int
     LAST_TX_SEQ_FIELD_NUMBER: builtins.int
     LAST_RX_SEQ_FIELD_NUMBER: builtins.int
-    op: Global___RemoteShell.OpCode.ValueType
+    op: global___RemoteShell.OpCode.ValueType
     """
     Structured frame operation.
     """
@@ -2717,7 +2795,7 @@ class RemoteShell(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        op: Global___RemoteShell.OpCode.ValueType = ...,
+        op: global___RemoteShell.OpCode.ValueType = ...,
         session_id: builtins.int = ...,
         seq: builtins.int = ...,
         ack_seq: builtins.int = ...,
@@ -2728,10 +2806,9 @@ class RemoteShell(google.protobuf.message.Message):
         last_tx_seq: builtins.int = ...,
         last_rx_seq: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["ack_seq", b"ack_seq", "cols", b"cols", "flags", b"flags", "last_rx_seq", b"last_rx_seq", "last_tx_seq", b"last_tx_seq", "op", b"op", "payload", b"payload", "rows", b"rows", "seq", b"seq", "session_id", b"session_id"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["ack_seq", b"ack_seq", "cols", b"cols", "flags", b"flags", "last_rx_seq", b"last_rx_seq", "last_tx_seq", b"last_tx_seq", "op", b"op", "payload", b"payload", "rows", b"rows", "seq", b"seq", "session_id", b"session_id"]) -> None: ...
 
-Global___RemoteShell: typing_extensions.TypeAlias = RemoteShell
+global___RemoteShell = RemoteShell
 
 @typing.final
 class BoundingBox(google.protobuf.message.Message):
@@ -2774,10 +2851,9 @@ class BoundingBox(google.protobuf.message.Message):
         longitude_east_i: builtins.int = ...,
         latitude_north_i: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["latitude_north_i", b"latitude_north_i", "latitude_south_i", b"latitude_south_i", "longitude_east_i", b"longitude_east_i", "longitude_west_i", b"longitude_west_i"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["latitude_north_i", b"latitude_north_i", "latitude_south_i", b"latitude_south_i", "longitude_east_i", b"longitude_east_i", "longitude_west_i", b"longitude_west_i"]) -> None: ...
 
-Global___BoundingBox: typing_extensions.TypeAlias = BoundingBox
+global___BoundingBox = BoundingBox
 
 @typing.final
 class Waypoint(google.protobuf.message.Message):
@@ -2857,7 +2933,7 @@ class Waypoint(google.protobuf.message.Message):
     same waypoint alerts each node only for its own favorites.
     """
     @property
-    def bounding_box(self) -> Global___BoundingBox:
+    def bounding_box(self) -> global___BoundingBox:
         """
         Optional rectangular geofence region for this waypoint.
         May be used instead of, or in addition to, geofence_radius.
@@ -2875,29 +2951,21 @@ class Waypoint(google.protobuf.message.Message):
         description: builtins.str = ...,
         icon: builtins.int = ...,
         geofence_radius: builtins.int = ...,
-        bounding_box: Global___BoundingBox | None = ...,
+        bounding_box: global___BoundingBox | None = ...,
         notify_on_enter: builtins.bool = ...,
         notify_on_exit: builtins.bool = ...,
         notify_favorites_only: builtins.bool = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_bounding_box", b"_bounding_box", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "bounding_box", b"bounding_box", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_bounding_box", b"_bounding_box", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "bounding_box", b"bounding_box", "description", b"description", "expire", b"expire", "geofence_radius", b"geofence_radius", "icon", b"icon", "id", b"id", "latitude_i", b"latitude_i", "locked_to", b"locked_to", "longitude_i", b"longitude_i", "name", b"name", "notify_favorites_only", b"notify_favorites_only", "notify_on_enter", b"notify_on_enter", "notify_on_exit", b"notify_on_exit"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__bounding_box: typing_extensions.TypeAlias = typing.Literal["bounding_box"]
-    _WhichOneofArgType__bounding_box: typing_extensions.TypeAlias = typing.Literal["_bounding_box", b"_bounding_box"]
-    _WhichOneofReturnType__latitude_i: typing_extensions.TypeAlias = typing.Literal["latitude_i"]
-    _WhichOneofArgType__latitude_i: typing_extensions.TypeAlias = typing.Literal["_latitude_i", b"_latitude_i"]
-    _WhichOneofReturnType__longitude_i: typing_extensions.TypeAlias = typing.Literal["longitude_i"]
-    _WhichOneofArgType__longitude_i: typing_extensions.TypeAlias = typing.Literal["_longitude_i", b"_longitude_i"]
+    def HasField(self, field_name: typing.Literal["_bounding_box", b"_bounding_box", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "bounding_box", b"bounding_box", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_bounding_box", b"_bounding_box", "_latitude_i", b"_latitude_i", "_longitude_i", b"_longitude_i", "bounding_box", b"bounding_box", "description", b"description", "expire", b"expire", "geofence_radius", b"geofence_radius", "icon", b"icon", "id", b"id", "latitude_i", b"latitude_i", "locked_to", b"locked_to", "longitude_i", b"longitude_i", "name", b"name", "notify_favorites_only", b"notify_favorites_only", "notify_on_enter", b"notify_on_enter", "notify_on_exit", b"notify_on_exit"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__bounding_box) -> _WhichOneofReturnType__bounding_box | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_bounding_box", b"_bounding_box"]) -> typing.Literal["bounding_box"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__latitude_i) -> _WhichOneofReturnType__latitude_i | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_latitude_i", b"_latitude_i"]) -> typing.Literal["latitude_i"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__longitude_i) -> _WhichOneofReturnType__longitude_i | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_longitude_i", b"_longitude_i"]) -> typing.Literal["longitude_i"] | None: ...
 
-Global___Waypoint: typing_extensions.TypeAlias = Waypoint
+global___Waypoint = Waypoint
 
 @typing.final
 class StatusMessage(google.protobuf.message.Message):
@@ -2914,10 +2982,9 @@ class StatusMessage(google.protobuf.message.Message):
         *,
         status: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["status", b"status"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["status", b"status"]) -> None: ...
 
-Global___StatusMessage: typing_extensions.TypeAlias = StatusMessage
+global___StatusMessage = StatusMessage
 
 @typing.final
 class MqttClientProxyMessage(google.protobuf.message.Message):
@@ -2955,15 +3022,11 @@ class MqttClientProxyMessage(google.protobuf.message.Message):
         text: builtins.str = ...,
         retained: builtins.bool = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["data", b"data", "payload_variant", b"payload_variant", "text", b"text"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["data", b"data", "payload_variant", b"payload_variant", "retained", b"retained", "text", b"text", "topic", b"topic"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["data", "text"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["data", b"data", "payload_variant", b"payload_variant", "text", b"text"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["data", b"data", "payload_variant", b"payload_variant", "retained", b"retained", "text", b"text", "topic", b"topic"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["data", "text"] | None: ...
 
-Global___MqttClientProxyMessage: typing_extensions.TypeAlias = MqttClientProxyMessage
+global___MqttClientProxyMessage = MqttClientProxyMessage
 
 @typing.final
 class MeshPacket(google.protobuf.message.Message):
@@ -3215,6 +3278,133 @@ class MeshPacket(google.protobuf.message.Message):
     Arrived via Unicast UDP
     """
 
+    class _AckProofStatus:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _AckProofStatusEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[MeshPacket._AckProofStatus.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        ACK_PROOF_ABSENT: MeshPacket._AckProofStatus.ValueType  # 0
+        """
+        No verdict. The default, and what every ack from firmware predating Routing.ack_proof looks
+        like, so an absent field and an absent proof read the same.
+
+        Also reported when a proof was carried but not checked: the ack came from a node other than
+        the one the packet was addressed to (a nak from an intermediate, for example), the packet was
+        no longer awaiting an ack, or the proof was malformed. A build without PKI never checks one.
+        A proof is only checked while the packet it acknowledges is still pending, so on a multi-hop
+        path an overheard relay can settle the packet first and leave a genuine receipt reading ABSENT.
+        """
+        ACK_PROOF_VALID: MeshPacket._AckProofStatus.ValueType  # 1
+        """
+        A proof was carried and verified against the public key of the node the acknowledged packet
+        was addressed to. The only value that means "the recipient received it".
+
+        Verifying against the key of whoever the ack claims to be from is NOT sufficient: the proof
+        only shows its author holds a pairwise secret with us, and every keyed peer holds one, so
+        any of them could otherwise mint a receipt for a packet addressed to someone else.
+        """
+        ACK_PROOF_INVALID: MeshPacket._AckProofStatus.ValueType  # 2
+        """
+        A proof was carried and did not verify. Someone produced an ack for an outstanding packet
+        without holding the pairwise secret, so this is an attempted forgery rather than a quiet
+        absence, and is worth surfacing differently from ACK_PROOF_ABSENT.
+        """
+        ACK_PROOF_NO_KEY: MeshPacket._AckProofStatus.ValueType  # 3
+        """
+        A proof was carried but no authoritative public key was available to check it against, so
+        the ack is neither proven nor disproven.
+        """
+
+    class AckProofStatus(_AckProofStatus, metaclass=_AckProofStatusEnumTypeWrapper):
+        """
+        Outcome of checking Routing.ack_proof on a received ack or nak.
+
+        Reported, never enforced: an ack without a usable proof is acted on exactly as it was before
+        proofs existed. The value exists so a client can tell a proven delivery receipt from an
+        unproven one, and can tell "nobody proved this" from "somebody tried and failed".
+        """
+
+    ACK_PROOF_ABSENT: MeshPacket.AckProofStatus.ValueType  # 0
+    """
+    No verdict. The default, and what every ack from firmware predating Routing.ack_proof looks
+    like, so an absent field and an absent proof read the same.
+
+    Also reported when a proof was carried but not checked: the ack came from a node other than
+    the one the packet was addressed to (a nak from an intermediate, for example), the packet was
+    no longer awaiting an ack, or the proof was malformed. A build without PKI never checks one.
+    A proof is only checked while the packet it acknowledges is still pending, so on a multi-hop
+    path an overheard relay can settle the packet first and leave a genuine receipt reading ABSENT.
+    """
+    ACK_PROOF_VALID: MeshPacket.AckProofStatus.ValueType  # 1
+    """
+    A proof was carried and verified against the public key of the node the acknowledged packet
+    was addressed to. The only value that means "the recipient received it".
+
+    Verifying against the key of whoever the ack claims to be from is NOT sufficient: the proof
+    only shows its author holds a pairwise secret with us, and every keyed peer holds one, so
+    any of them could otherwise mint a receipt for a packet addressed to someone else.
+    """
+    ACK_PROOF_INVALID: MeshPacket.AckProofStatus.ValueType  # 2
+    """
+    A proof was carried and did not verify. Someone produced an ack for an outstanding packet
+    without holding the pairwise secret, so this is an attempted forgery rather than a quiet
+    absence, and is worth surfacing differently from ACK_PROOF_ABSENT.
+    """
+    ACK_PROOF_NO_KEY: MeshPacket.AckProofStatus.ValueType  # 3
+    """
+    A proof was carried but no authoritative public key was available to check it against, so
+    the ack is neither proven nor disproven.
+    """
+
+    class _SlotParity:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _SlotParityEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[MeshPacket._SlotParity.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        SLOT_PARITY_UNSET: MeshPacket._SlotParity.ValueType  # 0
+        """
+        No parity asked for: the ordinary backoff draw over the whole contention window.
+        """
+        SLOT_PARITY_EVEN: MeshPacket._SlotParity.ValueType  # 1
+        """
+        Only even-numbered slots, counted from the end of the last frame on air.
+        """
+        SLOT_PARITY_ODD: MeshPacket._SlotParity.ValueType  # 2
+        """
+        Only odd-numbered slots, counted from the end of the last frame on air.
+        """
+
+    class SlotParity(_SlotParity, metaclass=_SlotParityEnumTypeWrapper):
+        """
+        Which slots of the CSMA backoff grid a transmission may draw from.
+
+        Never sent over the radio links. Like priority, it steers how the local node schedules the
+        packet: a module sets it on a packet it is queueing, and the radio driver reads it when it
+        draws the backoff for that packet.
+
+        A node normally draws any slot of the contention window, counted from the moment it draws.
+        A packet that asks for a parity instead has its slots counted from the end of the last frame
+        this node sent or heard, and only slots of that parity are taken, so two senders on opposite
+        parities that redraw after the same frame never land on the same slot, and so are always at
+        least a slot apart. Useful for a pair of nodes exchanging a stream, where the two ends
+        otherwise collide with each other far more often than with the rest of the mesh.
+        """
+
+    SLOT_PARITY_UNSET: MeshPacket.SlotParity.ValueType  # 0
+    """
+    No parity asked for: the ordinary backoff draw over the whole contention window.
+    """
+    SLOT_PARITY_EVEN: MeshPacket.SlotParity.ValueType  # 1
+    """
+    Only even-numbered slots, counted from the end of the last frame on air.
+    """
+    SLOT_PARITY_ODD: MeshPacket.SlotParity.ValueType  # 2
+    """
+    Only odd-numbered slots, counted from the end of the last frame on air.
+    """
+
     FROM_FIELD_NUMBER: builtins.int
     TO_FIELD_NUMBER: builtins.int
     CHANNEL_FIELD_NUMBER: builtins.int
@@ -3237,6 +3427,8 @@ class MeshPacket(google.protobuf.message.Message):
     TX_AFTER_FIELD_NUMBER: builtins.int
     TRANSPORT_MECHANISM_FIELD_NUMBER: builtins.int
     XEDDSA_SIGNED_FIELD_NUMBER: builtins.int
+    ACK_PROOF_STATUS_FIELD_NUMBER: builtins.int
+    SLOT_PARITY_FIELD_NUMBER: builtins.int
     to: builtins.int
     """
     The (immediate) destination for this packet
@@ -3308,7 +3500,7 @@ class MeshPacket(google.protobuf.message.Message):
     If after some time we don't hear anyone rebroadcast our packet, we will timeout and retransmit, using the regular resend logic.
     Note: This flag is normally sent in a flag bit in the header when sent over the wire
     """
-    priority: Global___MeshPacket.Priority.ValueType
+    priority: global___MeshPacket.Priority.ValueType
     """
     The priority of this message for sending.
     See MeshPacket.Priority description for more details.
@@ -3320,7 +3512,7 @@ class MeshPacket(google.protobuf.message.Message):
     0 dBm; SX127x's formula can even go positive). has_rx_rssi disambiguates; a replayed packet
     built from history should leave this field absent rather than emitting 0.
     """
-    delayed: Global___MeshPacket.Delayed.ValueType
+    delayed: global___MeshPacket.Delayed.ValueType
     """
     Describe if this message is delayed
     """
@@ -3361,7 +3553,7 @@ class MeshPacket(google.protobuf.message.Message):
     Timestamp after which this packet may be sent.
     Set by the firmware internally, clients are not supposed to set this.
     """
-    transport_mechanism: Global___MeshPacket.TransportMechanism.ValueType
+    transport_mechanism: global___MeshPacket.TransportMechanism.ValueType
     """
     Indicates which transport mechanism this packet arrived over
     """
@@ -3369,8 +3561,26 @@ class MeshPacket(google.protobuf.message.Message):
     """
     Indicates whether the packet has a valid signature
     """
+    ack_proof_status: global___MeshPacket.AckProofStatus.ValueType
+    """
+    *Never* sent over the radio links.
+    Set by the firmware on a received ack or nak, reporting whether its Routing.ack_proof proved
+    that the node we addressed is the one acknowledging. Clients are not supposed to set this, and
+    the firmware clears whatever arrives here before evaluating a packet - an inbound value is
+    attacker-controlled, since MQTT and the client API both carry whole MeshPacket protobufs.
+
+    Distinct from xeddsa_signed, which is an identity signature any holder of the sender's public
+    key can check. This is a pairwise MAC that only the original sender can check, and it attests
+    to delivery rather than to authorship.
+    """
+    slot_parity: global___MeshPacket.SlotParity.ValueType
+    """
+    Never sent over the radio links.
+    Which parity of the CSMA backoff slot grid this packet may be sent in; see SlotParity.
+    Set by whoever queues the packet, and read by the radio driver when it draws the backoff.
+    """
     @property
-    def decoded(self) -> Global___Data:
+    def decoded(self) -> global___Data:
         """
         TODO: REPLACE
         """
@@ -3380,16 +3590,16 @@ class MeshPacket(google.protobuf.message.Message):
         *,
         to: builtins.int = ...,
         channel: builtins.int = ...,
-        decoded: Global___Data | None = ...,
+        decoded: global___Data | None = ...,
         encrypted: builtins.bytes = ...,
         id: builtins.int = ...,
         rx_time: builtins.int | None = ...,
         rx_snr: builtins.float = ...,
         hop_limit: builtins.int = ...,
         want_ack: builtins.bool = ...,
-        priority: Global___MeshPacket.Priority.ValueType = ...,
+        priority: global___MeshPacket.Priority.ValueType = ...,
         rx_rssi: builtins.int | None = ...,
-        delayed: Global___MeshPacket.Delayed.ValueType = ...,
+        delayed: global___MeshPacket.Delayed.ValueType = ...,
         via_mqtt: builtins.bool = ...,
         hop_start: builtins.int = ...,
         public_key: builtins.bytes = ...,
@@ -3397,27 +3607,21 @@ class MeshPacket(google.protobuf.message.Message):
         next_hop: builtins.int = ...,
         relay_node: builtins.int = ...,
         tx_after: builtins.int = ...,
-        transport_mechanism: Global___MeshPacket.TransportMechanism.ValueType = ...,
+        transport_mechanism: global___MeshPacket.TransportMechanism.ValueType = ...,
         xeddsa_signed: builtins.bool = ...,
+        ack_proof_status: global___MeshPacket.AckProofStatus.ValueType = ...,
+        slot_parity: global___MeshPacket.SlotParity.ValueType = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_rx_rssi", b"_rx_rssi", "_rx_time", b"_rx_time", "decoded", b"decoded", "encrypted", b"encrypted", "payload_variant", b"payload_variant", "rx_rssi", b"rx_rssi", "rx_time", b"rx_time"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_rx_rssi", b"_rx_rssi", "_rx_time", b"_rx_time", "channel", b"channel", "decoded", b"decoded", "delayed", b"delayed", "encrypted", b"encrypted", "from", b"from", "hop_limit", b"hop_limit", "hop_start", b"hop_start", "id", b"id", "next_hop", b"next_hop", "payload_variant", b"payload_variant", "pki_encrypted", b"pki_encrypted", "priority", b"priority", "public_key", b"public_key", "relay_node", b"relay_node", "rx_rssi", b"rx_rssi", "rx_snr", b"rx_snr", "rx_time", b"rx_time", "to", b"to", "transport_mechanism", b"transport_mechanism", "tx_after", b"tx_after", "via_mqtt", b"via_mqtt", "want_ack", b"want_ack", "xeddsa_signed", b"xeddsa_signed"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__rx_rssi: typing_extensions.TypeAlias = typing.Literal["rx_rssi"]
-    _WhichOneofArgType__rx_rssi: typing_extensions.TypeAlias = typing.Literal["_rx_rssi", b"_rx_rssi"]
-    _WhichOneofReturnType__rx_time: typing_extensions.TypeAlias = typing.Literal["rx_time"]
-    _WhichOneofArgType__rx_time: typing_extensions.TypeAlias = typing.Literal["_rx_time", b"_rx_time"]
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["decoded", "encrypted"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
+    def HasField(self, field_name: typing.Literal["_rx_rssi", b"_rx_rssi", "_rx_time", b"_rx_time", "decoded", b"decoded", "encrypted", b"encrypted", "payload_variant", b"payload_variant", "rx_rssi", b"rx_rssi", "rx_time", b"rx_time"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_rx_rssi", b"_rx_rssi", "_rx_time", b"_rx_time", "ack_proof_status", b"ack_proof_status", "channel", b"channel", "decoded", b"decoded", "delayed", b"delayed", "encrypted", b"encrypted", "from", b"from", "hop_limit", b"hop_limit", "hop_start", b"hop_start", "id", b"id", "next_hop", b"next_hop", "payload_variant", b"payload_variant", "pki_encrypted", b"pki_encrypted", "priority", b"priority", "public_key", b"public_key", "relay_node", b"relay_node", "rx_rssi", b"rx_rssi", "rx_snr", b"rx_snr", "rx_time", b"rx_time", "slot_parity", b"slot_parity", "to", b"to", "transport_mechanism", b"transport_mechanism", "tx_after", b"tx_after", "via_mqtt", b"via_mqtt", "want_ack", b"want_ack", "xeddsa_signed", b"xeddsa_signed"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__rx_rssi) -> _WhichOneofReturnType__rx_rssi | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_rx_rssi", b"_rx_rssi"]) -> typing.Literal["rx_rssi"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__rx_time) -> _WhichOneofReturnType__rx_time | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_rx_time", b"_rx_time"]) -> typing.Literal["rx_time"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["decoded", "encrypted"] | None: ...
 
-Global___MeshPacket: typing_extensions.TypeAlias = MeshPacket
+global___MeshPacket = MeshPacket
 
 @typing.final
 class NodeInfo(google.protobuf.message.Message):
@@ -3456,6 +3660,7 @@ class NodeInfo(google.protobuf.message.Message):
     IS_KEY_MANUALLY_VERIFIED_FIELD_NUMBER: builtins.int
     IS_MUTED_FIELD_NUMBER: builtins.int
     HAS_XEDDSA_SIGNED_FIELD_NUMBER: builtins.int
+    HEARD_ON_CURRENT_LORA_FIELD_NUMBER: builtins.int
     num: builtins.int
     """
     The node number
@@ -3514,14 +3719,31 @@ class NodeInfo(google.protobuf.message.Message):
     Persists between NodeDB internal clean ups
     LSB 1 of the bitfield
     """
+    heard_on_current_lora: builtins.bool
+    """
+    True if we have heard this node over RF on the LoRa configuration the
+    radio is using right now. Derived on the device rather than stored: each
+    node records the frequency slot it was last heard on, and this reports
+    whether that slot matches the one the radio is currently committed to.
+    The slot covers the region, modem preset (or the custom bandwidth/spread
+    factor/coding rate when use_preset is false), override_frequency,
+    channel_num and the primary channel name.
+    Because it is derived, leaving a configuration and returning to it
+    restores the previous answers, so a client sweeping through presets to
+    listen for traffic does not disturb them.
+    Not set for nodes heard only over MQTT, which reach us over the internet
+    rather than over our own radio - see via_mqtt - nor for nodes added as a
+    shared contact, which have never been heard over RF at all.
+    Derived from LSB 11 and bits 12..23 of NodeInfoLite.bitfield.
+    """
     @property
-    def user(self) -> Global___User:
+    def user(self) -> global___User:
         """
         The user info for this node
         """
 
     @property
-    def position(self) -> Global___Position:
+    def position(self) -> global___Position:
         """
         This position data. Note: before 1.2.14 we would also store the last time we've heard from this node in position.time, that is no longer true.
         Position.time now indicates the last time we received a POSITION from that node.
@@ -3537,8 +3759,8 @@ class NodeInfo(google.protobuf.message.Message):
         self,
         *,
         num: builtins.int = ...,
-        user: Global___User | None = ...,
-        position: Global___Position | None = ...,
+        user: global___User | None = ...,
+        position: global___Position | None = ...,
         snr: builtins.float = ...,
         last_heard: builtins.int = ...,
         device_metrics: telemetry_pb2.DeviceMetrics | None = ...,
@@ -3550,16 +3772,13 @@ class NodeInfo(google.protobuf.message.Message):
         is_key_manually_verified: builtins.bool = ...,
         is_muted: builtins.bool = ...,
         has_xeddsa_signed: builtins.bool = ...,
+        heard_on_current_lora: builtins.bool = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away", "device_metrics", b"device_metrics", "hops_away", b"hops_away", "position", b"position", "user", b"user"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away", "channel", b"channel", "device_metrics", b"device_metrics", "has_xeddsa_signed", b"has_xeddsa_signed", "hops_away", b"hops_away", "is_favorite", b"is_favorite", "is_ignored", b"is_ignored", "is_key_manually_verified", b"is_key_manually_verified", "is_muted", b"is_muted", "last_heard", b"last_heard", "num", b"num", "position", b"position", "snr", b"snr", "user", b"user", "via_mqtt", b"via_mqtt"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__hops_away: typing_extensions.TypeAlias = typing.Literal["hops_away"]
-    _WhichOneofArgType__hops_away: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__hops_away) -> _WhichOneofReturnType__hops_away | None: ...
+    def HasField(self, field_name: typing.Literal["_hops_away", b"_hops_away", "device_metrics", b"device_metrics", "hops_away", b"hops_away", "position", b"position", "user", b"user"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_hops_away", b"_hops_away", "channel", b"channel", "device_metrics", b"device_metrics", "has_xeddsa_signed", b"has_xeddsa_signed", "heard_on_current_lora", b"heard_on_current_lora", "hops_away", b"hops_away", "is_favorite", b"is_favorite", "is_ignored", b"is_ignored", "is_key_manually_verified", b"is_key_manually_verified", "is_muted", b"is_muted", "last_heard", b"last_heard", "num", b"num", "position", b"position", "snr", b"snr", "user", b"user", "via_mqtt", b"via_mqtt"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_hops_away", b"_hops_away"]) -> typing.Literal["hops_away"] | None: ...
 
-Global___NodeInfo: typing_extensions.TypeAlias = NodeInfo
+global___NodeInfo = NodeInfo
 
 @typing.final
 class MyNodeInfo(google.protobuf.message.Message):
@@ -3601,7 +3820,7 @@ class MyNodeInfo(google.protobuf.message.Message):
     """
     The PlatformIO environment used to build this firmware
     """
-    firmware_edition: Global___FirmwareEdition.ValueType
+    firmware_edition: global___FirmwareEdition.ValueType
     """
     The indicator for whether this device is running event firmware and which
     """
@@ -3618,13 +3837,12 @@ class MyNodeInfo(google.protobuf.message.Message):
         min_app_version: builtins.int = ...,
         device_id: builtins.bytes = ...,
         pio_env: builtins.str = ...,
-        firmware_edition: Global___FirmwareEdition.ValueType = ...,
+        firmware_edition: global___FirmwareEdition.ValueType = ...,
         nodedb_count: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["device_id", b"device_id", "firmware_edition", b"firmware_edition", "min_app_version", b"min_app_version", "my_node_num", b"my_node_num", "nodedb_count", b"nodedb_count", "pio_env", b"pio_env", "reboot_count", b"reboot_count"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["device_id", b"device_id", "firmware_edition", b"firmware_edition", "min_app_version", b"min_app_version", "my_node_num", b"my_node_num", "nodedb_count", b"nodedb_count", "pio_env", b"pio_env", "reboot_count", b"reboot_count"]) -> None: ...
 
-Global___MyNodeInfo: typing_extensions.TypeAlias = MyNodeInfo
+global___MyNodeInfo = MyNodeInfo
 
 @typing.final
 class LogRecord(google.protobuf.message.Message):
@@ -3723,7 +3941,7 @@ class LogRecord(google.protobuf.message.Message):
     """
     Usually based on thread name - if known
     """
-    level: Global___LogRecord.Level.ValueType
+    level: global___LogRecord.Level.ValueType
     """
     Not yet set
     """
@@ -3733,12 +3951,11 @@ class LogRecord(google.protobuf.message.Message):
         message: builtins.str = ...,
         time: builtins.int = ...,
         source: builtins.str = ...,
-        level: Global___LogRecord.Level.ValueType = ...,
+        level: global___LogRecord.Level.ValueType = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["level", b"level", "message", b"message", "source", b"source", "time", b"time"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["level", b"level", "message", b"message", "source", b"source", "time", b"time"]) -> None: ...
 
-Global___LogRecord: typing_extensions.TypeAlias = LogRecord
+global___LogRecord = LogRecord
 
 @typing.final
 class QueueStatus(google.protobuf.message.Message):
@@ -3764,10 +3981,9 @@ class QueueStatus(google.protobuf.message.Message):
         maxlen: builtins.int = ...,
         mesh_packet_id: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["free", b"free", "maxlen", b"maxlen", "mesh_packet_id", b"mesh_packet_id", "res", b"res"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["free", b"free", "maxlen", b"maxlen", "mesh_packet_id", b"mesh_packet_id", "res", b"res"]) -> None: ...
 
-Global___QueueStatus: typing_extensions.TypeAlias = QueueStatus
+global___QueueStatus = QueueStatus
 
 @typing.final
 class FromRadio(google.protobuf.message.Message):
@@ -3799,6 +4015,8 @@ class FromRadio(google.protobuf.message.Message):
     DEVICEUICONFIG_FIELD_NUMBER: builtins.int
     LOCKDOWN_STATUS_FIELD_NUMBER: builtins.int
     REGION_PRESETS_FIELD_NUMBER: builtins.int
+    DISPLAY_FRAME_FIELD_NUMBER: builtins.int
+    DISPLAY_PALETTE_FIELD_NUMBER: builtins.int
     id: builtins.int
     """
     The packet id, used to allow the phone to request missing read packets from the FIFO,
@@ -3819,20 +4037,20 @@ class FromRadio(google.protobuf.message.Message):
     NOTE: This ID must not change - to keep (minimal) compatibility with <1.2 version of android apps.
     """
     @property
-    def packet(self) -> Global___MeshPacket:
+    def packet(self) -> global___MeshPacket:
         """
         Log levels, chosen to match python logging conventions.
         """
 
     @property
-    def my_info(self) -> Global___MyNodeInfo:
+    def my_info(self) -> global___MyNodeInfo:
         """
         Tells the phone what our node number is, can be -1 if we've not yet joined a mesh.
         NOTE: This ID must not change - to keep (minimal) compatibility with <1.2 version of android apps.
         """
 
     @property
-    def node_info(self) -> Global___NodeInfo:
+    def node_info(self) -> global___NodeInfo:
         """
         One packet is sent for each node in the on radio DB
         starts over with the first node in our DB
@@ -3845,7 +4063,7 @@ class FromRadio(google.protobuf.message.Message):
         """
 
     @property
-    def log_record(self) -> Global___LogRecord:
+    def log_record(self) -> global___LogRecord:
         """
         Set to send debug console output over our protobuf stream
         """
@@ -3863,7 +4081,7 @@ class FromRadio(google.protobuf.message.Message):
         """
 
     @property
-    def queueStatus(self) -> Global___QueueStatus:
+    def queueStatus(self) -> global___QueueStatus:
         """
         Queue status info
         """
@@ -3875,25 +4093,25 @@ class FromRadio(google.protobuf.message.Message):
         """
 
     @property
-    def metadata(self) -> Global___DeviceMetadata:
+    def metadata(self) -> global___DeviceMetadata:
         """
         Device metadata message
         """
 
     @property
-    def mqttClientProxyMessage(self) -> Global___MqttClientProxyMessage:
+    def mqttClientProxyMessage(self) -> global___MqttClientProxyMessage:
         """
         MQTT Client Proxy Message (device sending to client / phone for publishing to MQTT)
         """
 
     @property
-    def fileInfo(self) -> Global___FileInfo:
+    def fileInfo(self) -> global___FileInfo:
         """
         File system manifest messages
         """
 
     @property
-    def clientNotification(self) -> Global___ClientNotification:
+    def clientNotification(self) -> global___ClientNotification:
         """
         Notification message to the client
         """
@@ -3905,7 +4123,7 @@ class FromRadio(google.protobuf.message.Message):
         """
 
     @property
-    def lockdown_status(self) -> Global___LockdownStatus:
+    def lockdown_status(self) -> global___LockdownStatus:
         """
         Lockdown state notification for hardened firmware builds.
         Sent post-config (so unauthorized clients learn they must
@@ -3915,7 +4133,7 @@ class FromRadio(google.protobuf.message.Message):
         """
 
     @property
-    def region_presets(self) -> Global___LoRaRegionPresetMap:
+    def region_presets(self) -> global___LoRaRegionPresetMap:
         """
         Map of which modem presets are legal in each LoRa region. Sent once
         during the want_config handshake (right after `metadata`, before the
@@ -3924,38 +4142,330 @@ class FromRadio(google.protobuf.message.Message):
         any group carries no constraint info and should not be restricted.
         """
 
+    @property
+    def display_frame(self) -> global___DisplayFrame:
+        """
+        One chunk of the device's display framebuffer, sent while display
+        mirroring is active (see AdminMessage.set_display_mirror and
+        AdminMessage.get_display_frame_request).
+        """
+
+    @property
+    def display_palette(self) -> global___DisplayPalette:
+        """
+        One chunk of the color palette referenced by display_frame's
+        palette_signature (see DisplayPalette).
+        """
+
     def __init__(
         self,
         *,
         id: builtins.int = ...,
-        packet: Global___MeshPacket | None = ...,
-        my_info: Global___MyNodeInfo | None = ...,
-        node_info: Global___NodeInfo | None = ...,
+        packet: global___MeshPacket | None = ...,
+        my_info: global___MyNodeInfo | None = ...,
+        node_info: global___NodeInfo | None = ...,
         config: config_pb2.Config | None = ...,
-        log_record: Global___LogRecord | None = ...,
+        log_record: global___LogRecord | None = ...,
         config_complete_id: builtins.int = ...,
         rebooted: builtins.bool = ...,
         moduleConfig: module_config_pb2.ModuleConfig | None = ...,
         channel: channel_pb2.Channel | None = ...,
-        queueStatus: Global___QueueStatus | None = ...,
+        queueStatus: global___QueueStatus | None = ...,
         xmodemPacket: xmodem_pb2.XModem | None = ...,
-        metadata: Global___DeviceMetadata | None = ...,
-        mqttClientProxyMessage: Global___MqttClientProxyMessage | None = ...,
-        fileInfo: Global___FileInfo | None = ...,
-        clientNotification: Global___ClientNotification | None = ...,
+        metadata: global___DeviceMetadata | None = ...,
+        mqttClientProxyMessage: global___MqttClientProxyMessage | None = ...,
+        fileInfo: global___FileInfo | None = ...,
+        clientNotification: global___ClientNotification | None = ...,
         deviceuiConfig: device_ui_pb2.DeviceUIConfig | None = ...,
-        lockdown_status: Global___LockdownStatus | None = ...,
-        region_presets: Global___LoRaRegionPresetMap | None = ...,
+        lockdown_status: global___LockdownStatus | None = ...,
+        region_presets: global___LoRaRegionPresetMap | None = ...,
+        display_frame: global___DisplayFrame | None = ...,
+        display_palette: global___DisplayPalette | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["channel", b"channel", "clientNotification", b"clientNotification", "config", b"config", "config_complete_id", b"config_complete_id", "deviceuiConfig", b"deviceuiConfig", "fileInfo", b"fileInfo", "lockdown_status", b"lockdown_status", "log_record", b"log_record", "metadata", b"metadata", "moduleConfig", b"moduleConfig", "mqttClientProxyMessage", b"mqttClientProxyMessage", "my_info", b"my_info", "node_info", b"node_info", "packet", b"packet", "payload_variant", b"payload_variant", "queueStatus", b"queueStatus", "rebooted", b"rebooted", "region_presets", b"region_presets", "xmodemPacket", b"xmodemPacket"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["channel", b"channel", "clientNotification", b"clientNotification", "config", b"config", "config_complete_id", b"config_complete_id", "deviceuiConfig", b"deviceuiConfig", "fileInfo", b"fileInfo", "id", b"id", "lockdown_status", b"lockdown_status", "log_record", b"log_record", "metadata", b"metadata", "moduleConfig", b"moduleConfig", "mqttClientProxyMessage", b"mqttClientProxyMessage", "my_info", b"my_info", "node_info", b"node_info", "packet", b"packet", "payload_variant", b"payload_variant", "queueStatus", b"queueStatus", "rebooted", b"rebooted", "region_presets", b"region_presets", "xmodemPacket", b"xmodemPacket"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["packet", "my_info", "node_info", "config", "log_record", "config_complete_id", "rebooted", "moduleConfig", "channel", "queueStatus", "xmodemPacket", "metadata", "mqttClientProxyMessage", "fileInfo", "clientNotification", "deviceuiConfig", "lockdown_status", "region_presets"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["channel", b"channel", "clientNotification", b"clientNotification", "config", b"config", "config_complete_id", b"config_complete_id", "deviceuiConfig", b"deviceuiConfig", "display_frame", b"display_frame", "display_palette", b"display_palette", "fileInfo", b"fileInfo", "lockdown_status", b"lockdown_status", "log_record", b"log_record", "metadata", b"metadata", "moduleConfig", b"moduleConfig", "mqttClientProxyMessage", b"mqttClientProxyMessage", "my_info", b"my_info", "node_info", b"node_info", "packet", b"packet", "payload_variant", b"payload_variant", "queueStatus", b"queueStatus", "rebooted", b"rebooted", "region_presets", b"region_presets", "xmodemPacket", b"xmodemPacket"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["channel", b"channel", "clientNotification", b"clientNotification", "config", b"config", "config_complete_id", b"config_complete_id", "deviceuiConfig", b"deviceuiConfig", "display_frame", b"display_frame", "display_palette", b"display_palette", "fileInfo", b"fileInfo", "id", b"id", "lockdown_status", b"lockdown_status", "log_record", b"log_record", "metadata", b"metadata", "moduleConfig", b"moduleConfig", "mqttClientProxyMessage", b"mqttClientProxyMessage", "my_info", b"my_info", "node_info", b"node_info", "packet", b"packet", "payload_variant", b"payload_variant", "queueStatus", b"queueStatus", "rebooted", b"rebooted", "region_presets", b"region_presets", "xmodemPacket", b"xmodemPacket"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["packet", "my_info", "node_info", "config", "log_record", "config_complete_id", "rebooted", "moduleConfig", "channel", "queueStatus", "xmodemPacket", "metadata", "mqttClientProxyMessage", "fileInfo", "clientNotification", "deviceuiConfig", "lockdown_status", "region_presets", "display_frame", "display_palette"] | None: ...
 
-Global___FromRadio: typing_extensions.TypeAlias = FromRadio
+global___FromRadio = FromRadio
+
+@typing.final
+class DisplayFrame(google.protobuf.message.Message):
+    """
+    A chunk of the device's display framebuffer, streamed to the local client
+    over BLE/serial/TCP. Frames larger than one chunk are split by byte offset;
+    a chunk with offset + data length == total_size completes the frame.
+    This is application-level chunking of a framebuffer into several complete
+    FromRadio messages, and is unrelated to ClientApiChunkedPayload, which
+    splits ONE serialized FromRadio across a small BLE MTU. A frame cannot ride
+    that wrapper: FromRadio is statically capped at MAX_TO_FROM_RADIO_SIZE, far
+    below a full framebuffer. The two compose - a chunked-transport client
+    receives these frames through it.
+
+    Chunks of one frame arrive contiguously (no other display_frame between
+    them; display_palette messages may interleave) and in offset order, so a
+    client never has to reorder. It does have to check for loss: the queue to
+    the client drops its oldest entry when full, and a frame in flight can be
+    truncated when mirroring is disabled. A client MUST verify that offset
+    equals the number of bytes it has already accumulated for this frame_id,
+    and discard the partial frame on any gap or frame_id change. An incomplete
+    frame must never be rendered.
+    """
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    class _Format:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _FormatEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[DisplayFrame._Format.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        FORMAT_UNSPECIFIED: DisplayFrame._Format.ValueType  # 0
+        """
+        Default; should not be sent.
+        """
+        MONO_VLSB: DisplayFrame._Format.ValueType  # 1
+        """
+        1 bit per pixel, vertical LSB-first pages (SSD1306/OLEDDisplay layout):
+        byte index = x + (y / 8) * width, bit index = y % 8.
+        """
+        RGB565: DisplayFrame._Format.ValueType  # 2
+        """
+        16 bits per pixel, RGB565 in little-endian byte order, rows tightly
+        packed. Used with the partial-update rect fields: data covers only
+        the rectangle. Streamed by LVGL-based color UIs.
+        """
+
+    class Format(_Format, metaclass=_FormatEnumTypeWrapper):
+        """
+        Pixel encodings of the framebuffer bytes.
+        """
+
+    FORMAT_UNSPECIFIED: DisplayFrame.Format.ValueType  # 0
+    """
+    Default; should not be sent.
+    """
+    MONO_VLSB: DisplayFrame.Format.ValueType  # 1
+    """
+    1 bit per pixel, vertical LSB-first pages (SSD1306/OLEDDisplay layout):
+    byte index = x + (y / 8) * width, bit index = y % 8.
+    """
+    RGB565: DisplayFrame.Format.ValueType  # 2
+    """
+    16 bits per pixel, RGB565 in little-endian byte order, rows tightly
+    packed. Used with the partial-update rect fields: data covers only
+    the rectangle. Streamed by LVGL-based color UIs.
+    """
+
+    WIDTH_FIELD_NUMBER: builtins.int
+    HEIGHT_FIELD_NUMBER: builtins.int
+    FORMAT_FIELD_NUMBER: builtins.int
+    FRAME_ID_FIELD_NUMBER: builtins.int
+    OFFSET_FIELD_NUMBER: builtins.int
+    TOTAL_SIZE_FIELD_NUMBER: builtins.int
+    DATA_FIELD_NUMBER: builtins.int
+    RECT_X_FIELD_NUMBER: builtins.int
+    RECT_Y_FIELD_NUMBER: builtins.int
+    RECT_WIDTH_FIELD_NUMBER: builtins.int
+    RECT_HEIGHT_FIELD_NUMBER: builtins.int
+    PALETTE_SIGNATURE_FIELD_NUMBER: builtins.int
+    width: builtins.int
+    """
+    Display width in pixels.
+    """
+    height: builtins.int
+    """
+    Display height in pixels.
+    """
+    format: global___DisplayFrame.Format.ValueType
+    """
+    Pixel encoding of data.
+    """
+    frame_id: builtins.int
+    """
+    Frame counter, constant across the chunks of one frame, so a change
+    marks the start of a new frame. It cannot reveal loss WITHIN a frame,
+    since every chunk of that frame carries the same value; only offset
+    contiguity can. Increments per captured frame, wraps at uint32 range,
+    and restarts from 1 on device reboot, so treat any change as "a new
+    frame" rather than as an ordering guarantee.
+    """
+    offset: builtins.int
+    """
+    Byte offset of this chunk within the full frame buffer.
+    """
+    total_size: builtins.int
+    """
+    Total size in bytes of the full frame buffer.
+    """
+    data: builtins.bytes
+    """
+    The framebuffer bytes for this chunk.
+    """
+    rect_x: builtins.int
+    """
+    Optional partial-update rectangle (dirty-rect streaming from LVGL-based
+    color UIs, format RGB565). A zero rect_width or rect_height means the
+    full panel in that axis, so data carries the pixels of the resulting
+    rectangle and offset/total_size describe that rectangle's own buffer;
+    width/height above always remain the full display dimensions, and each
+    rectangle is an independently completed unit under its own frame_id.
+    MONO_VLSB frames never set these fields.
+    """
+    rect_y: builtins.int
+    """
+    See rect_x.
+    """
+    rect_width: builtins.int
+    """
+    See rect_x.
+    """
+    rect_height: builtins.int
+    """
+    See rect_x.
+    """
+    palette_signature: builtins.int
+    """
+    Identity of the DisplayPalette that colorizes this frame, matching
+    DisplayPalette.signature. 0 when the device renders monochrome (no
+    color panel); clients without the referenced palette yet should render
+    monochrome until its chunks arrive.
+    """
+    def __init__(
+        self,
+        *,
+        width: builtins.int = ...,
+        height: builtins.int = ...,
+        format: global___DisplayFrame.Format.ValueType = ...,
+        frame_id: builtins.int = ...,
+        offset: builtins.int = ...,
+        total_size: builtins.int = ...,
+        data: builtins.bytes = ...,
+        rect_x: builtins.int = ...,
+        rect_y: builtins.int = ...,
+        rect_width: builtins.int = ...,
+        rect_height: builtins.int = ...,
+        palette_signature: builtins.int = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["data", b"data", "format", b"format", "frame_id", b"frame_id", "height", b"height", "offset", b"offset", "palette_signature", b"palette_signature", "rect_height", b"rect_height", "rect_width", b"rect_width", "rect_x", b"rect_x", "rect_y", b"rect_y", "total_size", b"total_size", "width", b"width"]) -> None: ...
+
+global___DisplayFrame = DisplayFrame
+
+@typing.final
+class DisplayPalette(google.protobuf.message.Message):
+    """
+    Colorization palette for DisplayFrame streams from devices that paint the
+    1bpp base UI onto a color panel. The panel applies per-region on/off
+    colors at flush time; streaming the same region table lets a client
+    render the mirror in the panel's true colors at 1bpp bandwidth.
+    Sent as FromRadio.display_palette, split by region index when the table
+    exceeds one message; re-sent only when the region layout or theme changes
+    (the signature changes with it). Regions are ordered by table index; a
+    region with a higher table index overrides lower-indexed ones where they
+    overlap, regardless of chunk boundaries. A client holding partial chunks
+    of a signature that no longer matches incoming chunks should discard
+    them. All colors are RGB565 in logical bit layout (RRRRRGGGGGGBBBBB).
+    """
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    @typing.final
+    class ColorRegion(google.protobuf.message.Message):
+        """
+        One colorized rectangle of the display.
+        """
+
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        X_FIELD_NUMBER: builtins.int
+        Y_FIELD_NUMBER: builtins.int
+        WIDTH_FIELD_NUMBER: builtins.int
+        HEIGHT_FIELD_NUMBER: builtins.int
+        ON_COLOR_FIELD_NUMBER: builtins.int
+        OFF_COLOR_FIELD_NUMBER: builtins.int
+        x: builtins.int
+        """
+        Region origin and size in pixels.
+        """
+        y: builtins.int
+        """
+        See x.
+        """
+        width: builtins.int
+        """
+        See x.
+        """
+        height: builtins.int
+        """
+        See x.
+        """
+        on_color: builtins.int
+        """
+        RGB565 drawn for set (1) pixels inside this region.
+        """
+        off_color: builtins.int
+        """
+        RGB565 drawn for clear (0) pixels inside this region.
+        """
+        def __init__(
+            self,
+            *,
+            x: builtins.int = ...,
+            y: builtins.int = ...,
+            width: builtins.int = ...,
+            height: builtins.int = ...,
+            on_color: builtins.int = ...,
+            off_color: builtins.int = ...,
+        ) -> None: ...
+        def ClearField(self, field_name: typing.Literal["height", b"height", "off_color", b"off_color", "on_color", b"on_color", "width", b"width", "x", b"x", "y", b"y"]) -> None: ...
+
+    SIGNATURE_FIELD_NUMBER: builtins.int
+    DEFAULT_ON_COLOR_FIELD_NUMBER: builtins.int
+    DEFAULT_OFF_COLOR_FIELD_NUMBER: builtins.int
+    REGION_OFFSET_FIELD_NUMBER: builtins.int
+    REGION_TOTAL_FIELD_NUMBER: builtins.int
+    REGIONS_FIELD_NUMBER: builtins.int
+    signature: builtins.int
+    """
+    Identity of this palette; DisplayFrame.palette_signature references it.
+    Changes whenever the region table or theme changes. Never 0, which
+    DisplayFrame.palette_signature reserves for monochrome.
+    """
+    default_on_color: builtins.int
+    """
+    RGB565 for set pixels outside all regions. The region_offset 0 chunk is authoritative.
+    """
+    default_off_color: builtins.int
+    """
+    RGB565 for clear pixels outside all regions. The region_offset 0 chunk is authoritative.
+    """
+    region_offset: builtins.int
+    """
+    Table index of the first region in this chunk.
+    """
+    region_total: builtins.int
+    """
+    Total regions in the complete palette; region_offset + regions length
+    == region_total completes it.
+    """
+    @property
+    def regions(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___DisplayPalette.ColorRegion]:
+        """
+        The regions of this chunk, in table order.
+        """
+
+    def __init__(
+        self,
+        *,
+        signature: builtins.int = ...,
+        default_on_color: builtins.int = ...,
+        default_off_color: builtins.int = ...,
+        region_offset: builtins.int = ...,
+        region_total: builtins.int = ...,
+        regions: collections.abc.Iterable[global___DisplayPalette.ColorRegion] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["default_off_color", b"default_off_color", "default_on_color", b"default_on_color", "region_offset", b"region_offset", "region_total", b"region_total", "regions", b"regions", "signature", b"signature"]) -> None: ...
+
+global___DisplayPalette = DisplayPalette
 
 @typing.final
 class LockdownStatus(google.protobuf.message.Message):
@@ -4048,20 +4558,20 @@ class LockdownStatus(google.protobuf.message.Message):
     BOOTS_REMAINING_FIELD_NUMBER: builtins.int
     VALID_UNTIL_EPOCH_FIELD_NUMBER: builtins.int
     BACKOFF_SECONDS_FIELD_NUMBER: builtins.int
-    state: Global___LockdownStatus.State.ValueType
+    state: global___LockdownStatus.State.ValueType
     """Current lockdown state being reported."""
     lock_reason: builtins.str
     """
     For LOCKED: machine-readable reason. Known values:
-      "needs_auth"        — storage already unlocked, client must auth
-      "token_missing"     — no boot token on flash
-      "token_expired"     — boot token wall-clock TTL elapsed
-      "token_boots_zero"  — boot token boot-count TTL exhausted
-      "token_hmac_fail"   — token tampered or wrong device
-      "token_dek_fail"    — token DEK decrypt failed
-      "token_wrong_size"  — token file corrupted
-      "token_bad_magic"   — token file corrupted
-      "not_provisioned"   — should generally use NEEDS_PROVISION state instead
+      "needs_auth"        - storage already unlocked, client must auth
+      "token_missing"     - no boot token on flash
+      "token_expired"     - boot token wall-clock TTL elapsed
+      "token_boots_zero"  - boot token boot-count TTL exhausted
+      "token_hmac_fail"   - token tampered or wrong device
+      "token_dek_fail"    - token DEK decrypt failed
+      "token_wrong_size"  - token file corrupted
+      "token_bad_magic"   - token file corrupted
+      "not_provisioned"   - should generally use NEEDS_PROVISION state instead
     Other values may be added; clients should treat unknown values as
     "locked, ask for passphrase".
     """
@@ -4084,16 +4594,15 @@ class LockdownStatus(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        state: Global___LockdownStatus.State.ValueType = ...,
+        state: global___LockdownStatus.State.ValueType = ...,
         lock_reason: builtins.str = ...,
         boots_remaining: builtins.int = ...,
         valid_until_epoch: builtins.int = ...,
         backoff_seconds: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["backoff_seconds", b"backoff_seconds", "boots_remaining", b"boots_remaining", "lock_reason", b"lock_reason", "state", b"state", "valid_until_epoch", b"valid_until_epoch"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["backoff_seconds", b"backoff_seconds", "boots_remaining", b"boots_remaining", "lock_reason", b"lock_reason", "state", b"state", "valid_until_epoch", b"valid_until_epoch"]) -> None: ...
 
-Global___LockdownStatus: typing_extensions.TypeAlias = LockdownStatus
+global___LockdownStatus = LockdownStatus
 
 @typing.final
 class ClientNotification(google.protobuf.message.Message):
@@ -4106,10 +4615,427 @@ class ClientNotification(google.protobuf.message.Message):
 
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
+    class _NotificationType:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _NotificationTypeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[ClientNotification._NotificationType.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        UNSET: ClientNotification._NotificationType.ValueType  # 0
+        """
+        Not set. Older firmware, or a message without its own type.
+        """
+        POSITION_SHARING_DISABLED: ClientNotification._NotificationType.ValueType  # 1
+        """
+        Position packet rejected: location sharing is disabled on this channel.
+        """
+        TRACEROUTE_RATE_LIMITED: ClientNotification._NotificationType.ValueType  # 2
+        """
+        Traceroute rejected: only one may be sent every 30 seconds.
+        """
+        TRACEROUTE_BROADCAST_REJECTED: ClientNotification._NotificationType.ValueType  # 3
+        """
+        Traceroute rejected: multi-hop traceroute to the broadcast address is not allowed.
+        """
+        DUTY_CYCLE_LIMIT_EXCEEDED: ClientNotification._NotificationType.ValueType  # 4
+        """
+        Send aborted: the duty cycle limit is exceeded. The message gives the minutes until sending resumes.
+        """
+        POSITION_SENT_SLEEPING: ClientNotification._NotificationType.ValueType  # 5
+        """
+        Power-saving tracker sent its position and is about to sleep for the broadcast interval.
+        """
+        TELEMETRY_SENT_SLEEPING: ClientNotification._NotificationType.ValueType  # 6
+        """
+        Power-saving sensor sent its telemetry and is about to sleep for the update interval.
+        """
+        KEY_VERIFICATION_NUMBER_INFORM: ClientNotification._NotificationType.ValueType  # 7
+        """
+        Incoming key verification: display the security number. Carries key_verification_number_inform.
+        """
+        KEY_VERIFICATION_NUMBER_REQUEST: ClientNotification._NotificationType.ValueType  # 8
+        """
+        Outgoing key verification: enter the security number shown on the remote node. Carries key_verification_number_request.
+        """
+        KEY_VERIFICATION_FINAL_INCOMING: ClientNotification._NotificationType.ValueType  # 9
+        """
+        Final confirmation of an incoming key verification. Carries key_verification_final.
+        """
+        KEY_VERIFICATION_FINAL_OUTGOING: ClientNotification._NotificationType.ValueType  # 10
+        """
+        Final confirmation of an outgoing key verification. Carries key_verification_final.
+        """
+        KEY_VERIFICATION_LICENSED_UNAVAILABLE: ClientNotification._NotificationType.ValueType  # 11
+        """
+        Key verification is unavailable in licensed (ham) mode.
+        """
+        DUPLICATED_PUBLIC_KEY: ClientNotification._NotificationType.ValueType  # 12
+        """
+        A remote node advertised this node's public key; the key may be compromised.
+        """
+        LOW_ENTROPY_KEY_REGENERATED: ClientNotification._NotificationType.ValueType  # 13
+        """
+        Compromised (low-entropy) keys were detected at boot and regenerated.
+        """
+        LOW_ENTROPY_KEY_RESTORE_REJECTED: ClientNotification._NotificationType.ValueType  # 14
+        """
+        A restored key is a known low-entropy key; a new key was generated and the node number changed.
+        """
+        LICENSED_MODE_ACTIVATED: ClientNotification._NotificationType.ValueType  # 15
+        """
+        Licensed mode activated: the admin channel and encryption were removed from all channels.
+        """
+        LICENSED_IDENTITY_WILL_CHANGE: ClientNotification._NotificationType.ValueType  # 16
+        """
+        Licensed signing needs an identity key; the node identity will change after key generation.
+        """
+        LICENSED_IDENTITY_CHANGED: ClientNotification._NotificationType.ValueType  # 17
+        """
+        Licensed signing generated a new identity key; the node identity changed.
+        """
+        PROTECTED_NODE_LIMIT_REACHED: ClientNotification._NotificationType.ValueType  # 18
+        """
+        Favorite or ignore refused: the protected-node limit is reached.
+        """
+        ROUTER_REBROADCAST_NONE_REJECTED: ClientNotification._NotificationType.ValueType  # 19
+        """
+        Rebroadcast mode NONE is not allowed for a router role; it was set to ALL.
+        """
+        PACKET_SIGNATURE_POLICY_UNAVAILABLE: ClientNotification._NotificationType.ValueType  # 20
+        """
+        The packet signature policy is unavailable on this firmware build; it was set to COMPATIBLE.
+        """
+        MANAGED_MODE_REQUIRES_ADMIN_KEY: ClientNotification._NotificationType.ValueType  # 21
+        """
+        Managed mode needs at least one admin public key; it was left disabled.
+        """
+        PUBLIC_CHANNEL_POSITION_PRECISION_REDUCED: ClientNotification._NotificationType.ValueType  # 22
+        """
+        Precise position is not allowed on a public channel; precision was reduced.
+        """
+        CHANNEL_BLANK_PSK: ClientNotification._NotificationType.ValueType  # 23
+        """
+        A channel has a blank PSK (no encryption) instead of the default key.
+        """
+        CHANNEL_NAME_PRESET_MISTYPE: ClientNotification._NotificationType.ValueType  # 24
+        """
+        A channel name looks like a mistyped modem preset name; the user should type it exactly.
+        """
+        CHANNEL_NAME_PRESET_MISTYPE_CLEAR_NAME: ClientNotification._NotificationType.ValueType  # 42
+        """
+        A channel name looks like a mistyped modem preset name; clearing it lets the preset name apply automatically.
+        """
+        CHANNEL_PRESET_NON_DEFAULT_KEY: ClientNotification._NotificationType.ValueType  # 25
+        """
+        A channel resolves to or matches a modem preset but uses a non-default key.
+        """
+        CHANNEL_NAME_MATCHES_OLD_PRESET: ClientNotification._NotificationType.ValueType  # 26
+        """
+        After a modem preset change, a channel name still matches the old preset.
+        """
+        CHANNEL_NAME_WONT_AUTO_RESOLVE: ClientNotification._NotificationType.ValueType  # 27
+        """
+        After a modem preset change, a channel name matches the new preset but won't auto-resolve.
+        """
+        CHANNEL_NAME_ISSUES: ClientNotification._NotificationType.ValueType  # 28
+        """
+        Name issues on one or more channels (several warnings combined).
+        """
+        CHANNEL_PSK_ISSUES: ClientNotification._NotificationType.ValueType  # 29
+        """
+        PSK issues on one or more channels (several warnings combined).
+        """
+        CHANNEL_NAME_AND_PSK_ISSUES: ClientNotification._NotificationType.ValueType  # 30
+        """
+        Name and PSK issues on one or more channels (several warnings combined).
+        """
+        LORA_REGION_UNRECOGNIZED: ClientNotification._NotificationType.ValueType  # 31
+        """
+        LoRa region code is not recognized.
+        """
+        LORA_REGION_REQUIRES_LICENSE: ClientNotification._NotificationType.ValueType  # 32
+        """
+        LoRa region requires licensed mode.
+        """
+        LORA_REGION_UNSUPPORTED_BY_RADIO: ClientNotification._NotificationType.ValueType  # 33
+        """
+        LoRa region needs a band (2.4 GHz or sub-GHz) this radio does not support.
+        """
+        LORA_PRESET_REGION_SWAP: ClientNotification._NotificationType.ValueType  # 34
+        """
+        The selected modem preset moved the node to a sibling region.
+        """
+        LORA_PRESET_INVALID_FOR_REGION: ClientNotification._NotificationType.ValueType  # 35
+        """
+        Modem preset is invalid for the region; the region default may have been applied.
+        """
+        LORA_BANDWIDTH_EXCEEDS_REGION: ClientNotification._NotificationType.ValueType  # 36
+        """
+        Requested bandwidth is wider than the region's span; the region default may have been applied.
+        """
+        LORA_CHANNEL_NUM_INVALID: ClientNotification._NotificationType.ValueType  # 37
+        """
+        Channel number is out of range for the region; a valid slot may have been applied.
+        """
+        SERIAL_CONSOLE_OVERRIDE_INVALID: ClientNotification._NotificationType.ValueType  # 38
+        """
+        Serial config rejected: overriding the console serial port needs an output-only mode (NMEA, CalTopo or MS Config).
+        """
+        MQTT_SERVER_UNREACHABLE: ClientNotification._NotificationType.ValueType  # 39
+        """
+        MQTT server could not be reached; the settings were saved anyway.
+        """
+        MQTT_PROXY_TO_CLIENT_REQUIRED: ClientNotification._NotificationType.ValueType  # 40
+        """
+        MQTT config rejected: proxy_to_client_enabled is required on a node without a network.
+        """
+        MQTT_DEFAULT_SERVER_PORT_INVALID: ClientNotification._NotificationType.ValueType  # 41
+        """
+        MQTT config rejected: the default server address must not have a port specified.
+        """
+        OTA_INVALID_HASH: ClientNotification._NotificationType.ValueType  # 43
+        """
+        OTA refused: the provided ota_hash is invalid.
+        """
+        OTA_LOADER_PARTITION_MISSING: ClientNotification._NotificationType.ValueType  # 44
+        """
+        OTA refused: no OTA loader partition was found.
+        """
+        OTA_LOADER_INVALID: ClientNotification._NotificationType.ValueType  # 45
+        """
+        OTA refused: the OTA loader partition does not hold a valid loader.
+        """
+        OTA_MODE_UNSUPPORTED: ClientNotification._NotificationType.ValueType  # 46
+        """
+        OTA refused: the OTA loader does not support the requested mode (BLE or WiFi).
+        """
+        OTA_REBOOTING: ClientNotification._NotificationType.ValueType  # 47
+        """
+        OTA accepted: rebooting into the OTA loader for the requested mode.
+        """
+        OTA_PARTITION_SWITCH_FAILED: ClientNotification._NotificationType.ValueType  # 48
+        """
+        OTA refused: switching to the OTA partition failed.
+        """
+        UNSIGNED_IDENTITY_UPDATE_IGNORED: ClientNotification._NotificationType.ValueType  # 49
+        """
+        A NodeInfo update without a valid signature tried to change a known node's name or role,
+        and packet_signature_policy (Balanced or Strict) refused it. The stored identity is kept.
+        """
+
+    class NotificationType(_NotificationType, metaclass=_NotificationTypeEnumTypeWrapper):
+        """
+        Identifies which firmware message a notification carries, so clients can
+        localize or act on it without parsing the message text.
+        """
+
+    UNSET: ClientNotification.NotificationType.ValueType  # 0
+    """
+    Not set. Older firmware, or a message without its own type.
+    """
+    POSITION_SHARING_DISABLED: ClientNotification.NotificationType.ValueType  # 1
+    """
+    Position packet rejected: location sharing is disabled on this channel.
+    """
+    TRACEROUTE_RATE_LIMITED: ClientNotification.NotificationType.ValueType  # 2
+    """
+    Traceroute rejected: only one may be sent every 30 seconds.
+    """
+    TRACEROUTE_BROADCAST_REJECTED: ClientNotification.NotificationType.ValueType  # 3
+    """
+    Traceroute rejected: multi-hop traceroute to the broadcast address is not allowed.
+    """
+    DUTY_CYCLE_LIMIT_EXCEEDED: ClientNotification.NotificationType.ValueType  # 4
+    """
+    Send aborted: the duty cycle limit is exceeded. The message gives the minutes until sending resumes.
+    """
+    POSITION_SENT_SLEEPING: ClientNotification.NotificationType.ValueType  # 5
+    """
+    Power-saving tracker sent its position and is about to sleep for the broadcast interval.
+    """
+    TELEMETRY_SENT_SLEEPING: ClientNotification.NotificationType.ValueType  # 6
+    """
+    Power-saving sensor sent its telemetry and is about to sleep for the update interval.
+    """
+    KEY_VERIFICATION_NUMBER_INFORM: ClientNotification.NotificationType.ValueType  # 7
+    """
+    Incoming key verification: display the security number. Carries key_verification_number_inform.
+    """
+    KEY_VERIFICATION_NUMBER_REQUEST: ClientNotification.NotificationType.ValueType  # 8
+    """
+    Outgoing key verification: enter the security number shown on the remote node. Carries key_verification_number_request.
+    """
+    KEY_VERIFICATION_FINAL_INCOMING: ClientNotification.NotificationType.ValueType  # 9
+    """
+    Final confirmation of an incoming key verification. Carries key_verification_final.
+    """
+    KEY_VERIFICATION_FINAL_OUTGOING: ClientNotification.NotificationType.ValueType  # 10
+    """
+    Final confirmation of an outgoing key verification. Carries key_verification_final.
+    """
+    KEY_VERIFICATION_LICENSED_UNAVAILABLE: ClientNotification.NotificationType.ValueType  # 11
+    """
+    Key verification is unavailable in licensed (ham) mode.
+    """
+    DUPLICATED_PUBLIC_KEY: ClientNotification.NotificationType.ValueType  # 12
+    """
+    A remote node advertised this node's public key; the key may be compromised.
+    """
+    LOW_ENTROPY_KEY_REGENERATED: ClientNotification.NotificationType.ValueType  # 13
+    """
+    Compromised (low-entropy) keys were detected at boot and regenerated.
+    """
+    LOW_ENTROPY_KEY_RESTORE_REJECTED: ClientNotification.NotificationType.ValueType  # 14
+    """
+    A restored key is a known low-entropy key; a new key was generated and the node number changed.
+    """
+    LICENSED_MODE_ACTIVATED: ClientNotification.NotificationType.ValueType  # 15
+    """
+    Licensed mode activated: the admin channel and encryption were removed from all channels.
+    """
+    LICENSED_IDENTITY_WILL_CHANGE: ClientNotification.NotificationType.ValueType  # 16
+    """
+    Licensed signing needs an identity key; the node identity will change after key generation.
+    """
+    LICENSED_IDENTITY_CHANGED: ClientNotification.NotificationType.ValueType  # 17
+    """
+    Licensed signing generated a new identity key; the node identity changed.
+    """
+    PROTECTED_NODE_LIMIT_REACHED: ClientNotification.NotificationType.ValueType  # 18
+    """
+    Favorite or ignore refused: the protected-node limit is reached.
+    """
+    ROUTER_REBROADCAST_NONE_REJECTED: ClientNotification.NotificationType.ValueType  # 19
+    """
+    Rebroadcast mode NONE is not allowed for a router role; it was set to ALL.
+    """
+    PACKET_SIGNATURE_POLICY_UNAVAILABLE: ClientNotification.NotificationType.ValueType  # 20
+    """
+    The packet signature policy is unavailable on this firmware build; it was set to COMPATIBLE.
+    """
+    MANAGED_MODE_REQUIRES_ADMIN_KEY: ClientNotification.NotificationType.ValueType  # 21
+    """
+    Managed mode needs at least one admin public key; it was left disabled.
+    """
+    PUBLIC_CHANNEL_POSITION_PRECISION_REDUCED: ClientNotification.NotificationType.ValueType  # 22
+    """
+    Precise position is not allowed on a public channel; precision was reduced.
+    """
+    CHANNEL_BLANK_PSK: ClientNotification.NotificationType.ValueType  # 23
+    """
+    A channel has a blank PSK (no encryption) instead of the default key.
+    """
+    CHANNEL_NAME_PRESET_MISTYPE: ClientNotification.NotificationType.ValueType  # 24
+    """
+    A channel name looks like a mistyped modem preset name; the user should type it exactly.
+    """
+    CHANNEL_NAME_PRESET_MISTYPE_CLEAR_NAME: ClientNotification.NotificationType.ValueType  # 42
+    """
+    A channel name looks like a mistyped modem preset name; clearing it lets the preset name apply automatically.
+    """
+    CHANNEL_PRESET_NON_DEFAULT_KEY: ClientNotification.NotificationType.ValueType  # 25
+    """
+    A channel resolves to or matches a modem preset but uses a non-default key.
+    """
+    CHANNEL_NAME_MATCHES_OLD_PRESET: ClientNotification.NotificationType.ValueType  # 26
+    """
+    After a modem preset change, a channel name still matches the old preset.
+    """
+    CHANNEL_NAME_WONT_AUTO_RESOLVE: ClientNotification.NotificationType.ValueType  # 27
+    """
+    After a modem preset change, a channel name matches the new preset but won't auto-resolve.
+    """
+    CHANNEL_NAME_ISSUES: ClientNotification.NotificationType.ValueType  # 28
+    """
+    Name issues on one or more channels (several warnings combined).
+    """
+    CHANNEL_PSK_ISSUES: ClientNotification.NotificationType.ValueType  # 29
+    """
+    PSK issues on one or more channels (several warnings combined).
+    """
+    CHANNEL_NAME_AND_PSK_ISSUES: ClientNotification.NotificationType.ValueType  # 30
+    """
+    Name and PSK issues on one or more channels (several warnings combined).
+    """
+    LORA_REGION_UNRECOGNIZED: ClientNotification.NotificationType.ValueType  # 31
+    """
+    LoRa region code is not recognized.
+    """
+    LORA_REGION_REQUIRES_LICENSE: ClientNotification.NotificationType.ValueType  # 32
+    """
+    LoRa region requires licensed mode.
+    """
+    LORA_REGION_UNSUPPORTED_BY_RADIO: ClientNotification.NotificationType.ValueType  # 33
+    """
+    LoRa region needs a band (2.4 GHz or sub-GHz) this radio does not support.
+    """
+    LORA_PRESET_REGION_SWAP: ClientNotification.NotificationType.ValueType  # 34
+    """
+    The selected modem preset moved the node to a sibling region.
+    """
+    LORA_PRESET_INVALID_FOR_REGION: ClientNotification.NotificationType.ValueType  # 35
+    """
+    Modem preset is invalid for the region; the region default may have been applied.
+    """
+    LORA_BANDWIDTH_EXCEEDS_REGION: ClientNotification.NotificationType.ValueType  # 36
+    """
+    Requested bandwidth is wider than the region's span; the region default may have been applied.
+    """
+    LORA_CHANNEL_NUM_INVALID: ClientNotification.NotificationType.ValueType  # 37
+    """
+    Channel number is out of range for the region; a valid slot may have been applied.
+    """
+    SERIAL_CONSOLE_OVERRIDE_INVALID: ClientNotification.NotificationType.ValueType  # 38
+    """
+    Serial config rejected: overriding the console serial port needs an output-only mode (NMEA, CalTopo or MS Config).
+    """
+    MQTT_SERVER_UNREACHABLE: ClientNotification.NotificationType.ValueType  # 39
+    """
+    MQTT server could not be reached; the settings were saved anyway.
+    """
+    MQTT_PROXY_TO_CLIENT_REQUIRED: ClientNotification.NotificationType.ValueType  # 40
+    """
+    MQTT config rejected: proxy_to_client_enabled is required on a node without a network.
+    """
+    MQTT_DEFAULT_SERVER_PORT_INVALID: ClientNotification.NotificationType.ValueType  # 41
+    """
+    MQTT config rejected: the default server address must not have a port specified.
+    """
+    OTA_INVALID_HASH: ClientNotification.NotificationType.ValueType  # 43
+    """
+    OTA refused: the provided ota_hash is invalid.
+    """
+    OTA_LOADER_PARTITION_MISSING: ClientNotification.NotificationType.ValueType  # 44
+    """
+    OTA refused: no OTA loader partition was found.
+    """
+    OTA_LOADER_INVALID: ClientNotification.NotificationType.ValueType  # 45
+    """
+    OTA refused: the OTA loader partition does not hold a valid loader.
+    """
+    OTA_MODE_UNSUPPORTED: ClientNotification.NotificationType.ValueType  # 46
+    """
+    OTA refused: the OTA loader does not support the requested mode (BLE or WiFi).
+    """
+    OTA_REBOOTING: ClientNotification.NotificationType.ValueType  # 47
+    """
+    OTA accepted: rebooting into the OTA loader for the requested mode.
+    """
+    OTA_PARTITION_SWITCH_FAILED: ClientNotification.NotificationType.ValueType  # 48
+    """
+    OTA refused: switching to the OTA partition failed.
+    """
+    UNSIGNED_IDENTITY_UPDATE_IGNORED: ClientNotification.NotificationType.ValueType  # 49
+    """
+    A NodeInfo update without a valid signature tried to change a known node's name or role,
+    and packet_signature_policy (Balanced or Strict) refused it. The stored identity is kept.
+    """
+
     REPLY_ID_FIELD_NUMBER: builtins.int
     TIME_FIELD_NUMBER: builtins.int
     LEVEL_FIELD_NUMBER: builtins.int
     MESSAGE_FIELD_NUMBER: builtins.int
+    TYPE_FIELD_NUMBER: builtins.int
     KEY_VERIFICATION_NUMBER_INFORM_FIELD_NUMBER: builtins.int
     KEY_VERIFICATION_NUMBER_REQUEST_FIELD_NUMBER: builtins.int
     KEY_VERIFICATION_FINAL_FIELD_NUMBER: builtins.int
@@ -4123,7 +5049,7 @@ class ClientNotification(google.protobuf.message.Message):
     """
     Seconds since 1970 - or 0 for unknown/unset
     """
-    level: Global___LogRecord.Level.ValueType
+    level: global___LogRecord.Level.ValueType
     """
     The level type of notification
     """
@@ -4131,43 +5057,42 @@ class ClientNotification(google.protobuf.message.Message):
     """
     The message body of the notification
     """
+    type: global___ClientNotification.NotificationType.ValueType
+    """
+    Which firmware message this notification carries. UNSET when not known.
+    """
     @property
-    def key_verification_number_inform(self) -> Global___KeyVerificationNumberInform: ...
+    def key_verification_number_inform(self) -> global___KeyVerificationNumberInform: ...
     @property
-    def key_verification_number_request(self) -> Global___KeyVerificationNumberRequest: ...
+    def key_verification_number_request(self) -> global___KeyVerificationNumberRequest: ...
     @property
-    def key_verification_final(self) -> Global___KeyVerificationFinal: ...
+    def key_verification_final(self) -> global___KeyVerificationFinal: ...
     @property
-    def duplicated_public_key(self) -> Global___DuplicatedPublicKey: ...
+    def duplicated_public_key(self) -> global___DuplicatedPublicKey: ...
     @property
-    def low_entropy_key(self) -> Global___LowEntropyKey: ...
+    def low_entropy_key(self) -> global___LowEntropyKey: ...
     def __init__(
         self,
         *,
         reply_id: builtins.int | None = ...,
         time: builtins.int = ...,
-        level: Global___LogRecord.Level.ValueType = ...,
+        level: global___LogRecord.Level.ValueType = ...,
         message: builtins.str = ...,
-        key_verification_number_inform: Global___KeyVerificationNumberInform | None = ...,
-        key_verification_number_request: Global___KeyVerificationNumberRequest | None = ...,
-        key_verification_final: Global___KeyVerificationFinal | None = ...,
-        duplicated_public_key: Global___DuplicatedPublicKey | None = ...,
-        low_entropy_key: Global___LowEntropyKey | None = ...,
+        type: global___ClientNotification.NotificationType.ValueType = ...,
+        key_verification_number_inform: global___KeyVerificationNumberInform | None = ...,
+        key_verification_number_request: global___KeyVerificationNumberRequest | None = ...,
+        key_verification_final: global___KeyVerificationFinal | None = ...,
+        duplicated_public_key: global___DuplicatedPublicKey | None = ...,
+        low_entropy_key: global___LowEntropyKey | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_reply_id", b"_reply_id", "duplicated_public_key", b"duplicated_public_key", "key_verification_final", b"key_verification_final", "key_verification_number_inform", b"key_verification_number_inform", "key_verification_number_request", b"key_verification_number_request", "low_entropy_key", b"low_entropy_key", "payload_variant", b"payload_variant", "reply_id", b"reply_id"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_reply_id", b"_reply_id", "duplicated_public_key", b"duplicated_public_key", "key_verification_final", b"key_verification_final", "key_verification_number_inform", b"key_verification_number_inform", "key_verification_number_request", b"key_verification_number_request", "level", b"level", "low_entropy_key", b"low_entropy_key", "message", b"message", "payload_variant", b"payload_variant", "reply_id", b"reply_id", "time", b"time"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__reply_id: typing_extensions.TypeAlias = typing.Literal["reply_id"]
-    _WhichOneofArgType__reply_id: typing_extensions.TypeAlias = typing.Literal["_reply_id", b"_reply_id"]
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["key_verification_number_inform", "key_verification_number_request", "key_verification_final", "duplicated_public_key", "low_entropy_key"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
+    def HasField(self, field_name: typing.Literal["_reply_id", b"_reply_id", "duplicated_public_key", b"duplicated_public_key", "key_verification_final", b"key_verification_final", "key_verification_number_inform", b"key_verification_number_inform", "key_verification_number_request", b"key_verification_number_request", "low_entropy_key", b"low_entropy_key", "payload_variant", b"payload_variant", "reply_id", b"reply_id"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_reply_id", b"_reply_id", "duplicated_public_key", b"duplicated_public_key", "key_verification_final", b"key_verification_final", "key_verification_number_inform", b"key_verification_number_inform", "key_verification_number_request", b"key_verification_number_request", "level", b"level", "low_entropy_key", b"low_entropy_key", "message", b"message", "payload_variant", b"payload_variant", "reply_id", b"reply_id", "time", b"time", "type", b"type"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__reply_id) -> _WhichOneofReturnType__reply_id | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_reply_id", b"_reply_id"]) -> typing.Literal["reply_id"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["key_verification_number_inform", "key_verification_number_request", "key_verification_final", "duplicated_public_key", "low_entropy_key"] | None: ...
 
-Global___ClientNotification: typing_extensions.TypeAlias = ClientNotification
+global___ClientNotification = ClientNotification
 
 @typing.final
 class KeyVerificationNumberInform(google.protobuf.message.Message):
@@ -4186,10 +5111,9 @@ class KeyVerificationNumberInform(google.protobuf.message.Message):
         remote_longname: builtins.str = ...,
         security_number: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["nonce", b"nonce", "remote_longname", b"remote_longname", "security_number", b"security_number"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["nonce", b"nonce", "remote_longname", b"remote_longname", "security_number", b"security_number"]) -> None: ...
 
-Global___KeyVerificationNumberInform: typing_extensions.TypeAlias = KeyVerificationNumberInform
+global___KeyVerificationNumberInform = KeyVerificationNumberInform
 
 @typing.final
 class KeyVerificationNumberRequest(google.protobuf.message.Message):
@@ -4205,10 +5129,9 @@ class KeyVerificationNumberRequest(google.protobuf.message.Message):
         nonce: builtins.int = ...,
         remote_longname: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["nonce", b"nonce", "remote_longname", b"remote_longname"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["nonce", b"nonce", "remote_longname", b"remote_longname"]) -> None: ...
 
-Global___KeyVerificationNumberRequest: typing_extensions.TypeAlias = KeyVerificationNumberRequest
+global___KeyVerificationNumberRequest = KeyVerificationNumberRequest
 
 @typing.final
 class KeyVerificationFinal(google.protobuf.message.Message):
@@ -4230,10 +5153,9 @@ class KeyVerificationFinal(google.protobuf.message.Message):
         isSender: builtins.bool = ...,
         verification_characters: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["isSender", b"isSender", "nonce", b"nonce", "remote_longname", b"remote_longname", "verification_characters", b"verification_characters"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["isSender", b"isSender", "nonce", b"nonce", "remote_longname", b"remote_longname", "verification_characters", b"verification_characters"]) -> None: ...
 
-Global___KeyVerificationFinal: typing_extensions.TypeAlias = KeyVerificationFinal
+global___KeyVerificationFinal = KeyVerificationFinal
 
 @typing.final
 class DuplicatedPublicKey(google.protobuf.message.Message):
@@ -4243,7 +5165,7 @@ class DuplicatedPublicKey(google.protobuf.message.Message):
         self,
     ) -> None: ...
 
-Global___DuplicatedPublicKey: typing_extensions.TypeAlias = DuplicatedPublicKey
+global___DuplicatedPublicKey = DuplicatedPublicKey
 
 @typing.final
 class LowEntropyKey(google.protobuf.message.Message):
@@ -4253,7 +5175,7 @@ class LowEntropyKey(google.protobuf.message.Message):
         self,
     ) -> None: ...
 
-Global___LowEntropyKey: typing_extensions.TypeAlias = LowEntropyKey
+global___LowEntropyKey = LowEntropyKey
 
 @typing.final
 class FileInfo(google.protobuf.message.Message):
@@ -4279,10 +5201,9 @@ class FileInfo(google.protobuf.message.Message):
         file_name: builtins.str = ...,
         size_bytes: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["file_name", b"file_name", "size_bytes", b"size_bytes"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["file_name", b"file_name", "size_bytes", b"size_bytes"]) -> None: ...
 
-Global___FileInfo: typing_extensions.TypeAlias = FileInfo
+global___FileInfo = FileInfo
 
 @typing.final
 class ToRadio(google.protobuf.message.Message):
@@ -4317,7 +5238,7 @@ class ToRadio(google.protobuf.message.Message):
     (Sending this message is optional for clients)
     """
     @property
-    def packet(self) -> Global___MeshPacket:
+    def packet(self) -> global___MeshPacket:
         """
         Send this packet on the mesh
         """
@@ -4329,13 +5250,13 @@ class ToRadio(google.protobuf.message.Message):
         """
 
     @property
-    def mqttClientProxyMessage(self) -> Global___MqttClientProxyMessage:
+    def mqttClientProxyMessage(self) -> global___MqttClientProxyMessage:
         """
         MQTT Client Proxy Message (for client / phone subscribed to MQTT sending to device)
         """
 
     @property
-    def heartbeat(self) -> Global___Heartbeat:
+    def heartbeat(self) -> global___Heartbeat:
         """
         Heartbeat message (used to keep the device connection awake on serial)
         """
@@ -4343,22 +5264,18 @@ class ToRadio(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        packet: Global___MeshPacket | None = ...,
+        packet: global___MeshPacket | None = ...,
         want_config_id: builtins.int = ...,
         disconnect: builtins.bool = ...,
         xmodemPacket: xmodem_pb2.XModem | None = ...,
-        mqttClientProxyMessage: Global___MqttClientProxyMessage | None = ...,
-        heartbeat: Global___Heartbeat | None = ...,
+        mqttClientProxyMessage: global___MqttClientProxyMessage | None = ...,
+        heartbeat: global___Heartbeat | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["disconnect", b"disconnect", "heartbeat", b"heartbeat", "mqttClientProxyMessage", b"mqttClientProxyMessage", "packet", b"packet", "payload_variant", b"payload_variant", "want_config_id", b"want_config_id", "xmodemPacket", b"xmodemPacket"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["disconnect", b"disconnect", "heartbeat", b"heartbeat", "mqttClientProxyMessage", b"mqttClientProxyMessage", "packet", b"packet", "payload_variant", b"payload_variant", "want_config_id", b"want_config_id", "xmodemPacket", b"xmodemPacket"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["packet", "want_config_id", "disconnect", "xmodemPacket", "mqttClientProxyMessage", "heartbeat"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["disconnect", b"disconnect", "heartbeat", b"heartbeat", "mqttClientProxyMessage", b"mqttClientProxyMessage", "packet", b"packet", "payload_variant", b"payload_variant", "want_config_id", b"want_config_id", "xmodemPacket", b"xmodemPacket"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["disconnect", b"disconnect", "heartbeat", b"heartbeat", "mqttClientProxyMessage", b"mqttClientProxyMessage", "packet", b"packet", "payload_variant", b"payload_variant", "want_config_id", b"want_config_id", "xmodemPacket", b"xmodemPacket"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["packet", "want_config_id", "disconnect", "xmodemPacket", "mqttClientProxyMessage", "heartbeat"] | None: ...
 
-Global___ToRadio: typing_extensions.TypeAlias = ToRadio
+global___ToRadio = ToRadio
 
 @typing.final
 class Compressed(google.protobuf.message.Message):
@@ -4384,10 +5301,9 @@ class Compressed(google.protobuf.message.Message):
         portnum: portnums_pb2.PortNum.ValueType = ...,
         data: builtins.bytes = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["data", b"data", "portnum", b"portnum"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["data", b"data", "portnum", b"portnum"]) -> None: ...
 
-Global___Compressed: typing_extensions.TypeAlias = Compressed
+global___Compressed = Compressed
 
 @typing.final
 class NeighborInfo(google.protobuf.message.Message):
@@ -4414,7 +5330,7 @@ class NeighborInfo(google.protobuf.message.Message):
     Broadcast interval of the represented node (in seconds)
     """
     @property
-    def neighbors(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Neighbor]:
+    def neighbors(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___Neighbor]:
         """
         The list of out edges from this node
         """
@@ -4425,12 +5341,11 @@ class NeighborInfo(google.protobuf.message.Message):
         node_id: builtins.int = ...,
         last_sent_by_id: builtins.int = ...,
         node_broadcast_interval_secs: builtins.int = ...,
-        neighbors: collections.abc.Iterable[Global___Neighbor] | None = ...,
+        neighbors: collections.abc.Iterable[global___Neighbor] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["last_sent_by_id", b"last_sent_by_id", "neighbors", b"neighbors", "node_broadcast_interval_secs", b"node_broadcast_interval_secs", "node_id", b"node_id"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["last_sent_by_id", b"last_sent_by_id", "neighbors", b"neighbors", "node_broadcast_interval_secs", b"node_broadcast_interval_secs", "node_id", b"node_id"]) -> None: ...
 
-Global___NeighborInfo: typing_extensions.TypeAlias = NeighborInfo
+global___NeighborInfo = NeighborInfo
 
 @typing.final
 class Neighbor(google.protobuf.message.Message):
@@ -4470,10 +5385,9 @@ class Neighbor(google.protobuf.message.Message):
         last_rx_time: builtins.int = ...,
         node_broadcast_interval_secs: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["last_rx_time", b"last_rx_time", "node_broadcast_interval_secs", b"node_broadcast_interval_secs", "node_id", b"node_id", "snr", b"snr"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["last_rx_time", b"last_rx_time", "node_broadcast_interval_secs", b"node_broadcast_interval_secs", "node_id", b"node_id", "snr", b"snr"]) -> None: ...
 
-Global___Neighbor: typing_extensions.TypeAlias = Neighbor
+global___Neighbor = Neighbor
 
 @typing.final
 class DeviceMetadata(google.protobuf.message.Message):
@@ -4496,6 +5410,9 @@ class DeviceMetadata(google.protobuf.message.Message):
     HASPKC_FIELD_NUMBER: builtins.int
     EXCLUDED_MODULES_FIELD_NUMBER: builtins.int
     HAS_XEDDSA_FIELD_NUMBER: builtins.int
+    DISPLAY_FIELD_NUMBER: builtins.int
+    BLE_ADDRESS_FIELD_NUMBER: builtins.int
+    BOOTLOADER_VERSION_FIELD_NUMBER: builtins.int
     firmware_version: builtins.str
     """
     Device firmware version string
@@ -4528,7 +5445,7 @@ class DeviceMetadata(google.protobuf.message.Message):
     """
     Indicates the device's current enabled position flags
     """
-    hw_model: Global___HardwareModel.ValueType
+    hw_model: global___HardwareModel.ValueType
     """
     Device hardware model
     """
@@ -4550,6 +5467,32 @@ class DeviceMetadata(google.protobuf.message.Message):
     Indicates whether this firmware build includes XEdDSA packet signature verification.
     This is a read-only capability and must be false when XEdDSA is not compiled in.
     """
+    ble_address: builtins.str
+    """
+    The address this node's BLE radio advertises and accepts connections on, as
+    colon-separated uppercase hex, most significant byte first ("AA:BB:CC:DD:EE:FF").
+    Read from the BLE stack, so it is the address phones and other centrals see.
+    It can differ from User.macaddr: on ESP32, Bluetooth uses its own MAC derived
+    from the base MAC. Reported while Bluetooth is disabled in config whenever the
+    hardware address is known. Empty when the device has no BLE radio or the
+    address cannot be determined.
+    """
+    bootloader_version: builtins.int
+    """
+    nRF52 bootloader version, packed as major << 16 | minor << 8 | patch, as the
+    bootloader hands it to the application at boot. Meshtastic nRF52 Bootloader
+    releases before 2.6.0 report 0.9.2, the same as stock Adafruit 0.9.2. 0 means
+    not reported: a non-nRF52 device, or firmware that predates this field.
+    """
+    @property
+    def display(self) -> global___DisplayInfo:
+        """
+        Describes the device's screen when one is present; absent on display-less
+        builds. Lets clients gate display-mirroring UI (see DisplayFrame) and
+        adapt to the panel, e.g. expect slow refresh from EINK, or offer
+        tap-to-touch when has_touch is set.
+        """
+
     def __init__(
         self,
         *,
@@ -4561,16 +5504,131 @@ class DeviceMetadata(google.protobuf.message.Message):
         hasEthernet: builtins.bool = ...,
         role: config_pb2.Config.DeviceConfig.Role.ValueType = ...,
         position_flags: builtins.int = ...,
-        hw_model: Global___HardwareModel.ValueType = ...,
+        hw_model: global___HardwareModel.ValueType = ...,
         hasRemoteHardware: builtins.bool = ...,
         hasPKC: builtins.bool = ...,
         excluded_modules: builtins.int = ...,
         has_xeddsa: builtins.bool = ...,
+        display: global___DisplayInfo | None = ...,
+        ble_address: builtins.str = ...,
+        bootloader_version: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["canShutdown", b"canShutdown", "device_state_version", b"device_state_version", "excluded_modules", b"excluded_modules", "firmware_version", b"firmware_version", "hasBluetooth", b"hasBluetooth", "hasEthernet", b"hasEthernet", "hasPKC", b"hasPKC", "hasRemoteHardware", b"hasRemoteHardware", "hasWifi", b"hasWifi", "has_xeddsa", b"has_xeddsa", "hw_model", b"hw_model", "position_flags", b"position_flags", "role", b"role"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["display", b"display"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["ble_address", b"ble_address", "bootloader_version", b"bootloader_version", "canShutdown", b"canShutdown", "device_state_version", b"device_state_version", "display", b"display", "excluded_modules", b"excluded_modules", "firmware_version", b"firmware_version", "hasBluetooth", b"hasBluetooth", "hasEthernet", b"hasEthernet", "hasPKC", b"hasPKC", "hasRemoteHardware", b"hasRemoteHardware", "hasWifi", b"hasWifi", "has_xeddsa", b"has_xeddsa", "hw_model", b"hw_model", "position_flags", b"position_flags", "role", b"role"]) -> None: ...
 
-Global___DeviceMetadata: typing_extensions.TypeAlias = DeviceMetadata
+global___DeviceMetadata = DeviceMetadata
+
+@typing.final
+class DisplayInfo(google.protobuf.message.Message):
+    """
+    Static description of a device's display, sent inside DeviceMetadata
+    during the connection handshake.
+    """
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    class _PanelClass:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _PanelClassEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[DisplayInfo._PanelClass.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        PANEL_CLASS_UNSPECIFIED: DisplayInfo._PanelClass.ValueType  # 0
+        """
+        Unknown, or selected at runtime (e.g. a native build's configured panel).
+        """
+        OLED: DisplayInfo._PanelClass.ValueType  # 1
+        """
+        Monochrome OLED (SSD1306/SH1106 family).
+        """
+        LCD: DisplayInfo._PanelClass.ValueType  # 2
+        """
+        Monochrome LCD (ST7567 family).
+        """
+        TFT: DisplayInfo._PanelClass.ValueType  # 3
+        """
+        Color TFT.
+        """
+        EINK: DisplayInfo._PanelClass.ValueType  # 4
+        """
+        E-ink panel: refresh is slow and full-screen; clients should prefer
+        one-shot frame requests over continuous mirroring.
+        """
+        HUB75: DisplayInfo._PanelClass.ValueType  # 5
+        """
+        LED matrix (HUB75).
+        """
+
+    class PanelClass(_PanelClass, metaclass=_PanelClassEnumTypeWrapper):
+        """
+        Physical panel technology, as a hint for client rendering and refresh
+        expectations.
+        """
+
+    PANEL_CLASS_UNSPECIFIED: DisplayInfo.PanelClass.ValueType  # 0
+    """
+    Unknown, or selected at runtime (e.g. a native build's configured panel).
+    """
+    OLED: DisplayInfo.PanelClass.ValueType  # 1
+    """
+    Monochrome OLED (SSD1306/SH1106 family).
+    """
+    LCD: DisplayInfo.PanelClass.ValueType  # 2
+    """
+    Monochrome LCD (ST7567 family).
+    """
+    TFT: DisplayInfo.PanelClass.ValueType  # 3
+    """
+    Color TFT.
+    """
+    EINK: DisplayInfo.PanelClass.ValueType  # 4
+    """
+    E-ink panel: refresh is slow and full-screen; clients should prefer
+    one-shot frame requests over continuous mirroring.
+    """
+    HUB75: DisplayInfo.PanelClass.ValueType  # 5
+    """
+    LED matrix (HUB75).
+    """
+
+    WIDTH_FIELD_NUMBER: builtins.int
+    HEIGHT_FIELD_NUMBER: builtins.int
+    FORMAT_FIELD_NUMBER: builtins.int
+    PANEL_CLASS_FIELD_NUMBER: builtins.int
+    HAS_TOUCH_FIELD_NUMBER: builtins.int
+    width: builtins.int
+    """
+    Display width in pixels.
+    """
+    height: builtins.int
+    """
+    Display height in pixels.
+    """
+    format: global___DisplayFrame.Format.ValueType
+    """
+    Pixel encoding that DisplayFrame streams from this device will use.
+    """
+    panel_class: global___DisplayInfo.PanelClass.ValueType
+    """
+    Physical panel technology.
+    """
+    has_touch: builtins.bool
+    """
+    True when the panel accepts touch input; clients may map taps on a
+    mirrored frame to AdminMessage.send_input_event touch coordinates.
+    """
+    def __init__(
+        self,
+        *,
+        width: builtins.int = ...,
+        height: builtins.int = ...,
+        format: global___DisplayFrame.Format.ValueType = ...,
+        panel_class: global___DisplayInfo.PanelClass.ValueType = ...,
+        has_touch: builtins.bool = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["format", b"format", "has_touch", b"has_touch", "height", b"height", "panel_class", b"panel_class", "width", b"width"]) -> None: ...
+
+global___DisplayInfo = DisplayInfo
 
 @typing.final
 class LoRaPresetGroup(google.protobuf.message.Message):
@@ -4611,10 +5669,9 @@ class LoRaPresetGroup(google.protobuf.message.Message):
         default_preset: config_pb2.Config.LoRaConfig.ModemPreset.ValueType = ...,
         licensed_only: builtins.bool = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["default_preset", b"default_preset", "licensed_only", b"licensed_only", "presets", b"presets"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["default_preset", b"default_preset", "licensed_only", b"licensed_only", "presets", b"presets"]) -> None: ...
 
-Global___LoRaPresetGroup: typing_extensions.TypeAlias = LoRaPresetGroup
+global___LoRaPresetGroup = LoRaPresetGroup
 
 @typing.final
 class LoRaRegionPresets(google.protobuf.message.Message):
@@ -4641,10 +5698,9 @@ class LoRaRegionPresets(google.protobuf.message.Message):
         region: config_pb2.Config.LoRaConfig.RegionCode.ValueType = ...,
         group_index: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["group_index", b"group_index", "region", b"region"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["group_index", b"group_index", "region", b"region"]) -> None: ...
 
-Global___LoRaRegionPresets: typing_extensions.TypeAlias = LoRaRegionPresets
+global___LoRaRegionPresets = LoRaRegionPresets
 
 @typing.final
 class LoRaRegionPresetMap(google.protobuf.message.Message):
@@ -4666,14 +5722,14 @@ class LoRaRegionPresetMap(google.protobuf.message.Message):
     GROUPS_FIELD_NUMBER: builtins.int
     REGION_GROUPS_FIELD_NUMBER: builtins.int
     @property
-    def groups(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___LoRaPresetGroup]:
+    def groups(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___LoRaPresetGroup]:
         """
         One entry per distinct (preset-list, default, licensing) combination.
         Referenced by index from `region_groups`.
         """
 
     @property
-    def region_groups(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___LoRaRegionPresets]:
+    def region_groups(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___LoRaRegionPresets]:
         """
         One entry per known LoRa region, pointing at its preset group.
         """
@@ -4681,13 +5737,12 @@ class LoRaRegionPresetMap(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        groups: collections.abc.Iterable[Global___LoRaPresetGroup] | None = ...,
-        region_groups: collections.abc.Iterable[Global___LoRaRegionPresets] | None = ...,
+        groups: collections.abc.Iterable[global___LoRaPresetGroup] | None = ...,
+        region_groups: collections.abc.Iterable[global___LoRaRegionPresets] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["groups", b"groups", "region_groups", b"region_groups"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["groups", b"groups", "region_groups", b"region_groups"]) -> None: ...
 
-Global___LoRaRegionPresetMap: typing_extensions.TypeAlias = LoRaRegionPresetMap
+global___LoRaRegionPresetMap = LoRaRegionPresetMap
 
 @typing.final
 class Heartbeat(google.protobuf.message.Message):
@@ -4708,10 +5763,9 @@ class Heartbeat(google.protobuf.message.Message):
         *,
         nonce: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["nonce", b"nonce"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["nonce", b"nonce"]) -> None: ...
 
-Global___Heartbeat: typing_extensions.TypeAlias = Heartbeat
+global___Heartbeat = Heartbeat
 
 @typing.final
 class NodeRemoteHardwarePin(google.protobuf.message.Message):
@@ -4739,12 +5793,10 @@ class NodeRemoteHardwarePin(google.protobuf.message.Message):
         node_num: builtins.int = ...,
         pin: module_config_pb2.RemoteHardwarePin | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["pin", b"pin"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["node_num", b"node_num", "pin", b"pin"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["pin", b"pin"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["node_num", b"node_num", "pin", b"pin"]) -> None: ...
 
-Global___NodeRemoteHardwarePin: typing_extensions.TypeAlias = NodeRemoteHardwarePin
+global___NodeRemoteHardwarePin = NodeRemoteHardwarePin
 
 @typing.final
 class ChunkedPayload(google.protobuf.message.Message):
@@ -4778,10 +5830,9 @@ class ChunkedPayload(google.protobuf.message.Message):
         chunk_index: builtins.int = ...,
         payload_chunk: builtins.bytes = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["chunk_count", b"chunk_count", "chunk_index", b"chunk_index", "payload_chunk", b"payload_chunk", "payload_id", b"payload_id"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["chunk_count", b"chunk_count", "chunk_index", b"chunk_index", "payload_chunk", b"payload_chunk", "payload_id", b"payload_id"]) -> None: ...
 
-Global___ChunkedPayload: typing_extensions.TypeAlias = ChunkedPayload
+global___ChunkedPayload = ChunkedPayload
 
 @typing.final
 class resend_chunks(google.protobuf.message.Message):
@@ -4799,10 +5850,9 @@ class resend_chunks(google.protobuf.message.Message):
         *,
         chunks: collections.abc.Iterable[builtins.int] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["chunks", b"chunks"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["chunks", b"chunks"]) -> None: ...
 
-Global___resend_chunks: typing_extensions.TypeAlias = resend_chunks
+global___resend_chunks = resend_chunks
 
 @typing.final
 class ChunkedPayloadResponse(google.protobuf.message.Message):
@@ -4829,7 +5879,7 @@ class ChunkedPayloadResponse(google.protobuf.message.Message):
     Accept the transfer chunked payload
     """
     @property
-    def resend_chunks(self) -> Global___resend_chunks:
+    def resend_chunks(self) -> global___resend_chunks:
         """
         Request missing indexes in the chunked payload
         """
@@ -4840,14 +5890,10 @@ class ChunkedPayloadResponse(google.protobuf.message.Message):
         payload_id: builtins.int = ...,
         request_transfer: builtins.bool = ...,
         accept_transfer: builtins.bool = ...,
-        resend_chunks: Global___resend_chunks | None = ...,
+        resend_chunks: global___resend_chunks | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["accept_transfer", b"accept_transfer", "payload_variant", b"payload_variant", "request_transfer", b"request_transfer", "resend_chunks", b"resend_chunks"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["accept_transfer", b"accept_transfer", "payload_id", b"payload_id", "payload_variant", b"payload_variant", "request_transfer", b"request_transfer", "resend_chunks", b"resend_chunks"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["request_transfer", "accept_transfer", "resend_chunks"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["accept_transfer", b"accept_transfer", "payload_variant", b"payload_variant", "request_transfer", b"request_transfer", "resend_chunks", b"resend_chunks"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["accept_transfer", b"accept_transfer", "payload_id", b"payload_id", "payload_variant", b"payload_variant", "request_transfer", b"request_transfer", "resend_chunks", b"resend_chunks"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["request_transfer", "accept_transfer", "resend_chunks"] | None: ...
 
-Global___ChunkedPayloadResponse: typing_extensions.TypeAlias = ChunkedPayloadResponse
+global___ChunkedPayloadResponse = ChunkedPayloadResponse

@@ -55,7 +55,7 @@ DIGITAL_WRITE: RemoteHardwarePinType.ValueType  # 2
 """
 GPIO pin can be written to (high / low)
 """
-Global___RemoteHardwarePinType: typing_extensions.TypeAlias = RemoteHardwarePinType
+global___RemoteHardwarePinType = RemoteHardwarePinType
 
 @typing.final
 class ModuleConfig(google.protobuf.message.Message):
@@ -109,9 +109,11 @@ class ModuleConfig(google.protobuf.message.Message):
         encryption_enabled: builtins.bool
         """
         Whether to send encrypted or decrypted packets to MQTT.
-        This parameter is only honoured if you also set server
-        (the default official mqtt.meshtastic.org server can handle encrypted packets)
-        Decrypted packets may be useful for external systems that want to consume meshtastic packets
+        When false, packets on channels with uplink enabled are published decrypted, and decrypted packets
+        from the broker are accepted on channels with downlink enabled without channel authentication,
+        including on AES-CCM channels. This trusts the broker, and anyone who can publish to it, as much
+        as the channel's own members.
+        Decrypted packets may be useful for external systems that want to consume meshtastic packets.
         """
         json_enabled: builtins.bool
         """
@@ -135,7 +137,7 @@ class ModuleConfig(google.protobuf.message.Message):
         If true, we will periodically report unencrypted information about our node to a map via MQTT
         """
         @property
-        def map_report_settings(self) -> Global___ModuleConfig.MapReportSettings:
+        def map_report_settings(self) -> global___ModuleConfig.MapReportSettings:
             """
             Settings for reporting information about our node to a map via MQTT
             """
@@ -153,12 +155,10 @@ class ModuleConfig(google.protobuf.message.Message):
             root: builtins.str = ...,
             proxy_to_client_enabled: builtins.bool = ...,
             map_reporting_enabled: builtins.bool = ...,
-            map_report_settings: Global___ModuleConfig.MapReportSettings | None = ...,
+            map_report_settings: global___ModuleConfig.MapReportSettings | None = ...,
         ) -> None: ...
-        _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["map_report_settings", b"map_report_settings"]
-        def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["address", b"address", "enabled", b"enabled", "encryption_enabled", b"encryption_enabled", "json_enabled", b"json_enabled", "map_report_settings", b"map_report_settings", "map_reporting_enabled", b"map_reporting_enabled", "password", b"password", "proxy_to_client_enabled", b"proxy_to_client_enabled", "root", b"root", "tls_enabled", b"tls_enabled", "username", b"username"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def HasField(self, field_name: typing.Literal["map_report_settings", b"map_report_settings"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["address", b"address", "enabled", b"enabled", "encryption_enabled", b"encryption_enabled", "json_enabled", b"json_enabled", "map_report_settings", b"map_report_settings", "map_reporting_enabled", b"map_reporting_enabled", "password", b"password", "proxy_to_client_enabled", b"proxy_to_client_enabled", "root", b"root", "tls_enabled", b"tls_enabled", "username", b"username"]) -> None: ...
 
     @typing.final
     class MapReportSettings(google.protobuf.message.Message):
@@ -190,8 +190,7 @@ class ModuleConfig(google.protobuf.message.Message):
             position_precision: builtins.int = ...,
             should_report_location: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["position_precision", b"position_precision", "publish_interval_secs", b"publish_interval_secs", "should_report_location", b"should_report_location"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["position_precision", b"position_precision", "publish_interval_secs", b"publish_interval_secs", "should_report_location", b"should_report_location"]) -> None: ...
 
     @typing.final
     class RemoteHardwareConfig(google.protobuf.message.Message):
@@ -213,7 +212,7 @@ class ModuleConfig(google.protobuf.message.Message):
         Whether the Module allows consumers to read / write to pins not defined in available_pins
         """
         @property
-        def available_pins(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___RemoteHardwarePin]:
+        def available_pins(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___RemoteHardwarePin]:
             """
             Exposes the available pins to the mesh for reading and writing
             """
@@ -223,10 +222,9 @@ class ModuleConfig(google.protobuf.message.Message):
             *,
             enabled: builtins.bool = ...,
             allow_undefined_pin_access: builtins.bool = ...,
-            available_pins: collections.abc.Iterable[Global___RemoteHardwarePin] | None = ...,
+            available_pins: collections.abc.Iterable[global___RemoteHardwarePin] | None = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["allow_undefined_pin_access", b"allow_undefined_pin_access", "available_pins", b"available_pins", "enabled", b"enabled"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["allow_undefined_pin_access", b"allow_undefined_pin_access", "available_pins", b"available_pins", "enabled", b"enabled"]) -> None: ...
 
     @typing.final
     class NeighborInfoConfig(google.protobuf.message.Message):
@@ -260,8 +258,7 @@ class ModuleConfig(google.protobuf.message.Message):
             update_interval: builtins.int = ...,
             transmit_over_lora: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["enabled", b"enabled", "transmit_over_lora", b"transmit_over_lora", "update_interval", b"update_interval"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["enabled", b"enabled", "transmit_over_lora", b"transmit_over_lora", "update_interval", b"update_interval"]) -> None: ...
 
     @typing.final
     class DetectionSensorConfig(google.protobuf.message.Message):
@@ -351,7 +348,7 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         GPIO pin to monitor for state changes
         """
-        detection_trigger_type: Global___ModuleConfig.DetectionSensorConfig.TriggerType.ValueType
+        detection_trigger_type: global___ModuleConfig.DetectionSensorConfig.TriggerType.ValueType
         """
         The type of trigger event to be used
         """
@@ -369,11 +366,10 @@ class ModuleConfig(google.protobuf.message.Message):
             send_bell: builtins.bool = ...,
             name: builtins.str = ...,
             monitor_pin: builtins.int = ...,
-            detection_trigger_type: Global___ModuleConfig.DetectionSensorConfig.TriggerType.ValueType = ...,
+            detection_trigger_type: global___ModuleConfig.DetectionSensorConfig.TriggerType.ValueType = ...,
             use_pullup: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["detection_trigger_type", b"detection_trigger_type", "enabled", b"enabled", "minimum_broadcast_secs", b"minimum_broadcast_secs", "monitor_pin", b"monitor_pin", "name", b"name", "send_bell", b"send_bell", "state_broadcast_secs", b"state_broadcast_secs", "use_pullup", b"use_pullup"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["detection_trigger_type", b"detection_trigger_type", "enabled", b"enabled", "minimum_broadcast_secs", b"minimum_broadcast_secs", "monitor_pin", b"monitor_pin", "name", b"name", "send_bell", b"send_bell", "state_broadcast_secs", b"state_broadcast_secs", "use_pullup", b"use_pullup"]) -> None: ...
 
     @typing.final
     class AudioConfig(google.protobuf.message.Message):
@@ -397,7 +393,19 @@ class ModuleConfig(google.protobuf.message.Message):
             CODEC2_1300: ModuleConfig.AudioConfig._Audio_Baud.ValueType  # 5
             CODEC2_1200: ModuleConfig.AudioConfig._Audio_Baud.ValueType  # 6
             CODEC2_700: ModuleConfig.AudioConfig._Audio_Baud.ValueType  # 7
+            """
+            Removed from libcodec2 upstream. A device configured to one of these
+            falls back to CODEC2_700C.
+            """
             CODEC2_700B: ModuleConfig.AudioConfig._Audio_Baud.ValueType  # 8
+            CODEC2_700C: ModuleConfig.AudioConfig._Audio_Baud.ValueType  # 9
+            """
+            Replaces CODEC2_700. Default for new configurations.
+            """
+            CODEC2_450: ModuleConfig.AudioConfig._Audio_Baud.ValueType  # 10
+            """
+            Lowest rate, and the only one usable on slower modem presets.
+            """
 
         class Audio_Baud(_Audio_Baud, metaclass=_Audio_BaudEnumTypeWrapper):
             """
@@ -412,7 +420,19 @@ class ModuleConfig(google.protobuf.message.Message):
         CODEC2_1300: ModuleConfig.AudioConfig.Audio_Baud.ValueType  # 5
         CODEC2_1200: ModuleConfig.AudioConfig.Audio_Baud.ValueType  # 6
         CODEC2_700: ModuleConfig.AudioConfig.Audio_Baud.ValueType  # 7
+        """
+        Removed from libcodec2 upstream. A device configured to one of these
+        falls back to CODEC2_700C.
+        """
         CODEC2_700B: ModuleConfig.AudioConfig.Audio_Baud.ValueType  # 8
+        CODEC2_700C: ModuleConfig.AudioConfig.Audio_Baud.ValueType  # 9
+        """
+        Replaces CODEC2_700. Default for new configurations.
+        """
+        CODEC2_450: ModuleConfig.AudioConfig.Audio_Baud.ValueType  # 10
+        """
+        Lowest rate, and the only one usable on slower modem presets.
+        """
 
         CODEC2_ENABLED_FIELD_NUMBER: builtins.int
         PTT_PIN_FIELD_NUMBER: builtins.int
@@ -429,9 +449,9 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         PTT Pin
         """
-        bitrate: Global___ModuleConfig.AudioConfig.Audio_Baud.ValueType
+        bitrate: global___ModuleConfig.AudioConfig.Audio_Baud.ValueType
         """
-        The audio sample rate to use for codec2
+        The codec2 bitrate to encode at. Sample rate is always 8 kHz.
         """
         i2s_ws: builtins.int
         """
@@ -454,14 +474,13 @@ class ModuleConfig(google.protobuf.message.Message):
             *,
             codec2_enabled: builtins.bool = ...,
             ptt_pin: builtins.int = ...,
-            bitrate: Global___ModuleConfig.AudioConfig.Audio_Baud.ValueType = ...,
+            bitrate: global___ModuleConfig.AudioConfig.Audio_Baud.ValueType = ...,
             i2s_ws: builtins.int = ...,
             i2s_sd: builtins.int = ...,
             i2s_din: builtins.int = ...,
             i2s_sck: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["bitrate", b"bitrate", "codec2_enabled", b"codec2_enabled", "i2s_din", b"i2s_din", "i2s_sck", b"i2s_sck", "i2s_sd", b"i2s_sd", "i2s_ws", b"i2s_ws", "ptt_pin", b"ptt_pin"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["bitrate", b"bitrate", "codec2_enabled", b"codec2_enabled", "i2s_din", b"i2s_din", "i2s_sck", b"i2s_sck", "i2s_sd", b"i2s_sd", "i2s_ws", b"i2s_ws", "ptt_pin", b"ptt_pin"]) -> None: ...
 
     @typing.final
     class PaxcounterConfig(google.protobuf.message.Message):
@@ -500,14 +519,16 @@ class ModuleConfig(google.protobuf.message.Message):
             wifi_threshold: builtins.int = ...,
             ble_threshold: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["ble_threshold", b"ble_threshold", "enabled", b"enabled", "paxcounter_update_interval", b"paxcounter_update_interval", "wifi_threshold", b"wifi_threshold"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["ble_threshold", b"ble_threshold", "enabled", b"enabled", "paxcounter_update_interval", b"paxcounter_update_interval", "wifi_threshold", b"wifi_threshold"]) -> None: ...
 
     @typing.final
     class TrafficManagementConfig(google.protobuf.message.Message):
         """
         Config for the Traffic Management module.
-        Provides packet inspection and traffic shaping to help reduce channel utilization
+        Provides packet inspection and traffic shaping to help reduce channel utilization.
+        Every field uses the proto3 zero value to mean "disabled"; there is no
+        "use the firmware default" sentinel. Firmware installs its own defaults when it
+        first creates this config, and a client that writes 0 turns that feature off.
         """
 
         DESCRIPTOR: google.protobuf.descriptor.Descriptor
@@ -521,6 +542,7 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         Minimum interval in seconds between position updates from the same node.
         A non-zero value implicitly enables the suppression window; 0 disables it.
+        Firmware default: 18000 (5 hours), installed when this config is first created.
         """
         nodeinfo_direct_response_max_hops: builtins.int
         """
@@ -540,7 +562,7 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         unknown_packet_threshold: builtins.int
         """
-        Maximum unknown/undecryptable packets per rate window before the source
+        Maximum unknown/undecryptable packets per 5 minutes before the source
         is dropped. A non-zero value implicitly enables unknown-packet filtering;
         0 disables it.
         """
@@ -553,8 +575,7 @@ class ModuleConfig(google.protobuf.message.Message):
             rate_limit_max_packets: builtins.int = ...,
             unknown_packet_threshold: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["nodeinfo_direct_response_max_hops", b"nodeinfo_direct_response_max_hops", "position_min_interval_secs", b"position_min_interval_secs", "rate_limit_max_packets", b"rate_limit_max_packets", "rate_limit_window_secs", b"rate_limit_window_secs", "unknown_packet_threshold", b"unknown_packet_threshold"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["nodeinfo_direct_response_max_hops", b"nodeinfo_direct_response_max_hops", "position_min_interval_secs", b"position_min_interval_secs", "rate_limit_max_packets", b"rate_limit_max_packets", "rate_limit_window_secs", b"rate_limit_window_secs", "unknown_packet_threshold", b"unknown_packet_threshold"]) -> None: ...
 
     @typing.final
     class SerialConfig(google.protobuf.message.Message):
@@ -638,6 +659,8 @@ class ModuleConfig(google.protobuf.message.Message):
             """
             LOGTEXT: ModuleConfig.SerialConfig._Serial_Mode.ValueType  # 10
             """only text (channel & DM)"""
+            MODBUS: ModuleConfig.SerialConfig._Serial_Mode.ValueType  # 11
+            """Modbus-RTU master, polls an RS485 sensor and sends telemetry"""
 
         class Serial_Mode(_Serial_Mode, metaclass=_Serial_ModeEnumTypeWrapper):
             """
@@ -667,6 +690,8 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         LOGTEXT: ModuleConfig.SerialConfig.Serial_Mode.ValueType  # 10
         """only text (channel & DM)"""
+        MODBUS: ModuleConfig.SerialConfig.Serial_Mode.ValueType  # 11
+        """Modbus-RTU master, polls an RS485 sensor and sends telemetry"""
 
         ENABLED_FIELD_NUMBER: builtins.int
         ECHO_FIELD_NUMBER: builtins.int
@@ -692,7 +717,7 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         TX pin (should match Arduino gpio pin number)
         """
-        baud: Global___ModuleConfig.SerialConfig.Serial_Baud.ValueType
+        baud: global___ModuleConfig.SerialConfig.Serial_Baud.ValueType
         """
         Serial baud rate
         """
@@ -700,7 +725,7 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         TODO: REPLACE
         """
-        mode: Global___ModuleConfig.SerialConfig.Serial_Mode.ValueType
+        mode: global___ModuleConfig.SerialConfig.Serial_Mode.ValueType
         """
         Mode for serial module operation
         """
@@ -717,13 +742,12 @@ class ModuleConfig(google.protobuf.message.Message):
             echo: builtins.bool = ...,
             rxd: builtins.int = ...,
             txd: builtins.int = ...,
-            baud: Global___ModuleConfig.SerialConfig.Serial_Baud.ValueType = ...,
+            baud: global___ModuleConfig.SerialConfig.Serial_Baud.ValueType = ...,
             timeout: builtins.int = ...,
-            mode: Global___ModuleConfig.SerialConfig.Serial_Mode.ValueType = ...,
+            mode: global___ModuleConfig.SerialConfig.Serial_Mode.ValueType = ...,
             override_console_serial_port: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["baud", b"baud", "echo", b"echo", "enabled", b"enabled", "mode", b"mode", "override_console_serial_port", b"override_console_serial_port", "rxd", b"rxd", "timeout", b"timeout", "txd", b"txd"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["baud", b"baud", "echo", b"echo", "enabled", b"enabled", "mode", b"mode", "override_console_serial_port", b"override_console_serial_port", "rxd", b"rxd", "timeout", b"timeout", "txd", b"txd"]) -> None: ...
 
     @typing.final
     class ExternalNotificationConfig(google.protobuf.message.Message):
@@ -838,8 +862,7 @@ class ModuleConfig(google.protobuf.message.Message):
             nag_timeout: builtins.int = ...,
             use_i2s_as_buzzer: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["active", b"active", "alert_bell", b"alert_bell", "alert_bell_buzzer", b"alert_bell_buzzer", "alert_bell_vibra", b"alert_bell_vibra", "alert_message", b"alert_message", "alert_message_buzzer", b"alert_message_buzzer", "alert_message_vibra", b"alert_message_vibra", "enabled", b"enabled", "nag_timeout", b"nag_timeout", "output", b"output", "output_buzzer", b"output_buzzer", "output_ms", b"output_ms", "output_vibra", b"output_vibra", "use_i2s_as_buzzer", b"use_i2s_as_buzzer", "use_pwm", b"use_pwm"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["active", b"active", "alert_bell", b"alert_bell", "alert_bell_buzzer", b"alert_bell_buzzer", "alert_bell_vibra", b"alert_bell_vibra", "alert_message", b"alert_message", "alert_message_buzzer", b"alert_message_buzzer", "alert_message_vibra", b"alert_message_vibra", "enabled", b"enabled", "nag_timeout", b"nag_timeout", "output", b"output", "output_buzzer", b"output_buzzer", "output_ms", b"output_ms", "output_vibra", b"output_vibra", "use_i2s_as_buzzer", b"use_i2s_as_buzzer", "use_pwm", b"use_pwm"]) -> None: ...
 
     @typing.final
     class StoreForwardConfig(google.protobuf.message.Message):
@@ -889,8 +912,7 @@ class ModuleConfig(google.protobuf.message.Message):
             history_return_window: builtins.int = ...,
             is_server: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["enabled", b"enabled", "heartbeat", b"heartbeat", "history_return_max", b"history_return_max", "history_return_window", b"history_return_window", "is_server", b"is_server", "records", b"records"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["enabled", b"enabled", "heartbeat", b"heartbeat", "history_return_max", b"history_return_max", "history_return_window", b"history_return_window", "is_server", b"is_server", "records", b"records"]) -> None: ...
 
     @typing.final
     class RangeTestConfig(google.protobuf.message.Message):
@@ -930,8 +952,7 @@ class ModuleConfig(google.protobuf.message.Message):
             save: builtins.bool = ...,
             clear_on_reboot: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["clear_on_reboot", b"clear_on_reboot", "enabled", b"enabled", "save", b"save", "sender", b"sender"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["clear_on_reboot", b"clear_on_reboot", "enabled", b"enabled", "save", b"save", "sender", b"sender"]) -> None: ...
 
     @typing.final
     class TelemetryConfig(google.protobuf.message.Message):
@@ -1044,8 +1065,7 @@ class ModuleConfig(google.protobuf.message.Message):
             device_telemetry_enabled: builtins.bool = ...,
             air_quality_screen_enabled: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["air_quality_enabled", b"air_quality_enabled", "air_quality_interval", b"air_quality_interval", "air_quality_screen_enabled", b"air_quality_screen_enabled", "device_telemetry_enabled", b"device_telemetry_enabled", "device_update_interval", b"device_update_interval", "environment_display_fahrenheit", b"environment_display_fahrenheit", "environment_measurement_enabled", b"environment_measurement_enabled", "environment_screen_enabled", b"environment_screen_enabled", "environment_update_interval", b"environment_update_interval", "health_measurement_enabled", b"health_measurement_enabled", "health_screen_enabled", b"health_screen_enabled", "health_update_interval", b"health_update_interval", "power_measurement_enabled", b"power_measurement_enabled", "power_screen_enabled", b"power_screen_enabled", "power_update_interval", b"power_update_interval"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["air_quality_enabled", b"air_quality_enabled", "air_quality_interval", b"air_quality_interval", "air_quality_screen_enabled", b"air_quality_screen_enabled", "device_telemetry_enabled", b"device_telemetry_enabled", "device_update_interval", b"device_update_interval", "environment_display_fahrenheit", b"environment_display_fahrenheit", "environment_measurement_enabled", b"environment_measurement_enabled", "environment_screen_enabled", b"environment_screen_enabled", "environment_update_interval", b"environment_update_interval", "health_measurement_enabled", b"health_measurement_enabled", "health_screen_enabled", b"health_screen_enabled", "health_update_interval", b"health_update_interval", "power_measurement_enabled", b"power_measurement_enabled", "power_screen_enabled", b"power_screen_enabled", "power_update_interval", b"power_update_interval"]) -> None: ...
 
     @typing.final
     class CannedMessageConfig(google.protobuf.message.Message):
@@ -1159,15 +1179,15 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         GPIO pin for rotary encoder Press port.
         """
-        inputbroker_event_cw: Global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType
+        inputbroker_event_cw: global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType
         """
         Generate input event on CW of this kind.
         """
-        inputbroker_event_ccw: Global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType
+        inputbroker_event_ccw: global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType
         """
         Generate input event on CCW of this kind.
         """
-        inputbroker_event_press: Global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType
+        inputbroker_event_press: global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType
         """
         Generate input event on Press of this kind.
         """
@@ -1196,16 +1216,15 @@ class ModuleConfig(google.protobuf.message.Message):
             inputbroker_pin_a: builtins.int = ...,
             inputbroker_pin_b: builtins.int = ...,
             inputbroker_pin_press: builtins.int = ...,
-            inputbroker_event_cw: Global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType = ...,
-            inputbroker_event_ccw: Global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType = ...,
-            inputbroker_event_press: Global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType = ...,
+            inputbroker_event_cw: global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType = ...,
+            inputbroker_event_ccw: global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType = ...,
+            inputbroker_event_press: global___ModuleConfig.CannedMessageConfig.InputEventChar.ValueType = ...,
             updown1_enabled: builtins.bool = ...,
             enabled: builtins.bool = ...,
             allow_input_source: builtins.str = ...,
             send_bell: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["allow_input_source", b"allow_input_source", "enabled", b"enabled", "inputbroker_event_ccw", b"inputbroker_event_ccw", "inputbroker_event_cw", b"inputbroker_event_cw", "inputbroker_event_press", b"inputbroker_event_press", "inputbroker_pin_a", b"inputbroker_pin_a", "inputbroker_pin_b", b"inputbroker_pin_b", "inputbroker_pin_press", b"inputbroker_pin_press", "rotary1_enabled", b"rotary1_enabled", "send_bell", b"send_bell", "updown1_enabled", b"updown1_enabled"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["allow_input_source", b"allow_input_source", "enabled", b"enabled", "inputbroker_event_ccw", b"inputbroker_event_ccw", "inputbroker_event_cw", b"inputbroker_event_cw", "inputbroker_event_press", b"inputbroker_event_press", "inputbroker_pin_a", b"inputbroker_pin_a", "inputbroker_pin_b", b"inputbroker_pin_b", "inputbroker_pin_press", b"inputbroker_pin_press", "rotary1_enabled", b"rotary1_enabled", "send_bell", b"send_bell", "updown1_enabled", b"updown1_enabled"]) -> None: ...
 
     @typing.final
     class AmbientLightingConfig(google.protobuf.message.Message):
@@ -1250,8 +1269,7 @@ class ModuleConfig(google.protobuf.message.Message):
             green: builtins.int = ...,
             blue: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["blue", b"blue", "current", b"current", "green", b"green", "led_state", b"led_state", "red", b"red"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["blue", b"blue", "current", b"current", "green", b"green", "led_state", b"led_state", "red", b"red"]) -> None: ...
 
     @typing.final
     class StatusMessageConfig(google.protobuf.message.Message):
@@ -1271,8 +1289,7 @@ class ModuleConfig(google.protobuf.message.Message):
             *,
             node_status: builtins.str = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["node_status", b"node_status"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["node_status", b"node_status"]) -> None: ...
 
     @typing.final
     class MeshBeaconConfig(google.protobuf.message.Message):
@@ -1348,6 +1365,7 @@ class ModuleConfig(google.protobuf.message.Message):
             PRESET_FIELD_NUMBER: builtins.int
             REGION_FIELD_NUMBER: builtins.int
             CHANNEL_INDEX_FIELD_NUMBER: builtins.int
+            FREQUENCY_SLOT_FIELD_NUMBER: builtins.int
             preset: config_pb2.Config.LoRaConfig.ModemPreset.ValueType
             """
             Modem preset to use for this target.
@@ -1367,27 +1385,32 @@ class ModuleConfig(google.protobuf.message.Message):
             on the node (its key is needed to encrypt). If unset, the default channel for the
             preset is used.
             """
+            frequency_slot: builtins.int
+            """
+            Frequency slot to transmit this target's beacon on, 1-based, matching
+            Config.LoRaConfig.channel_num. Unset means derive it the way any node on this
+            channel would: the region's override slot if it has one, otherwise the hash of the
+            target channel's name. Do not send 0 - it is the same as unset.
+            """
             def __init__(
                 self,
                 *,
                 preset: config_pb2.Config.LoRaConfig.ModemPreset.ValueType | None = ...,
                 region: config_pb2.Config.LoRaConfig.RegionCode.ValueType = ...,
                 channel_index: builtins.int | None = ...,
+                frequency_slot: builtins.int | None = ...,
             ) -> None: ...
-            _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_channel_index", b"_channel_index", "_preset", b"_preset", "channel_index", b"channel_index", "preset", b"preset"]
-            def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-            _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_channel_index", b"_channel_index", "_preset", b"_preset", "channel_index", b"channel_index", "preset", b"preset", "region", b"region"]
-            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-            _WhichOneofReturnType__channel_index: typing_extensions.TypeAlias = typing.Literal["channel_index"]
-            _WhichOneofArgType__channel_index: typing_extensions.TypeAlias = typing.Literal["_channel_index", b"_channel_index"]
-            _WhichOneofReturnType__preset: typing_extensions.TypeAlias = typing.Literal["preset"]
-            _WhichOneofArgType__preset: typing_extensions.TypeAlias = typing.Literal["_preset", b"_preset"]
+            def HasField(self, field_name: typing.Literal["_channel_index", b"_channel_index", "_frequency_slot", b"_frequency_slot", "_preset", b"_preset", "channel_index", b"channel_index", "frequency_slot", b"frequency_slot", "preset", b"preset"]) -> builtins.bool: ...
+            def ClearField(self, field_name: typing.Literal["_channel_index", b"_channel_index", "_frequency_slot", b"_frequency_slot", "_preset", b"_preset", "channel_index", b"channel_index", "frequency_slot", b"frequency_slot", "preset", b"preset", "region", b"region"]) -> None: ...
             @typing.overload
-            def WhichOneof(self, oneof_group: _WhichOneofArgType__channel_index) -> _WhichOneofReturnType__channel_index | None: ...
+            def WhichOneof(self, oneof_group: typing.Literal["_channel_index", b"_channel_index"]) -> typing.Literal["channel_index"] | None: ...
             @typing.overload
-            def WhichOneof(self, oneof_group: _WhichOneofArgType__preset) -> _WhichOneofReturnType__preset | None: ...
+            def WhichOneof(self, oneof_group: typing.Literal["_frequency_slot", b"_frequency_slot"]) -> typing.Literal["frequency_slot"] | None: ...
+            @typing.overload
+            def WhichOneof(self, oneof_group: typing.Literal["_preset", b"_preset"]) -> typing.Literal["preset"] | None: ...
 
         FLAGS_FIELD_NUMBER: builtins.int
+        BROADCAST_OFFER_FREQUENCY_SLOT_FIELD_NUMBER: builtins.int
         BROADCAST_MESSAGE_FIELD_NUMBER: builtins.int
         BROADCAST_OFFER_CHANNEL_FIELD_NUMBER: builtins.int
         BROADCAST_OFFER_REGION_FIELD_NUMBER: builtins.int
@@ -1398,9 +1421,20 @@ class ModuleConfig(google.protobuf.message.Message):
         """
         Bitwise-OR of Flags values (listen / broadcast / legacy-split toggles).
         """
+        broadcast_offer_frequency_slot: builtins.int
+        """
+        Frequency slot to advertise, 1-based, matching Config.LoRaConfig.channel_num.
+        Unset means the receiver derives it from the advertised region, channel name and
+        preset, which covers a region that mandates a slot and a mesh on the default hash.
+        Set it only where the mesh deliberately pins a non-default slot. Do not send 0.
+        """
         broadcast_message: builtins.str
         """
-        Message to include in each beacon broadcast. Max 100 bytes enforced by firmware.
+        Message to include in each beacon broadcast.
+        Every beacon copy carries this on the air, so it is the largest single cost in both
+        this config and the packet it produces. Held to 60 bytes for that reason. The nanopb
+        max_size is 61 because it counts the terminator, which is what leaves a client a
+        round 60.
         """
         broadcast_offer_region: config_pb2.Config.LoRaConfig.RegionCode.ValueType
         """
@@ -1421,7 +1455,7 @@ class ModuleConfig(google.protobuf.message.Message):
             """
 
         @property
-        def broadcast_targets(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ModuleConfig.MeshBeaconConfig.BroadcastTarget]:
+        def broadcast_targets(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___ModuleConfig.MeshBeaconConfig.BroadcastTarget]:
             """
             Broadcast destination list.
             The broadcaster sends one beacon copy per distinct destination, in sequence, temporarily
@@ -1436,20 +1470,20 @@ class ModuleConfig(google.protobuf.message.Message):
             self,
             *,
             flags: builtins.int = ...,
+            broadcast_offer_frequency_slot: builtins.int | None = ...,
             broadcast_message: builtins.str = ...,
             broadcast_offer_channel: channel_pb2.ChannelSettings | None = ...,
             broadcast_offer_region: config_pb2.Config.LoRaConfig.RegionCode.ValueType = ...,
             broadcast_offer_preset: config_pb2.Config.LoRaConfig.ModemPreset.ValueType | None = ...,
             broadcast_interval_secs: builtins.int = ...,
-            broadcast_targets: collections.abc.Iterable[Global___ModuleConfig.MeshBeaconConfig.BroadcastTarget] | None = ...,
+            broadcast_targets: collections.abc.Iterable[global___ModuleConfig.MeshBeaconConfig.BroadcastTarget] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_broadcast_offer_preset", b"_broadcast_offer_preset", "broadcast_offer_channel", b"broadcast_offer_channel", "broadcast_offer_preset", b"broadcast_offer_preset"]
-        def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_broadcast_offer_preset", b"_broadcast_offer_preset", "broadcast_interval_secs", b"broadcast_interval_secs", "broadcast_message", b"broadcast_message", "broadcast_offer_channel", b"broadcast_offer_channel", "broadcast_offer_preset", b"broadcast_offer_preset", "broadcast_offer_region", b"broadcast_offer_region", "broadcast_targets", b"broadcast_targets", "flags", b"flags"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-        _WhichOneofReturnType__broadcast_offer_preset: typing_extensions.TypeAlias = typing.Literal["broadcast_offer_preset"]
-        _WhichOneofArgType__broadcast_offer_preset: typing_extensions.TypeAlias = typing.Literal["_broadcast_offer_preset", b"_broadcast_offer_preset"]
-        def WhichOneof(self, oneof_group: _WhichOneofArgType__broadcast_offer_preset) -> _WhichOneofReturnType__broadcast_offer_preset | None: ...
+        def HasField(self, field_name: typing.Literal["_broadcast_offer_frequency_slot", b"_broadcast_offer_frequency_slot", "_broadcast_offer_preset", b"_broadcast_offer_preset", "broadcast_offer_channel", b"broadcast_offer_channel", "broadcast_offer_frequency_slot", b"broadcast_offer_frequency_slot", "broadcast_offer_preset", b"broadcast_offer_preset"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["_broadcast_offer_frequency_slot", b"_broadcast_offer_frequency_slot", "_broadcast_offer_preset", b"_broadcast_offer_preset", "broadcast_interval_secs", b"broadcast_interval_secs", "broadcast_message", b"broadcast_message", "broadcast_offer_channel", b"broadcast_offer_channel", "broadcast_offer_frequency_slot", b"broadcast_offer_frequency_slot", "broadcast_offer_preset", b"broadcast_offer_preset", "broadcast_offer_region", b"broadcast_offer_region", "broadcast_targets", b"broadcast_targets", "flags", b"flags"]) -> None: ...
+        @typing.overload
+        def WhichOneof(self, oneof_group: typing.Literal["_broadcast_offer_frequency_slot", b"_broadcast_offer_frequency_slot"]) -> typing.Literal["broadcast_offer_frequency_slot"] | None: ...
+        @typing.overload
+        def WhichOneof(self, oneof_group: typing.Literal["_broadcast_offer_preset", b"_broadcast_offer_preset"]) -> typing.Literal["broadcast_offer_preset"] | None: ...
 
     @typing.final
     class TAKConfig(google.protobuf.message.Message):
@@ -1477,8 +1511,7 @@ class ModuleConfig(google.protobuf.message.Message):
             team: atak_pb2.Team.ValueType = ...,
             role: atak_pb2.MemberRole.ValueType = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["role", b"role", "team", b"team"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["role", b"role", "team", b"team"]) -> None: ...
 
     MQTT_FIELD_NUMBER: builtins.int
     SERIAL_FIELD_NUMBER: builtins.int
@@ -1498,103 +1531,103 @@ class ModuleConfig(google.protobuf.message.Message):
     TAK_FIELD_NUMBER: builtins.int
     MESH_BEACON_FIELD_NUMBER: builtins.int
     @property
-    def mqtt(self) -> Global___ModuleConfig.MQTTConfig:
+    def mqtt(self) -> global___ModuleConfig.MQTTConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def serial(self) -> Global___ModuleConfig.SerialConfig:
+    def serial(self) -> global___ModuleConfig.SerialConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def external_notification(self) -> Global___ModuleConfig.ExternalNotificationConfig:
+    def external_notification(self) -> global___ModuleConfig.ExternalNotificationConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def store_forward(self) -> Global___ModuleConfig.StoreForwardConfig:
+    def store_forward(self) -> global___ModuleConfig.StoreForwardConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def range_test(self) -> Global___ModuleConfig.RangeTestConfig:
+    def range_test(self) -> global___ModuleConfig.RangeTestConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def telemetry(self) -> Global___ModuleConfig.TelemetryConfig:
+    def telemetry(self) -> global___ModuleConfig.TelemetryConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def canned_message(self) -> Global___ModuleConfig.CannedMessageConfig:
+    def canned_message(self) -> global___ModuleConfig.CannedMessageConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def audio(self) -> Global___ModuleConfig.AudioConfig:
+    def audio(self) -> global___ModuleConfig.AudioConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def remote_hardware(self) -> Global___ModuleConfig.RemoteHardwareConfig:
+    def remote_hardware(self) -> global___ModuleConfig.RemoteHardwareConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def neighbor_info(self) -> Global___ModuleConfig.NeighborInfoConfig:
+    def neighbor_info(self) -> global___ModuleConfig.NeighborInfoConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def ambient_lighting(self) -> Global___ModuleConfig.AmbientLightingConfig:
+    def ambient_lighting(self) -> global___ModuleConfig.AmbientLightingConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def detection_sensor(self) -> Global___ModuleConfig.DetectionSensorConfig:
+    def detection_sensor(self) -> global___ModuleConfig.DetectionSensorConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def paxcounter(self) -> Global___ModuleConfig.PaxcounterConfig:
+    def paxcounter(self) -> global___ModuleConfig.PaxcounterConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def statusmessage(self) -> Global___ModuleConfig.StatusMessageConfig:
+    def statusmessage(self) -> global___ModuleConfig.StatusMessageConfig:
         """
         TODO: REPLACE
         """
 
     @property
-    def traffic_management(self) -> Global___ModuleConfig.TrafficManagementConfig:
+    def traffic_management(self) -> global___ModuleConfig.TrafficManagementConfig:
         """
         Traffic management module config for mesh network optimization
         """
 
     @property
-    def tak(self) -> Global___ModuleConfig.TAKConfig:
+    def tak(self) -> global___ModuleConfig.TAKConfig:
         """
         TAK team/role configuration for TAK_TRACKER
         """
 
     @property
-    def mesh_beacon(self) -> Global___ModuleConfig.MeshBeaconConfig:
+    def mesh_beacon(self) -> global___ModuleConfig.MeshBeaconConfig:
         """
         MeshBeacon module config
         """
@@ -1602,33 +1635,29 @@ class ModuleConfig(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        mqtt: Global___ModuleConfig.MQTTConfig | None = ...,
-        serial: Global___ModuleConfig.SerialConfig | None = ...,
-        external_notification: Global___ModuleConfig.ExternalNotificationConfig | None = ...,
-        store_forward: Global___ModuleConfig.StoreForwardConfig | None = ...,
-        range_test: Global___ModuleConfig.RangeTestConfig | None = ...,
-        telemetry: Global___ModuleConfig.TelemetryConfig | None = ...,
-        canned_message: Global___ModuleConfig.CannedMessageConfig | None = ...,
-        audio: Global___ModuleConfig.AudioConfig | None = ...,
-        remote_hardware: Global___ModuleConfig.RemoteHardwareConfig | None = ...,
-        neighbor_info: Global___ModuleConfig.NeighborInfoConfig | None = ...,
-        ambient_lighting: Global___ModuleConfig.AmbientLightingConfig | None = ...,
-        detection_sensor: Global___ModuleConfig.DetectionSensorConfig | None = ...,
-        paxcounter: Global___ModuleConfig.PaxcounterConfig | None = ...,
-        statusmessage: Global___ModuleConfig.StatusMessageConfig | None = ...,
-        traffic_management: Global___ModuleConfig.TrafficManagementConfig | None = ...,
-        tak: Global___ModuleConfig.TAKConfig | None = ...,
-        mesh_beacon: Global___ModuleConfig.MeshBeaconConfig | None = ...,
+        mqtt: global___ModuleConfig.MQTTConfig | None = ...,
+        serial: global___ModuleConfig.SerialConfig | None = ...,
+        external_notification: global___ModuleConfig.ExternalNotificationConfig | None = ...,
+        store_forward: global___ModuleConfig.StoreForwardConfig | None = ...,
+        range_test: global___ModuleConfig.RangeTestConfig | None = ...,
+        telemetry: global___ModuleConfig.TelemetryConfig | None = ...,
+        canned_message: global___ModuleConfig.CannedMessageConfig | None = ...,
+        audio: global___ModuleConfig.AudioConfig | None = ...,
+        remote_hardware: global___ModuleConfig.RemoteHardwareConfig | None = ...,
+        neighbor_info: global___ModuleConfig.NeighborInfoConfig | None = ...,
+        ambient_lighting: global___ModuleConfig.AmbientLightingConfig | None = ...,
+        detection_sensor: global___ModuleConfig.DetectionSensorConfig | None = ...,
+        paxcounter: global___ModuleConfig.PaxcounterConfig | None = ...,
+        statusmessage: global___ModuleConfig.StatusMessageConfig | None = ...,
+        traffic_management: global___ModuleConfig.TrafficManagementConfig | None = ...,
+        tak: global___ModuleConfig.TAKConfig | None = ...,
+        mesh_beacon: global___ModuleConfig.MeshBeaconConfig | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["ambient_lighting", b"ambient_lighting", "audio", b"audio", "canned_message", b"canned_message", "detection_sensor", b"detection_sensor", "external_notification", b"external_notification", "mesh_beacon", b"mesh_beacon", "mqtt", b"mqtt", "neighbor_info", b"neighbor_info", "paxcounter", b"paxcounter", "payload_variant", b"payload_variant", "range_test", b"range_test", "remote_hardware", b"remote_hardware", "serial", b"serial", "statusmessage", b"statusmessage", "store_forward", b"store_forward", "tak", b"tak", "telemetry", b"telemetry", "traffic_management", b"traffic_management"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["ambient_lighting", b"ambient_lighting", "audio", b"audio", "canned_message", b"canned_message", "detection_sensor", b"detection_sensor", "external_notification", b"external_notification", "mesh_beacon", b"mesh_beacon", "mqtt", b"mqtt", "neighbor_info", b"neighbor_info", "paxcounter", b"paxcounter", "payload_variant", b"payload_variant", "range_test", b"range_test", "remote_hardware", b"remote_hardware", "serial", b"serial", "statusmessage", b"statusmessage", "store_forward", b"store_forward", "tak", b"tak", "telemetry", b"telemetry", "traffic_management", b"traffic_management"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["mqtt", "serial", "external_notification", "store_forward", "range_test", "telemetry", "canned_message", "audio", "remote_hardware", "neighbor_info", "ambient_lighting", "detection_sensor", "paxcounter", "statusmessage", "traffic_management", "tak", "mesh_beacon"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["ambient_lighting", b"ambient_lighting", "audio", b"audio", "canned_message", b"canned_message", "detection_sensor", b"detection_sensor", "external_notification", b"external_notification", "mesh_beacon", b"mesh_beacon", "mqtt", b"mqtt", "neighbor_info", b"neighbor_info", "paxcounter", b"paxcounter", "payload_variant", b"payload_variant", "range_test", b"range_test", "remote_hardware", b"remote_hardware", "serial", b"serial", "statusmessage", b"statusmessage", "store_forward", b"store_forward", "tak", b"tak", "telemetry", b"telemetry", "traffic_management", b"traffic_management"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["ambient_lighting", b"ambient_lighting", "audio", b"audio", "canned_message", b"canned_message", "detection_sensor", b"detection_sensor", "external_notification", b"external_notification", "mesh_beacon", b"mesh_beacon", "mqtt", b"mqtt", "neighbor_info", b"neighbor_info", "paxcounter", b"paxcounter", "payload_variant", b"payload_variant", "range_test", b"range_test", "remote_hardware", b"remote_hardware", "serial", b"serial", "statusmessage", b"statusmessage", "store_forward", b"store_forward", "tak", b"tak", "telemetry", b"telemetry", "traffic_management", b"traffic_management"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["mqtt", "serial", "external_notification", "store_forward", "range_test", "telemetry", "canned_message", "audio", "remote_hardware", "neighbor_info", "ambient_lighting", "detection_sensor", "paxcounter", "statusmessage", "traffic_management", "tak", "mesh_beacon"] | None: ...
 
-Global___ModuleConfig: typing_extensions.TypeAlias = ModuleConfig
+global___ModuleConfig = ModuleConfig
 
 @typing.final
 class RemoteHardwarePin(google.protobuf.message.Message):
@@ -1649,7 +1678,7 @@ class RemoteHardwarePin(google.protobuf.message.Message):
     """
     Name for the GPIO pin (i.e. Front gate, mailbox, etc)
     """
-    type: Global___RemoteHardwarePinType.ValueType
+    type: global___RemoteHardwarePinType.ValueType
     """
     Type of GPIO access available to consumers on the mesh
     """
@@ -1658,9 +1687,8 @@ class RemoteHardwarePin(google.protobuf.message.Message):
         *,
         gpio_pin: builtins.int = ...,
         name: builtins.str = ...,
-        type: Global___RemoteHardwarePinType.ValueType = ...,
+        type: global___RemoteHardwarePinType.ValueType = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["gpio_pin", b"gpio_pin", "name", b"name", "type", b"type"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["gpio_pin", b"gpio_pin", "name", b"name", "type", b"type"]) -> None: ...
 
-Global___RemoteHardwarePin: typing_extensions.TypeAlias = RemoteHardwarePin
+global___RemoteHardwarePin = RemoteHardwarePin

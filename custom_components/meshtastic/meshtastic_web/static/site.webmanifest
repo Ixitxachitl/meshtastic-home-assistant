@@ -1,11 +1,11 @@
 {
-  "name": "Meshtastic",
+  "name": "Meshtastic Web Client",
   "short_name": "Web Client",
   "start_url": ".",
   "description": "Meshtastic Web App",
   "icons": [
     {
-      "src": "/meshtastic/web/logo.svg",
+      "src": "logo.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

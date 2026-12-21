@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: MIT
 
-VERSION = "v2.7.2-23-g117a87ff"
+VERSION = "v2.8.3"

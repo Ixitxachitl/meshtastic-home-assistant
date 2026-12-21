@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: MIT
 
-__version__ = "2.8.0"
+__version__ = "2.8.2-11-g4c80682"
