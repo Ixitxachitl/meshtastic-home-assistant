@@ -534,6 +534,7 @@ class MeshtasticApiClient:
             {
                 "from": packet.from_id,
                 "from_id": f"!{packet.from_id:08x}" if packet.from_id is not None else None,
+                "fromId": f"!{packet.from_id:08x}" if packet.from_id is not None else None,
                 "from_short_name": from_short_name,
                 "from_long_name": from_long_name,
                 "to": {"node": to_node, "channel": to_channel},
@@ -558,6 +559,14 @@ class MeshtasticApiClient:
         )
 
         event_data["message_id"] = packet.mesh_packet.id
+
+        # camelCase aliases this fork added before upstream had these fields (fromId is in
+        # data), kept for automations on meshtastic_api_text_message that already read them
+        if packet.mesh_packet.hop_start > 0:
+            event_data["hopsAway"] = packet.mesh_packet.hop_start - packet.mesh_packet.hop_limit
+        event_data["rxSnr"] = packet.mesh_packet.rx_snr
+        event_data["rxRssi"] = packet.mesh_packet.rx_rssi
+
         self._hass.bus.async_fire(EVENT_MESHTASTIC_API_TEXT_MESSAGE, event_data)
 
     async def _on_detection_sensor(self, node: MeshNode, packet: Packet) -> None:

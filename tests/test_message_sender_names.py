@@ -181,3 +181,28 @@ async def test_domain_and_message_log_events_carry_sender_identity(
     assert log_data["from_short_name"] == ("PEER" if known else None)
     assert log_data["from_long_name"] == ("Peer Node" if known else None)
     assert log_data["from_name"] == (f"Peer Node (!{PEER_NUM:08x})" if known else f"!{PEER_NUM:08x}")
+
+
+async def test_received_message_keeps_fork_camel_case_aliases() -> None:
+    """The fork's fromId, hopsAway, rxSnr and rxRssi stay alongside upstream's snake_case fields."""
+    client = _client({PEER_NUM: PEER, GATEWAY_NUM: GATEWAY})
+
+    await client._on_text_message(PEER, _packet())
+
+    event = client._hass.bus.async_fire.call_args.args[1]
+    assert event["data"]["fromId"] == event["data"]["from_id"] == f"!{PEER_NUM:08x}"
+    assert event["hopsAway"] == event["data"]["hops_away"] == 1
+    assert event["rxSnr"] == 6.25
+    assert event["rxRssi"] == -90
+
+
+async def test_hops_away_alias_is_absent_when_firmware_does_not_set_hop_start() -> None:
+    client = _client({PEER_NUM: PEER, GATEWAY_NUM: GATEWAY})
+    packet = _packet()
+    packet.mesh_packet.hop_start = 0
+
+    await client._on_text_message(PEER, packet)
+
+    event = client._hass.bus.async_fire.call_args.args[1]
+    assert "hopsAway" not in event
+    assert event["data"]["hops_away"] is None
