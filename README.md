@@ -16,6 +16,17 @@ SPDX-License-Identifier: MIT
 
 _Home Assistant Integration for [Meshtastic](https://www.meshtastic.org)._
 
+> ## This fork
+>
+> Tracks upstream [meshtastic/home-assistant](https://github.com/meshtastic/home-assistant)
+> `main`, which now carries the fixes this fork was started for. On top of it:
+>
+> * `meshtastic_api_text_message` events keep the camelCase fields this fork
+>   added before upstream had them: `fromId` in the event data, and `hopsAway`,
+>   `rxSnr` and `rxRssi` beside it. Upstream's `from_id`, `hops_away`, `rx_snr`
+>   and `rx_rssi` in the event data carry the same values.
+> * The Battery Level sensor is displayed to 2 decimal places.
+
 Supported Features:
  * Add meshtastic devices as gateways to interact with the mesh
    * Supports TCP, Serial & Bluetooth connection (also works with [Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy.html))
