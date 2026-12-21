@@ -46,6 +46,7 @@ class ChannelSettings(google.protobuf.message.Message):
     UPLINK_ENABLED_FIELD_NUMBER: builtins.int
     DOWNLINK_ENABLED_FIELD_NUMBER: builtins.int
     MODULE_SETTINGS_FIELD_NUMBER: builtins.int
+    USE_AEAD_FIELD_NUMBER: builtins.int
     channel_num: builtins.int
     """
     Deprecated in favor of LoraConfig.channel_num
@@ -96,8 +97,18 @@ class ChannelSettings(google.protobuf.message.Message):
     """
     If true, messages seen on the internet will be forwarded to the local mesh.
     """
+    use_aead: builtins.bool
+    """
+    Enable authenticated encryption (AES-CCM) for this channel.
+    When true, messages include a 12-byte authentication tag that prevents
+    forgery and bit-flipping attacks. All nodes on the channel must have
+    this enabled - unauthenticated (AES-CTR) packets are rejected.
+    Overrides SecurityConfig.packet_signature_policy for this channel: its packets are never XEdDSA signed,
+    and are not dropped for lacking a signature, because the tag authenticates them.
+    Experimental. Default: false (standard AES-CTR encryption).
+    """
     @property
-    def module_settings(self) -> Global___ModuleSettings:
+    def module_settings(self) -> global___ModuleSettings:
         """
         Per-channel module settings.
         """
@@ -111,14 +122,13 @@ class ChannelSettings(google.protobuf.message.Message):
         id: builtins.int = ...,
         uplink_enabled: builtins.bool = ...,
         downlink_enabled: builtins.bool = ...,
-        module_settings: Global___ModuleSettings | None = ...,
+        module_settings: global___ModuleSettings | None = ...,
+        use_aead: builtins.bool = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["module_settings", b"module_settings"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["channel_num", b"channel_num", "downlink_enabled", b"downlink_enabled", "id", b"id", "module_settings", b"module_settings", "name", b"name", "psk", b"psk", "uplink_enabled", b"uplink_enabled"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["module_settings", b"module_settings"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["channel_num", b"channel_num", "downlink_enabled", b"downlink_enabled", "id", b"id", "module_settings", b"module_settings", "name", b"name", "psk", b"psk", "uplink_enabled", b"uplink_enabled", "use_aead", b"use_aead"]) -> None: ...
 
-Global___ChannelSettings: typing_extensions.TypeAlias = ChannelSettings
+global___ChannelSettings = ChannelSettings
 
 @typing.final
 class ModuleSettings(google.protobuf.message.Message):
@@ -145,10 +155,9 @@ class ModuleSettings(google.protobuf.message.Message):
         position_precision: builtins.int = ...,
         is_muted: builtins.bool = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["is_muted", b"is_muted", "position_precision", b"position_precision"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["is_muted", b"is_muted", "position_precision", b"position_precision"]) -> None: ...
 
-Global___ModuleSettings: typing_extensions.TypeAlias = ModuleSettings
+global___ModuleSettings = ModuleSettings
 
 @typing.final
 class Channel(google.protobuf.message.Message):
@@ -214,12 +223,12 @@ class Channel(google.protobuf.message.Message):
     (Someday - not currently implemented) An index of -1 could be used to mean "set by name",
     in which case the target node will find and set the channel by settings.name.
     """
-    role: Global___Channel.Role.ValueType
+    role: global___Channel.Role.ValueType
     """
     TODO: REPLACE
     """
     @property
-    def settings(self) -> Global___ChannelSettings:
+    def settings(self) -> global___ChannelSettings:
         """
         The new settings, or NULL to disable that channel
         """
@@ -228,12 +237,10 @@ class Channel(google.protobuf.message.Message):
         self,
         *,
         index: builtins.int = ...,
-        settings: Global___ChannelSettings | None = ...,
-        role: Global___Channel.Role.ValueType = ...,
+        settings: global___ChannelSettings | None = ...,
+        role: global___Channel.Role.ValueType = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["settings", b"settings"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["index", b"index", "role", b"role", "settings", b"settings"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["settings", b"settings"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["index", b"index", "role", b"role", "settings", b"settings"]) -> None: ...
 
-Global___Channel: typing_extensions.TypeAlias = Channel
+global___Channel = Channel

@@ -48,7 +48,7 @@ INTERDEVICE_VERSION_CURRENT: InterdeviceVersion.ValueType  # 2
 bool true is the same varint on the wire as the number 1, so firmware
 predating the handshake would pass it.
 """
-Global___InterdeviceVersion: typing_extensions.TypeAlias = InterdeviceVersion
+global___InterdeviceVersion = InterdeviceVersion
 
 class _FileOperation:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -68,7 +68,7 @@ GET: FileOperation.ValueType  # 0
 POST: FileOperation.ValueType  # 1
 PUT: FileOperation.ValueType  # 2
 DELETE: FileOperation.ValueType  # 3
-Global___FileOperation: typing_extensions.TypeAlias = FileOperation
+global___FileOperation = FileOperation
 
 class _FileStatus:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -115,7 +115,7 @@ recognize its own chunk as already written after a lost response).
 FILE_IO_ERROR: FileStatus.ValueType  # 6
 FILE_NOT_A_FILE: FileStatus.ValueType  # 7
 """path is a directory (GET) or not one (listing)"""
-Global___FileStatus: typing_extensions.TypeAlias = FileStatus
+global___FileStatus = FileStatus
 
 class _SdCommand:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -141,7 +141,7 @@ SD_EJECT: SdCommand.ValueType  # 2
 """flush and release the card so it can be pulled safely"""
 SD_FORMAT: SdCommand.ValueType  # 3
 """wipe the card and put a fresh FAT on it, then mount it"""
-Global___SdCommand: typing_extensions.TypeAlias = SdCommand
+global___SdCommand = SdCommand
 
 @typing.final
 class FileTransfer(google.protobuf.message.Message):
@@ -157,13 +157,13 @@ class FileTransfer(google.protobuf.message.Message):
     OFFSET_FIELD_NUMBER: builtins.int
     LENGTH_FIELD_NUMBER: builtins.int
     FILE_SIZE_FIELD_NUMBER: builtins.int
-    operation: Global___FileOperation.ValueType
+    operation: global___FileOperation.ValueType
     """File operation (GET, POST, PUT, DELETE)"""
     filepath: builtins.str
     """Path of the file on the SD card"""
     filedata: builtins.bytes
     """Chunk content (POST/PUT request, GET response)"""
-    status: Global___FileStatus.ValueType
+    status: global___FileStatus.ValueType
     """Response: outcome of the operation"""
     message: builtins.str
     """Response: human readable detail, may be empty"""
@@ -179,19 +179,18 @@ class FileTransfer(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        operation: Global___FileOperation.ValueType = ...,
+        operation: global___FileOperation.ValueType = ...,
         filepath: builtins.str = ...,
         filedata: builtins.bytes = ...,
-        status: Global___FileStatus.ValueType = ...,
+        status: global___FileStatus.ValueType = ...,
         message: builtins.str = ...,
         offset: builtins.int = ...,
         length: builtins.int = ...,
         file_size: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["file_size", b"file_size", "filedata", b"filedata", "filepath", b"filepath", "length", b"length", "message", b"message", "offset", b"offset", "operation", b"operation", "status", b"status"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["file_size", b"file_size", "filedata", b"filedata", "filepath", b"filepath", "length", b"length", "message", b"message", "offset", b"offset", "operation", b"operation", "status", b"status"]) -> None: ...
 
-Global___FileTransfer: typing_extensions.TypeAlias = FileTransfer
+global___FileTransfer = FileTransfer
 
 @typing.final
 class DirectoryListing(google.protobuf.message.Message):
@@ -207,7 +206,7 @@ class DirectoryListing(google.protobuf.message.Message):
     TOTAL_COUNT_FIELD_NUMBER: builtins.int
     directory: builtins.str
     """Path of the directory"""
-    status: Global___FileStatus.ValueType
+    status: global___FileStatus.ValueType
     """Response: outcome of the operation"""
     message: builtins.str
     """Response: human readable detail, may be empty"""
@@ -229,15 +228,14 @@ class DirectoryListing(google.protobuf.message.Message):
         *,
         directory: builtins.str = ...,
         filenames: collections.abc.Iterable[builtins.str] | None = ...,
-        status: Global___FileStatus.ValueType = ...,
+        status: global___FileStatus.ValueType = ...,
         message: builtins.str = ...,
         offset: builtins.int = ...,
         total_count: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["directory", b"directory", "filenames", b"filenames", "message", b"message", "offset", b"offset", "status", b"status", "total_count", b"total_count"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["directory", b"directory", "filenames", b"filenames", "message", b"message", "offset", b"offset", "status", b"status", "total_count", b"total_count"]) -> None: ...
 
-Global___DirectoryListing: typing_extensions.TypeAlias = DirectoryListing
+global___DirectoryListing = DirectoryListing
 
 @typing.final
 class I2CTransaction(google.protobuf.message.Message):
@@ -267,10 +265,9 @@ class I2CTransaction(google.protobuf.message.Message):
         write_data: builtins.bytes = ...,
         read_len: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["address", b"address", "read_len", b"read_len", "write_data", b"write_data"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["address", b"address", "read_len", b"read_len", "write_data", b"write_data"]) -> None: ...
 
-Global___I2CTransaction: typing_extensions.TypeAlias = I2CTransaction
+global___I2CTransaction = I2CTransaction
 
 @typing.final
 class SdCardInfo(google.protobuf.message.Message):
@@ -329,8 +326,8 @@ class SdCardInfo(google.protobuf.message.Message):
     """Card initialized and usable. False while `busy` is set does not mean
     there is no card: the co-processor does not know yet.
     """
-    card_type: Global___SdCardInfo.CardType.ValueType
-    fat_type: Global___SdCardInfo.FatType.ValueType
+    card_type: global___SdCardInfo.CardType.ValueType
+    fat_type: global___SdCardInfo.FatType.ValueType
     card_size: builtins.int
     """Filesystem size in bytes"""
     used_bytes: builtins.int
@@ -355,8 +352,8 @@ class SdCardInfo(google.protobuf.message.Message):
         self,
         *,
         present: builtins.bool = ...,
-        card_type: Global___SdCardInfo.CardType.ValueType = ...,
-        fat_type: Global___SdCardInfo.FatType.ValueType = ...,
+        card_type: global___SdCardInfo.CardType.ValueType = ...,
+        fat_type: global___SdCardInfo.FatType.ValueType = ...,
         card_size: builtins.int = ...,
         used_bytes: builtins.int = ...,
         free_bytes: builtins.int = ...,
@@ -364,10 +361,9 @@ class SdCardInfo(google.protobuf.message.Message):
         busy: builtins.bool = ...,
         unformatted: builtins.bool = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["busy", b"busy", "card_size", b"card_size", "card_type", b"card_type", "fat_type", b"fat_type", "free_bytes", b"free_bytes", "present", b"present", "stats_valid", b"stats_valid", "unformatted", b"unformatted", "used_bytes", b"used_bytes"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["busy", b"busy", "card_size", b"card_size", "card_type", b"card_type", "fat_type", b"fat_type", "free_bytes", b"free_bytes", "present", b"present", "stats_valid", b"stats_valid", "unformatted", b"unformatted", "used_bytes", b"used_bytes"]) -> None: ...
 
-Global___SdCardInfo: typing_extensions.TypeAlias = SdCardInfo
+global___SdCardInfo = SdCardInfo
 
 @typing.final
 class I2CResult(google.protobuf.message.Message):
@@ -402,19 +398,18 @@ class I2CResult(google.protobuf.message.Message):
 
     STATUS_FIELD_NUMBER: builtins.int
     READ_DATA_FIELD_NUMBER: builtins.int
-    status: Global___I2CResult.Status.ValueType
+    status: global___I2CResult.Status.ValueType
     read_data: builtins.bytes
     """Data read from the device, empty for write-only transactions"""
     def __init__(
         self,
         *,
-        status: Global___I2CResult.Status.ValueType = ...,
+        status: global___I2CResult.Status.ValueType = ...,
         read_data: builtins.bytes = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["read_data", b"read_data", "status", b"status"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["read_data", b"read_data", "status", b"status"]) -> None: ...
 
-Global___I2CResult: typing_extensions.TypeAlias = I2CResult
+global___I2CResult = I2CResult
 
 @typing.final
 class InterdeviceMessage(google.protobuf.message.Message):
@@ -449,36 +444,36 @@ class InterdeviceMessage(google.protobuf.message.Message):
     """Response: 7-bit addresses of discovered devices"""
     get_sd_info: builtins.bool
     """Request: SD card statistics"""
-    ping: Global___InterdeviceVersion.ValueType
+    ping: global___InterdeviceVersion.ValueType
     """Link liveness probe and version handshake. The receiver answers ping
     with pong, echoing the id. Touches no peripherals, so it works with
     nothing attached. Both carry the version the sender speaks; a peer
     that answers with a different one speaks another protocol and must
     not be used.
     """
-    pong: Global___InterdeviceVersion.ValueType
+    pong: global___InterdeviceVersion.ValueType
     nack: builtins.bool
     """Response: the request could not be decoded or is of an unhandled
     type, so the requester fails fast instead of burning its timeout.
     Echoes the id when known, 0 when the frame was undecodable. Never
     sent in reaction to a nack.
     """
-    sd_command: Global___SdCommand.ValueType
+    sd_command: global___SdCommand.ValueType
     """Request: mount the card, or release it so it can be pulled safely. The
     co-processor answers with sd_info. Without an eject the card is mounted
     on its own and kept mounted; after one it stays released until a mount
     is asked for.
     """
     @property
-    def i2c_transaction(self) -> Global___I2CTransaction: ...
+    def i2c_transaction(self) -> global___I2CTransaction: ...
     @property
-    def i2c_result(self) -> Global___I2CResult: ...
+    def i2c_result(self) -> global___I2CResult: ...
     @property
-    def file_transfer(self) -> Global___FileTransfer: ...
+    def file_transfer(self) -> global___FileTransfer: ...
     @property
-    def directory_listing(self) -> Global___DirectoryListing: ...
+    def directory_listing(self) -> global___DirectoryListing: ...
     @property
-    def sd_info(self) -> Global___SdCardInfo:
+    def sd_info(self) -> global___SdCardInfo:
         """Response"""
 
     def __init__(
@@ -487,25 +482,21 @@ class InterdeviceMessage(google.protobuf.message.Message):
         id: builtins.int = ...,
         nmea: builtins.str = ...,
         beep: builtins.int = ...,
-        i2c_transaction: Global___I2CTransaction | None = ...,
-        i2c_result: Global___I2CResult | None = ...,
+        i2c_transaction: global___I2CTransaction | None = ...,
+        i2c_result: global___I2CResult | None = ...,
         i2c_scan: builtins.bool = ...,
         i2c_scan_result: builtins.bytes = ...,
-        file_transfer: Global___FileTransfer | None = ...,
-        directory_listing: Global___DirectoryListing | None = ...,
+        file_transfer: global___FileTransfer | None = ...,
+        directory_listing: global___DirectoryListing | None = ...,
         get_sd_info: builtins.bool = ...,
-        sd_info: Global___SdCardInfo | None = ...,
-        ping: Global___InterdeviceVersion.ValueType = ...,
-        pong: Global___InterdeviceVersion.ValueType = ...,
+        sd_info: global___SdCardInfo | None = ...,
+        ping: global___InterdeviceVersion.ValueType = ...,
+        pong: global___InterdeviceVersion.ValueType = ...,
         nack: builtins.bool = ...,
-        sd_command: Global___SdCommand.ValueType = ...,
+        sd_command: global___SdCommand.ValueType = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["beep", b"beep", "data", b"data", "directory_listing", b"directory_listing", "file_transfer", b"file_transfer", "get_sd_info", b"get_sd_info", "i2c_result", b"i2c_result", "i2c_scan", b"i2c_scan", "i2c_scan_result", b"i2c_scan_result", "i2c_transaction", b"i2c_transaction", "nack", b"nack", "nmea", b"nmea", "ping", b"ping", "pong", b"pong", "sd_command", b"sd_command", "sd_info", b"sd_info"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["beep", b"beep", "data", b"data", "directory_listing", b"directory_listing", "file_transfer", b"file_transfer", "get_sd_info", b"get_sd_info", "i2c_result", b"i2c_result", "i2c_scan", b"i2c_scan", "i2c_scan_result", b"i2c_scan_result", "i2c_transaction", b"i2c_transaction", "id", b"id", "nack", b"nack", "nmea", b"nmea", "ping", b"ping", "pong", b"pong", "sd_command", b"sd_command", "sd_info", b"sd_info"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_data: typing_extensions.TypeAlias = typing.Literal["nmea", "beep", "i2c_transaction", "i2c_result", "i2c_scan", "i2c_scan_result", "file_transfer", "directory_listing", "get_sd_info", "sd_info", "ping", "pong", "nack", "sd_command"]
-    _WhichOneofArgType_data: typing_extensions.TypeAlias = typing.Literal["data", b"data"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_data) -> _WhichOneofReturnType_data | None: ...
+    def HasField(self, field_name: typing.Literal["beep", b"beep", "data", b"data", "directory_listing", b"directory_listing", "file_transfer", b"file_transfer", "get_sd_info", b"get_sd_info", "i2c_result", b"i2c_result", "i2c_scan", b"i2c_scan", "i2c_scan_result", b"i2c_scan_result", "i2c_transaction", b"i2c_transaction", "nack", b"nack", "nmea", b"nmea", "ping", b"ping", "pong", b"pong", "sd_command", b"sd_command", "sd_info", b"sd_info"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["beep", b"beep", "data", b"data", "directory_listing", b"directory_listing", "file_transfer", b"file_transfer", "get_sd_info", b"get_sd_info", "i2c_result", b"i2c_result", "i2c_scan", b"i2c_scan", "i2c_scan_result", b"i2c_scan_result", "i2c_transaction", b"i2c_transaction", "id", b"id", "nack", b"nack", "nmea", b"nmea", "ping", b"ping", "pong", b"pong", "sd_command", b"sd_command", "sd_info", b"sd_info"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["data", b"data"]) -> typing.Literal["nmea", "beep", "i2c_transaction", "i2c_result", "i2c_scan", "i2c_scan_result", "file_transfer", "directory_listing", "get_sd_info", "sd_info", "ping", "pong", "nack", "sd_command"] | None: ...
 
-Global___InterdeviceMessage: typing_extensions.TypeAlias = InterdeviceMessage
+global___InterdeviceMessage = InterdeviceMessage

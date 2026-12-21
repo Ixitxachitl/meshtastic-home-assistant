@@ -5,7 +5,7 @@
 
 import enum
 from logging import Logger, getLogger
-from typing import Final, TypedDict
+from typing import Final, NotRequired, TypedDict
 
 from homeassistant.util.event_type import EventType
 
@@ -23,6 +23,7 @@ CONF_CONNECTION_SERIAL_PORT = "serial_port"
 
 CONF_CONNECTION_TCP_HOST = "tcp_host"
 CONF_CONNECTION_TCP_PORT = "tcp_port"
+CONF_GATEWAY_PUBLIC_KEY = "gateway_public_key"
 
 CONF_OPTION_FILTER_NODES = "nodes"
 CONF_OPTION_NODE = "node"
@@ -55,6 +56,49 @@ CONF_OPTION_TCP_PROXY_PORT = "port"
 CONF_OPTION_TCP_PROXY_PORT_DEFAULT = 4403
 
 
+CONF_OPTION_CHAT = "chat"
+CONF_OPTION_CHAT_ENABLE = "enable"
+CONF_OPTION_CHAT_ENABLE_DEFAULT = False
+CONF_OPTION_CHAT_REQUIRE_ADMIN = "require_admin"
+CONF_OPTION_CHAT_REQUIRE_ADMIN_DEFAULT = True
+CONF_OPTION_CHAT_PREFIX_SENDER = "prefix_sender"
+CONF_OPTION_CHAT_PREFIX_SENDER_DEFAULT = False
+CONF_OPTION_CHAT_HISTORY_SIZE = "history_size"
+CONF_OPTION_CHAT_HISTORY_SIZE_DEFAULT = 200
+CONF_OPTION_CHAT_CHANNEL_MANAGEMENT = "channel_management"
+CONF_OPTION_CHAT_CHANNEL_MANAGEMENT_OFF = "off"
+CONF_OPTION_CHAT_CHANNEL_MANAGEMENT_ADMIN = "admin"
+CONF_OPTION_CHAT_CHANNEL_MANAGEMENT_ALL = "all"
+CONF_OPTION_CHAT_CHANNEL_MANAGEMENT_DEFAULT = CONF_OPTION_CHAT_CHANNEL_MANAGEMENT_OFF
+CONF_OPTION_CHAT_HISTORY_SIZE_MIN = 10
+CONF_OPTION_CHAT_HISTORY_SIZE_MAX = 2000
+
+CHAT_STORAGE_VERSION = 1
+CHAT_STORAGE_SAVE_DELAY = 10  # seconds the history is held back before it is written to disk
+CHAT_MAX_TEXT_BYTES = 200  # a Meshtastic text message, sender prefix included
+CHAT_ACK_TIMEOUT = 60  # seconds to wait for the mesh to acknowledge a message
+CHAT_DEDUPLICATE_WINDOW = 25  # the gateway can report the same packet more than once
+CHAT_HISTORY_PAGE_SIZE = 100
+CHAT_SENT_BY_MAX_LENGTH = 64  # label of who sent a message on behalf of someone else
+CHAT_HISTORY_PAGE_SIZE_MAX = 1000
+CHAT_REPLY_PREVIEW_CHARS = 80  # how much of the quoted message is kept with a reply
+
+CHAT_CHANNEL_COUNT = 8  # channel slots of a Meshtastic node
+CHAT_CHANNEL_NAME_MAX_BYTES = 11
+CHAT_CHANNEL_NAME_INPUT_MAX_LENGTH = 64  # accepted from the websocket before the byte limit is checked
+CHAT_CHANNEL_ROLE_PRIMARY = "PRIMARY"
+CHAT_CHANNEL_ROLE_SECONDARY = "SECONDARY"
+CHAT_CHANNEL_ROLE_DISABLED = "DISABLED"
+CHAT_CHANNEL_KEY_KEEP = "keep"
+CHAT_CHANNEL_KEY_NONE = "none"
+CHAT_CHANNEL_KEY_DEFAULT = "default"
+CHAT_CHANNEL_KEY_RANDOM = "random"  # new 256 bit key
+CHAT_CHANNEL_KEY_RANDOM_128 = "random128"
+CHAT_CHANNEL_KEY_INPUT_MAX_LENGTH = 64  # a base64 encoded 32 byte key is 44 characters
+CHAT_CHANNEL_KEY_LENGTHS = (0, 1, 16, 32)  # bytes: none, a well known default key, AES-128, AES-256
+CHAT_POSITION_PRECISION_FULL = 32
+
+
 SERVICE_SEND_TEXT = "send_text"
 SERVICE_SEND_DIRECT_MESSAGE = "send_direct_message"
 SERVICE_BROADCAST_CHANNEL_MESSAGE = "broadcast_channel_message"
@@ -67,9 +111,11 @@ ATTR_SERVICE_DATA_CHANNEL = "channel"
 ATTR_SERVICE_DATA_FROM = "from"
 ATTR_SERVICE_DATA_ACK = "ack"
 ATTR_SERVICE_DATA_REPLY_ID = "reply_id"
+ATTR_SERVICE_DATA_IS_REACTION = "is_reaction"
 
 
 ATTR_SERVICE_SEND_TEXT_DATA_TEXT = "text"
+ATTR_SERVICE_SEND_TEXT_DATA_SENT_BY = "sent_by"
 ATTR_SERVICE_SEND_DIRECT_MESSAGE_DATA_MESSAGE = "message"
 ATTR_SERVICE_BROADCAST_CHANNEL_MESSAGE_DATA_MESSAGE = "message"
 ATTR_SERVICE_BROADCAST_CHANNEL_MESSAGE_DATA_CHANNEL = "channel"
@@ -92,12 +138,29 @@ class MeshtasticDomainEventType(enum.StrEnum):
 
 
 EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_MESSAGE: Final = "message"
+EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_MESSAGE_ID: Final = "message_id"
+EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_REPLY_ID: Final = "reply_id"
+EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_IS_REACTION: Final = "is_reaction"
+# who sent the message, as on meshtastic_api_text_message: the user id and the names the node DB
+# knows them by (None when it does not)
+EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_FROM_ID: Final = "from_id"
+EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_FROM_SHORT_NAME: Final = "from_short_name"
+EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_FROM_LONG_NAME: Final = "from_long_name"
 
 
 class MeshtasticDomainEventData(TypedDict):
-    CONF_DEVICE_ID: str
-    CONF_ENTITY_ID: str | None
-    EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_MESSAGE: str
+    device_id: str
+    type: MeshtasticDomainEventType
+    entity_id: NotRequired[str]
+    message: NotRequired[str]
+    # the text message's packet id and, as on meshtastic_api_text_message, the id it replies to (None when it is
+    # not a reply) and whether it is a reaction to that message
+    message_id: NotRequired[int]
+    reply_id: NotRequired[int | None]
+    is_reaction: NotRequired[bool]
+    from_id: NotRequired[str | None]
+    from_short_name: NotRequired[str | None]
+    from_long_name: NotRequired[str | None]
 
 
 # Primary user facing event
@@ -105,20 +168,30 @@ EVENT_MESHTASTIC_DOMAIN_EVENT: EventType[MeshtasticDomainEventData] = EventType(
 
 
 EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_FROM_NAME: Final = "from_name"
+EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_FROM_ID: Final = "from_id"
+EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_FROM_SHORT_NAME: Final = "from_short_name"
+EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_FROM_LONG_NAME: Final = "from_long_name"
 EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_PKI: Final = "pki"
 EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_MESSAGE: Final = "message"
 
 
 class MeshtasticDomainMessageLogEventData(TypedDict):
-    CONF_DEVICE_ID: str
-    CONF_ENTITY_ID: str
-    EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_MESSAGE: str
-    EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_FROM_NAME: str
-    EVENT_MESHTASTIC_MESSAGE_LOG_EVENT_DATA_ATTR_PKI: bool
-    EVENT_MESHTASTIC_DOMAIN_EVENT_DATA_ATTR_MESSAGE: str
+    device_id: str | None
+    entity_id: str
+    message: str
+    from_name: str
+    # the sender's user id and names on their own, so automations need not parse from_name;
+    # the names are None when the node DB does not know the sender
+    from_id: str
+    from_short_name: str | None
+    from_long_name: str | None
+    pki: bool
 
 
 # Event used for logbook
 EVENT_MESHTASTIC_DOMAIN_MESSAGE_LOG: EventType[MeshtasticDomainMessageLogEventData] = EventType(f"{DOMAIN}_message_log")
+
+# fired by Mesh Chat for every message sent from Home Assistant once its delivery is settled
+EVENT_MESHTASTIC_CHAT_MESSAGE_SENT: Final = f"{DOMAIN}_chat_message_sent"
 
 URL_BASE = "/meshtastic"

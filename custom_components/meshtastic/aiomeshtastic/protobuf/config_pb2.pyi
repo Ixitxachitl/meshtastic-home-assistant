@@ -40,7 +40,7 @@ class Config(google.protobuf.message.Message):
             DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
             CLIENT: Config.DeviceConfig._Role.ValueType  # 0
             """
-            Description: App connected or stand alone messaging device.
+            Description: App connected or standalone messaging device.
             Technical Details: Default Role
             """
             CLIENT_MUTE: Config.DeviceConfig._Role.ValueType  # 1
@@ -97,7 +97,7 @@ class Config(google.protobuf.message.Message):
             """
             LOST_AND_FOUND: Config.DeviceConfig._Role.ValueType  # 9
             """
-            Description: Broadcasts location as message to default channel regularly for to assist with device recovery.
+            Description: Broadcasts location as message to default channel regularly to assist with device recovery.
             Technical Details: Used to automatically send a text message to the mesh
                with the current position of the device on a frequent interval:
                "I'm lost! Position: lat / long"
@@ -132,7 +132,7 @@ class Config(google.protobuf.message.Message):
 
         CLIENT: Config.DeviceConfig.Role.ValueType  # 0
         """
-        Description: App connected or stand alone messaging device.
+        Description: App connected or standalone messaging device.
         Technical Details: Default Role
         """
         CLIENT_MUTE: Config.DeviceConfig.Role.ValueType  # 1
@@ -189,7 +189,7 @@ class Config(google.protobuf.message.Message):
         """
         LOST_AND_FOUND: Config.DeviceConfig.Role.ValueType  # 9
         """
-        Description: Broadcasts location as message to default channel regularly for to assist with device recovery.
+        Description: Broadcasts location as message to default channel regularly to assist with device recovery.
         Technical Details: Used to automatically send a text message to the mesh
            with the current position of the device on a frequent interval:
            "I'm lost! Position: lat / long"
@@ -236,12 +236,12 @@ class Config(google.protobuf.message.Message):
             LOCAL_ONLY: Config.DeviceConfig._RebroadcastMode.ValueType  # 2
             """
             Ignores observed messages from foreign meshes that are open or those which it cannot decrypt.
-            Only rebroadcasts message on the nodes local primary / secondary channels.
+            Only rebroadcasts messages on the node's local primary / secondary channels.
             """
             KNOWN_ONLY: Config.DeviceConfig._RebroadcastMode.ValueType  # 3
             """
             Ignores observed messages from foreign meshes like LOCAL_ONLY,
-            but takes it step further by also ignoring messages from nodenums not in the node's known list (NodeDB)
+            but takes it a step further by also ignoring messages from nodenums not in the node's known list (NodeDB)
             """
             NONE: Config.DeviceConfig._RebroadcastMode.ValueType  # 4
             """
@@ -271,12 +271,12 @@ class Config(google.protobuf.message.Message):
         LOCAL_ONLY: Config.DeviceConfig.RebroadcastMode.ValueType  # 2
         """
         Ignores observed messages from foreign meshes that are open or those which it cannot decrypt.
-        Only rebroadcasts message on the nodes local primary / secondary channels.
+        Only rebroadcasts messages on the node's local primary / secondary channels.
         """
         KNOWN_ONLY: Config.DeviceConfig.RebroadcastMode.ValueType  # 3
         """
         Ignores observed messages from foreign meshes like LOCAL_ONLY,
-        but takes it step further by also ignoring messages from nodenums not in the node's known list (NodeDB)
+        but takes it a step further by also ignoring messages from nodenums not in the node's known list (NodeDB)
         """
         NONE: Config.DeviceConfig.RebroadcastMode.ValueType  # 4
         """
@@ -367,7 +367,7 @@ class Config(google.protobuf.message.Message):
         TZDEF_FIELD_NUMBER: builtins.int
         LED_HEARTBEAT_DISABLED_FIELD_NUMBER: builtins.int
         BUZZER_MODE_FIELD_NUMBER: builtins.int
-        role: Global___Config.DeviceConfig.Role.ValueType
+        role: global___Config.DeviceConfig.Role.ValueType
         """
         Sets the role of node
         """
@@ -386,14 +386,14 @@ class Config(google.protobuf.message.Message):
         For boards without a PWM buzzer, this is the pin number that will be used
         Defaults to PIN_BUZZER if defined.
         """
-        rebroadcast_mode: Global___Config.DeviceConfig.RebroadcastMode.ValueType
+        rebroadcast_mode: global___Config.DeviceConfig.RebroadcastMode.ValueType
         """
         Sets the role of node
         """
         node_info_broadcast_secs: builtins.int
         """
         Send our nodeinfo this often
-        Defaults to 900 Seconds (15 minutes)
+        Defaults to 10800 seconds (3 hours), minimum 3600 (1 hour)
         """
         double_tap_as_button_press: builtins.bool
         """
@@ -417,7 +417,7 @@ class Config(google.protobuf.message.Message):
         """
         If true, disable the default blinking LED (LED_PIN) behavior on the device
         """
-        buzzer_mode: Global___Config.DeviceConfig.BuzzerMode.ValueType
+        buzzer_mode: global___Config.DeviceConfig.BuzzerMode.ValueType
         """
         Controls buzzer behavior for audio feedback
         Defaults to ENABLED
@@ -425,21 +425,20 @@ class Config(google.protobuf.message.Message):
         def __init__(
             self,
             *,
-            role: Global___Config.DeviceConfig.Role.ValueType = ...,
+            role: global___Config.DeviceConfig.Role.ValueType = ...,
             serial_enabled: builtins.bool = ...,
             button_gpio: builtins.int = ...,
             buzzer_gpio: builtins.int = ...,
-            rebroadcast_mode: Global___Config.DeviceConfig.RebroadcastMode.ValueType = ...,
+            rebroadcast_mode: global___Config.DeviceConfig.RebroadcastMode.ValueType = ...,
             node_info_broadcast_secs: builtins.int = ...,
             double_tap_as_button_press: builtins.bool = ...,
             is_managed: builtins.bool = ...,
             disable_triple_click: builtins.bool = ...,
             tzdef: builtins.str = ...,
             led_heartbeat_disabled: builtins.bool = ...,
-            buzzer_mode: Global___Config.DeviceConfig.BuzzerMode.ValueType = ...,
+            buzzer_mode: global___Config.DeviceConfig.BuzzerMode.ValueType = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["button_gpio", b"button_gpio", "buzzer_gpio", b"buzzer_gpio", "buzzer_mode", b"buzzer_mode", "disable_triple_click", b"disable_triple_click", "double_tap_as_button_press", b"double_tap_as_button_press", "is_managed", b"is_managed", "led_heartbeat_disabled", b"led_heartbeat_disabled", "node_info_broadcast_secs", b"node_info_broadcast_secs", "rebroadcast_mode", b"rebroadcast_mode", "role", b"role", "serial_enabled", b"serial_enabled", "tzdef", b"tzdef"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["button_gpio", b"button_gpio", "buzzer_gpio", b"buzzer_gpio", "buzzer_mode", b"buzzer_mode", "disable_triple_click", b"disable_triple_click", "double_tap_as_button_press", b"double_tap_as_button_press", "is_managed", b"is_managed", "led_heartbeat_disabled", b"led_heartbeat_disabled", "node_info_broadcast_secs", b"node_info_broadcast_secs", "rebroadcast_mode", b"rebroadcast_mode", "role", b"role", "serial_enabled", b"serial_enabled", "tzdef", b"tzdef"]) -> None: ...
 
     @typing.final
     class PositionConfig(google.protobuf.message.Message):
@@ -612,7 +611,7 @@ class Config(google.protobuf.message.Message):
         position_broadcast_secs: builtins.int
         """
         We should send our position this often (but only if it has changed significantly)
-        Defaults to 15 minutes
+        Defaults to 1 hour (12 hours on routers)
         """
         position_broadcast_smart_enabled: builtins.bool
         """
@@ -631,7 +630,7 @@ class Config(google.protobuf.message.Message):
         gps_update_interval: builtins.int
         """
         How often should we try to get GPS position (in seconds)
-        or zero for the default of once every 30 seconds
+        or zero for the default of once every 2 minutes (24 hours on routers)
         or a very large value (maxint) to update only once at boot.
         """
         gps_attempt_time: builtins.int
@@ -663,7 +662,7 @@ class Config(google.protobuf.message.Message):
         """
         (Re)define PIN_GPS_EN for your board.
         """
-        gps_mode: Global___Config.PositionConfig.GpsMode.ValueType
+        gps_mode: global___Config.PositionConfig.GpsMode.ValueType
         """
         Set where GPS is enabled, disabled, or not present
         """
@@ -682,10 +681,9 @@ class Config(google.protobuf.message.Message):
             broadcast_smart_minimum_distance: builtins.int = ...,
             broadcast_smart_minimum_interval_secs: builtins.int = ...,
             gps_en_gpio: builtins.int = ...,
-            gps_mode: Global___Config.PositionConfig.GpsMode.ValueType = ...,
+            gps_mode: global___Config.PositionConfig.GpsMode.ValueType = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["broadcast_smart_minimum_distance", b"broadcast_smart_minimum_distance", "broadcast_smart_minimum_interval_secs", b"broadcast_smart_minimum_interval_secs", "fixed_position", b"fixed_position", "gps_attempt_time", b"gps_attempt_time", "gps_en_gpio", b"gps_en_gpio", "gps_enabled", b"gps_enabled", "gps_mode", b"gps_mode", "gps_update_interval", b"gps_update_interval", "position_broadcast_secs", b"position_broadcast_secs", "position_broadcast_smart_enabled", b"position_broadcast_smart_enabled", "position_flags", b"position_flags", "rx_gpio", b"rx_gpio", "tx_gpio", b"tx_gpio"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["broadcast_smart_minimum_distance", b"broadcast_smart_minimum_distance", "broadcast_smart_minimum_interval_secs", b"broadcast_smart_minimum_interval_secs", "fixed_position", b"fixed_position", "gps_attempt_time", b"gps_attempt_time", "gps_en_gpio", b"gps_en_gpio", "gps_enabled", b"gps_enabled", "gps_mode", b"gps_mode", "gps_update_interval", b"gps_update_interval", "position_broadcast_secs", b"position_broadcast_secs", "position_broadcast_smart_enabled", b"position_broadcast_smart_enabled", "position_flags", b"position_flags", "rx_gpio", b"rx_gpio", "tx_gpio", b"tx_gpio"]) -> None: ...
 
     @typing.final
     class PowerConfig(google.protobuf.message.Message):
@@ -707,7 +705,7 @@ class Config(google.protobuf.message.Message):
         POWERMON_ENABLES_FIELD_NUMBER: builtins.int
         is_power_saving: builtins.bool
         """
-        Description: Will sleep everything as much as possible, for the tracker and sensor role this will also include the lora radio.
+        Description: Will sleep everything as much as possible, for the Tracker and Sensor roles this also includes the LoRa radio.
         Don't use this setting if you want to use your device with the phone apps or are using a device without a user button.
         Technical Details: Works for ESP32 devices and NRF52 devices in the Sensor or Tracker roles
         """
@@ -766,8 +764,7 @@ class Config(google.protobuf.message.Message):
             device_battery_ina_address: builtins.int = ...,
             powermon_enables: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["adc_multiplier_override", b"adc_multiplier_override", "device_battery_ina_address", b"device_battery_ina_address", "is_power_saving", b"is_power_saving", "ls_secs", b"ls_secs", "min_wake_secs", b"min_wake_secs", "on_battery_shutdown_after_secs", b"on_battery_shutdown_after_secs", "powermon_enables", b"powermon_enables", "sds_secs", b"sds_secs", "wait_bluetooth_secs", b"wait_bluetooth_secs"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["adc_multiplier_override", b"adc_multiplier_override", "device_battery_ina_address", b"device_battery_ina_address", "is_power_saving", b"is_power_saving", "ls_secs", b"ls_secs", "min_wake_secs", b"min_wake_secs", "on_battery_shutdown_after_secs", b"on_battery_shutdown_after_secs", "powermon_enables", b"powermon_enables", "sds_secs", b"sds_secs", "wait_bluetooth_secs", b"wait_bluetooth_secs"]) -> None: ...
 
     @typing.final
     class NetworkConfig(google.protobuf.message.Message):
@@ -863,8 +860,7 @@ class Config(google.protobuf.message.Message):
                 subnet: builtins.int = ...,
                 dns: builtins.int = ...,
             ) -> None: ...
-            _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["dns", b"dns", "gateway", b"gateway", "ip", b"ip", "subnet", b"subnet"]
-            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+            def ClearField(self, field_name: typing.Literal["dns", b"dns", "gateway", b"gateway", "ip", b"ip", "subnet", b"subnet"]) -> None: ...
 
         WIFI_ENABLED_FIELD_NUMBER: builtins.int
         WIFI_SSID_FIELD_NUMBER: builtins.int
@@ -897,7 +893,7 @@ class Config(google.protobuf.message.Message):
         """
         Enable Ethernet
         """
-        address_mode: Global___Config.NetworkConfig.AddressMode.ValueType
+        address_mode: global___Config.NetworkConfig.AddressMode.ValueType
         """
         acquire an address via DHCP or assign static
         """
@@ -914,7 +910,7 @@ class Config(google.protobuf.message.Message):
         Enable/Disable ipv6 support
         """
         @property
-        def ipv4_config(self) -> Global___Config.NetworkConfig.IpV4Config:
+        def ipv4_config(self) -> global___Config.NetworkConfig.IpV4Config:
             """
             struct to keep static address
             """
@@ -927,16 +923,14 @@ class Config(google.protobuf.message.Message):
             wifi_psk: builtins.str = ...,
             ntp_server: builtins.str = ...,
             eth_enabled: builtins.bool = ...,
-            address_mode: Global___Config.NetworkConfig.AddressMode.ValueType = ...,
-            ipv4_config: Global___Config.NetworkConfig.IpV4Config | None = ...,
+            address_mode: global___Config.NetworkConfig.AddressMode.ValueType = ...,
+            ipv4_config: global___Config.NetworkConfig.IpV4Config | None = ...,
             rsyslog_server: builtins.str = ...,
             enabled_protocols: builtins.int = ...,
             ipv6_enabled: builtins.bool = ...,
         ) -> None: ...
-        _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["ipv4_config", b"ipv4_config"]
-        def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["address_mode", b"address_mode", "enabled_protocols", b"enabled_protocols", "eth_enabled", b"eth_enabled", "ipv4_config", b"ipv4_config", "ipv6_enabled", b"ipv6_enabled", "ntp_server", b"ntp_server", "rsyslog_server", b"rsyslog_server", "wifi_enabled", b"wifi_enabled", "wifi_psk", b"wifi_psk", "wifi_ssid", b"wifi_ssid"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def HasField(self, field_name: typing.Literal["ipv4_config", b"ipv4_config"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["address_mode", b"address_mode", "enabled_protocols", b"enabled_protocols", "eth_enabled", b"eth_enabled", "ipv4_config", b"ipv4_config", "ipv6_enabled", b"ipv6_enabled", "ntp_server", b"ntp_server", "rsyslog_server", b"rsyslog_server", "wifi_enabled", b"wifi_enabled", "wifi_psk", b"wifi_psk", "wifi_ssid", b"wifi_ssid"]) -> None: ...
 
     @typing.final
     class DisplayConfig(google.protobuf.message.Message):
@@ -956,7 +950,8 @@ class Config(google.protobuf.message.Message):
 
         class DeprecatedGpsCoordinateFormat(_DeprecatedGpsCoordinateFormat, metaclass=_DeprecatedGpsCoordinateFormatEnumTypeWrapper):
             """
-            Deprecated in 2.7.4: Unused
+            Unused. Kept so the deprecated gps_format field still has a type; when
+            firmware stopped reading that field is recorded on the field itself.
             """
 
         UNUSED: Config.DisplayConfig.DeprecatedGpsCoordinateFormat.ValueType  # 0
@@ -1071,7 +1066,7 @@ class Config(google.protobuf.message.Message):
             """
             COLOR: Config.DisplayConfig._DisplayMode.ValueType  # 3
             """
-            TFT Full Color Displays (not implemented yet)
+            TFT Full Color Displays, which select the MUI
             """
 
         class DisplayMode(_DisplayMode, metaclass=_DisplayModeEnumTypeWrapper): ...
@@ -1089,7 +1084,7 @@ class Config(google.protobuf.message.Message):
         """
         COLOR: Config.DisplayConfig.DisplayMode.ValueType  # 3
         """
-        TFT Full Color Displays (not implemented yet)
+        TFT Full Color Displays, which select the MUI
         """
 
         class _CompassOrientation:
@@ -1182,11 +1177,10 @@ class Config(google.protobuf.message.Message):
         screen_on_secs: builtins.int
         """
         Number of seconds the screen stays on after pressing the user button or receiving a message
-        0 for default of one minute MAXUINT for always on
+        0 for default of ten minutes, MAXUINT for always on
         """
-        gps_format: Global___Config.DisplayConfig.DeprecatedGpsCoordinateFormat.ValueType
+        gps_format: global___Config.DisplayConfig.DeprecatedGpsCoordinateFormat.ValueType
         """
-        Deprecated in 2.7.4: Unused
         How the GPS coordinates are formatted on the OLED screen.
         """
         auto_screen_carousel_secs: builtins.int
@@ -1203,15 +1197,15 @@ class Config(google.protobuf.message.Message):
         """
         Flip screen vertically, for cases that mount the screen upside down
         """
-        units: Global___Config.DisplayConfig.DisplayUnits.ValueType
+        units: global___Config.DisplayConfig.DisplayUnits.ValueType
         """
         Perferred display units
         """
-        oled: Global___Config.DisplayConfig.OledType.ValueType
+        oled: global___Config.DisplayConfig.OledType.ValueType
         """
         Override auto-detect in screen
         """
-        displaymode: Global___Config.DisplayConfig.DisplayMode.ValueType
+        displaymode: global___Config.DisplayConfig.DisplayMode.ValueType
         """
         Display Mode
         """
@@ -1223,7 +1217,7 @@ class Config(google.protobuf.message.Message):
         """
         Should we wake the screen up on accelerometer detected motion or tap
         """
-        compass_orientation: Global___Config.DisplayConfig.CompassOrientation.ValueType
+        compass_orientation: global___Config.DisplayConfig.CompassOrientation.ValueType
         """
         Indicates how to rotate or invert the compass output to accurate display on the display.
         """
@@ -1245,22 +1239,21 @@ class Config(google.protobuf.message.Message):
             self,
             *,
             screen_on_secs: builtins.int = ...,
-            gps_format: Global___Config.DisplayConfig.DeprecatedGpsCoordinateFormat.ValueType = ...,
+            gps_format: global___Config.DisplayConfig.DeprecatedGpsCoordinateFormat.ValueType = ...,
             auto_screen_carousel_secs: builtins.int = ...,
             compass_north_top: builtins.bool = ...,
             flip_screen: builtins.bool = ...,
-            units: Global___Config.DisplayConfig.DisplayUnits.ValueType = ...,
-            oled: Global___Config.DisplayConfig.OledType.ValueType = ...,
-            displaymode: Global___Config.DisplayConfig.DisplayMode.ValueType = ...,
+            units: global___Config.DisplayConfig.DisplayUnits.ValueType = ...,
+            oled: global___Config.DisplayConfig.OledType.ValueType = ...,
+            displaymode: global___Config.DisplayConfig.DisplayMode.ValueType = ...,
             heading_bold: builtins.bool = ...,
             wake_on_tap_or_motion: builtins.bool = ...,
-            compass_orientation: Global___Config.DisplayConfig.CompassOrientation.ValueType = ...,
+            compass_orientation: global___Config.DisplayConfig.CompassOrientation.ValueType = ...,
             use_12h_clock: builtins.bool = ...,
             use_long_node_name: builtins.bool = ...,
             enable_message_bubbles: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["auto_screen_carousel_secs", b"auto_screen_carousel_secs", "compass_north_top", b"compass_north_top", "compass_orientation", b"compass_orientation", "displaymode", b"displaymode", "enable_message_bubbles", b"enable_message_bubbles", "flip_screen", b"flip_screen", "gps_format", b"gps_format", "heading_bold", b"heading_bold", "oled", b"oled", "screen_on_secs", b"screen_on_secs", "units", b"units", "use_12h_clock", b"use_12h_clock", "use_long_node_name", b"use_long_node_name", "wake_on_tap_or_motion", b"wake_on_tap_or_motion"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["auto_screen_carousel_secs", b"auto_screen_carousel_secs", "compass_north_top", b"compass_north_top", "compass_orientation", b"compass_orientation", "displaymode", b"displaymode", "enable_message_bubbles", b"enable_message_bubbles", "flip_screen", b"flip_screen", "gps_format", b"gps_format", "heading_bold", b"heading_bold", "oled", b"oled", "screen_on_secs", b"screen_on_secs", "units", b"units", "use_12h_clock", b"use_12h_clock", "use_long_node_name", b"use_long_node_name", "wake_on_tap_or_motion", b"wake_on_tap_or_motion"]) -> None: ...
 
     @typing.final
     class LoRaConfig(google.protobuf.message.Message):
@@ -1630,13 +1623,13 @@ class Config(google.protobuf.message.Message):
             SHORT_TURBO: Config.LoRaConfig._ModemPreset.ValueType  # 8
             """
             Short Range - Turbo
-            This is the fastest preset and the only one with 500kHz bandwidth.
+            This is the fastest preset, and one of three with 500kHz bandwidth.
             It is not legal to use in all regions due to this wider bandwidth.
             """
             LONG_TURBO: Config.LoRaConfig._ModemPreset.ValueType  # 9
             """
             Long Range - Turbo
-            This preset performs similarly to LongFast, but with 500Khz bandwidth.
+            This preset performs similarly to LongFast, but with 500kHz bandwidth.
             """
             LITE_FAST: Config.LoRaConfig._ModemPreset.ValueType  # 10
             """
@@ -1731,13 +1724,13 @@ class Config(google.protobuf.message.Message):
         SHORT_TURBO: Config.LoRaConfig.ModemPreset.ValueType  # 8
         """
         Short Range - Turbo
-        This is the fastest preset and the only one with 500kHz bandwidth.
+        This is the fastest preset, and one of three with 500kHz bandwidth.
         It is not legal to use in all regions due to this wider bandwidth.
         """
         LONG_TURBO: Config.LoRaConfig.ModemPreset.ValueType  # 9
         """
         Long Range - Turbo
-        This preset performs similarly to LongFast, but with 500Khz bandwidth.
+        This preset performs similarly to LongFast, but with 500kHz bandwidth.
         """
         LITE_FAST: Config.LoRaConfig.ModemPreset.ValueType  # 10
         """
@@ -1842,34 +1835,54 @@ class Config(google.protobuf.message.Message):
         CONFIG_OK_TO_MQTT_FIELD_NUMBER: builtins.int
         FEM_LNA_MODE_FIELD_NUMBER: builtins.int
         SERIAL_HAL_ONLY_FIELD_NUMBER: builtins.int
+        TRANSPARENT_MODE_FIELD_NUMBER: builtins.int
         use_preset: builtins.bool
         """
-        When enabled, the `modem_preset` fields will be adhered to, else the `bandwidth`/`spread_factor`/`coding_rate`
-        will be taked from their respective manually defined fields
+        When enabled, the `modem_preset` sets the bandwidth and spread factor, and the
+        `bandwidth`/`spread_factor` fields are ignored. `coding_rate` is the exception:
+        see that field. When disabled, all three are taken from their respective
+        manually defined fields.
         """
-        modem_preset: Global___Config.LoRaConfig.ModemPreset.ValueType
+        modem_preset: global___Config.LoRaConfig.ModemPreset.ValueType
         """
         Either modem_config or bandwidth/spreading/coding will be specified - NOT BOTH.
         As a heuristic: If bandwidth is specified, do not use modem_config.
         Because protobufs take ZERO space when the value is zero this works out nicely.
         This value is replaced by bandwidth/spread_factor/coding_rate.
+        The one exception is `coding_rate`, which can raise the preset's coding rate
+        without moving off the preset; see that field.
         If you'd like to experiment with other options add them to MeshRadio.cpp in the device code.
         """
         bandwidth: builtins.int
         """
-        Bandwidth in MHz
+        Bandwidth in kHz
         Certain bandwidth numbers are 'special' and will be converted to the
-        appropriate floating point value: 31 -> 31.25MHz
+        appropriate floating point value: 31 -> 31.25kHz
         """
         spread_factor: builtins.int
         """
-        A number from 7 to 12.
+        A number from 5 to 12; firmware replaces a value outside that range with 11.
         Indicates number of chirps per symbol as 1<<spread_factor.
+        RF95 radios additionally reject 5 and 6; that exclusion is per hardware
+        and so is not expressible as a bound here.
         """
         coding_rate: builtins.int
         """
         The denominator of the coding rate.
         ie for 4/5, the value is 5. 4/8 the value is 8.
+
+        With `use_preset` disabled this is the coding rate, 4 through 8; firmware replaces a value outside that range with 5.
+
+        With `use_preset` enabled, since 2.7.18 this raises the preset's coding rate
+        when it is 5 through 8 AND higher than the preset's. A lower value, a value
+        out of range, and 0 all leave the preset's coding rate in place, so 0 is how
+        a client says "use the preset's". Bandwidth and spread factor still come from
+        the preset, and the coding rate travels in the explicit LoRa header, so nodes
+        on the same preset still hear each other either way.
+
+        No bound is stated here because the valid set differs between the two cases:
+        5 through 8 with `use_preset` off, and 0 plus anything from above the preset's
+        own coding rate up to 8 with it on.
         """
         frequency_offset: builtins.float
         """
@@ -1877,7 +1890,7 @@ class Config(google.protobuf.message.Message):
         A frequency offset that is added to to the calculated band center frequency.
         Used to correct for crystal calibration errors.
         """
-        region: Global___Config.LoRaConfig.RegionCode.ValueType
+        region: global___Config.LoRaConfig.RegionCode.ValueType
         """
         The region code for the radio (US, CN, EU433, etc...)
         """
@@ -1885,7 +1898,7 @@ class Config(google.protobuf.message.Message):
         """
         Maximum number of hops. This can't be greater than 7.
         Default of 3
-        Attempting to set a value > 7 results in the default
+        Values above 7 are treated as 7
         """
         tx_enabled: builtins.bool
         """
@@ -1939,13 +1952,19 @@ class Config(google.protobuf.message.Message):
         """
         Sets the ok_to_mqtt bit on outgoing packets
         """
-        fem_lna_mode: Global___Config.LoRaConfig.FEM_LNA_Mode.ValueType
+        fem_lna_mode: global___Config.LoRaConfig.FEM_LNA_Mode.ValueType
         """
         Set where LORA FEM is enabled, disabled, or not present
         """
         serial_hal_only: builtins.bool
         """
         Don't use radiolib to initialize the radio, instead listen for a serialHal connection
+        """
+        transparent_mode: builtins.bool
+        """
+        Act as a transparent LoRa modem: run RadioLib on-device but do no encryption, decryption, or mesh routing.
+        The connected client sets the PHY settings via this LoRaConfig, supplies fully-formed (already-encrypted) frames to transmit verbatim,
+        and receives every frame the radio hears delivered raw (never decrypted) back over the API.
         """
         @property
         def ignore_incoming(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.int]:
@@ -1959,12 +1978,12 @@ class Config(google.protobuf.message.Message):
             self,
             *,
             use_preset: builtins.bool = ...,
-            modem_preset: Global___Config.LoRaConfig.ModemPreset.ValueType = ...,
+            modem_preset: global___Config.LoRaConfig.ModemPreset.ValueType = ...,
             bandwidth: builtins.int = ...,
             spread_factor: builtins.int = ...,
             coding_rate: builtins.int = ...,
             frequency_offset: builtins.float = ...,
-            region: Global___Config.LoRaConfig.RegionCode.ValueType = ...,
+            region: global___Config.LoRaConfig.RegionCode.ValueType = ...,
             hop_limit: builtins.int = ...,
             tx_enabled: builtins.bool = ...,
             tx_power: builtins.int = ...,
@@ -1976,11 +1995,11 @@ class Config(google.protobuf.message.Message):
             ignore_incoming: collections.abc.Iterable[builtins.int] | None = ...,
             ignore_mqtt: builtins.bool = ...,
             config_ok_to_mqtt: builtins.bool = ...,
-            fem_lna_mode: Global___Config.LoRaConfig.FEM_LNA_Mode.ValueType = ...,
+            fem_lna_mode: global___Config.LoRaConfig.FEM_LNA_Mode.ValueType = ...,
             serial_hal_only: builtins.bool = ...,
+            transparent_mode: builtins.bool = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["bandwidth", b"bandwidth", "channel_num", b"channel_num", "coding_rate", b"coding_rate", "config_ok_to_mqtt", b"config_ok_to_mqtt", "fem_lna_mode", b"fem_lna_mode", "frequency_offset", b"frequency_offset", "hop_limit", b"hop_limit", "ignore_incoming", b"ignore_incoming", "ignore_mqtt", b"ignore_mqtt", "modem_preset", b"modem_preset", "override_duty_cycle", b"override_duty_cycle", "override_frequency", b"override_frequency", "pa_fan_disabled", b"pa_fan_disabled", "region", b"region", "serial_hal_only", b"serial_hal_only", "spread_factor", b"spread_factor", "sx126x_rx_boosted_gain", b"sx126x_rx_boosted_gain", "tx_enabled", b"tx_enabled", "tx_power", b"tx_power", "use_preset", b"use_preset"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["bandwidth", b"bandwidth", "channel_num", b"channel_num", "coding_rate", b"coding_rate", "config_ok_to_mqtt", b"config_ok_to_mqtt", "fem_lna_mode", b"fem_lna_mode", "frequency_offset", b"frequency_offset", "hop_limit", b"hop_limit", "ignore_incoming", b"ignore_incoming", "ignore_mqtt", b"ignore_mqtt", "modem_preset", b"modem_preset", "override_duty_cycle", b"override_duty_cycle", "override_frequency", b"override_frequency", "pa_fan_disabled", b"pa_fan_disabled", "region", b"region", "serial_hal_only", b"serial_hal_only", "spread_factor", b"spread_factor", "sx126x_rx_boosted_gain", b"sx126x_rx_boosted_gain", "transparent_mode", b"transparent_mode", "tx_enabled", b"tx_enabled", "tx_power", b"tx_power", "use_preset", b"use_preset"]) -> None: ...
 
     @typing.final
     class BluetoothConfig(google.protobuf.message.Message):
@@ -2026,7 +2045,7 @@ class Config(google.protobuf.message.Message):
         """
         Enable Bluetooth on the device
         """
-        mode: Global___Config.BluetoothConfig.PairingMode.ValueType
+        mode: global___Config.BluetoothConfig.PairingMode.ValueType
         """
         Determines the pairing strategy for the device
         """
@@ -2038,11 +2057,10 @@ class Config(google.protobuf.message.Message):
             self,
             *,
             enabled: builtins.bool = ...,
-            mode: Global___Config.BluetoothConfig.PairingMode.ValueType = ...,
+            mode: global___Config.BluetoothConfig.PairingMode.ValueType = ...,
             fixed_pin: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["enabled", b"enabled", "fixed_pin", b"fixed_pin", "mode", b"mode"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["enabled", b"enabled", "fixed_pin", b"fixed_pin", "mode", b"mode"]) -> None: ...
 
     @typing.final
     class SecurityConfig(google.protobuf.message.Message):
@@ -2056,39 +2074,73 @@ class Config(google.protobuf.message.Message):
             DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
             PACKET_SIGNATURE_POLICY_COMPATIBLE: Config.SecurityConfig._PacketSignaturePolicy.ValueType  # 0
             """
-            Accept unsigned packets for maximum compatibility while still rejecting malformed or invalid signatures.
-            This is the default to avoid legacy nodes dropping signed packets during rebroadcast.
+            Packets are not signed. Unsigned packets are accepted, including from nodes that have signed before,
+            and an unsigned NodeInfo may update such a node's name and role.
+            Signatures are still checked: a signed packet whose signature is malformed or fails verification is
+            dropped. A signature from a node whose key is not yet known cannot be checked, and the packet is
+            accepted as unsigned.
+            This is the default: firmware before 2.8 strips signatures when relaying.
             """
             PACKET_SIGNATURE_POLICY_BALANCED: Config.SecurityConfig._PacketSignaturePolicy.ValueType  # 1
             """
-            Prefer authenticated packets while retaining compatibility with unsigned packets from nodes not known to sign.
-            Rejects unsigned, signable broadcasts from nodes that have previously signed.
+            Broadcasts are signed, and NodeInfo and position even when unicast. Licensed (ham) mode has no PKI, so it
+            also signs the unicasts PKI would cover; its acks carry an ack proof instead of a signature.
+            Unsigned packets are accepted, including from nodes that have signed before, but an unsigned NodeInfo
+            does not change the name or role of a node that has signed before.
+            Recommended only on a mesh with no relays running firmware older than 2.8: those strip signatures, so a
+            signer's NodeInfo relayed through them arrives unsigned and its name and role changes are not applied.
+            The same holds for a node that has signed before and no longer signs.
             """
             PACKET_SIGNATURE_POLICY_STRICT: Config.SecurityConfig._PacketSignaturePolicy.ValueType  # 2
             """
-            Accept only packets authenticated by a verified XEdDSA signature or successful PKI decryption.
-            Unsigned, malformed, invalid, or unverifiable packets are ignored.
+            Broadcasts are signed, and NodeInfo and position even when unicast. Licensed (ham) mode has no PKI, so it
+            also signs the unicasts PKI would cover; its acks carry an ack proof instead of a signature.
+            Only packets with a verified signature, or PKI-encrypted packets, are accepted.
+            Unsigned packets are dropped, except acks and other routing packets, which carry their own proof,
+            traceroutes, and key verification messages, which the users' security number authenticates.
+            A signature from a node whose key is not yet known cannot be checked, and the packet is dropped,
+            except a traceroute.
             """
 
         class PacketSignaturePolicy(_PacketSignaturePolicy, metaclass=_PacketSignaturePolicyEnumTypeWrapper):
             """
-            Controls how the device authenticates remotely received mesh packets.
+            Controls whether the device signs the packets it sends with XEdDSA, and which received packets it accepts.
+            In every mode a packet whose signature is malformed or fails verification is dropped, except a traceroute,
+            and so is a signed NodeInfo whose public key is not the key that signed it or does not hash to the sender's
+            node number.
+            A traceroute is never signed, and a signature on one is ignored: every hop rewrites it.
+            A channel with use_aead set overrides this policy: its packets are never signed, and are not dropped
+            for lacking a signature, because the AES-CCM tag authenticates them.
             """
 
         PACKET_SIGNATURE_POLICY_COMPATIBLE: Config.SecurityConfig.PacketSignaturePolicy.ValueType  # 0
         """
-        Accept unsigned packets for maximum compatibility while still rejecting malformed or invalid signatures.
-        This is the default to avoid legacy nodes dropping signed packets during rebroadcast.
+        Packets are not signed. Unsigned packets are accepted, including from nodes that have signed before,
+        and an unsigned NodeInfo may update such a node's name and role.
+        Signatures are still checked: a signed packet whose signature is malformed or fails verification is
+        dropped. A signature from a node whose key is not yet known cannot be checked, and the packet is
+        accepted as unsigned.
+        This is the default: firmware before 2.8 strips signatures when relaying.
         """
         PACKET_SIGNATURE_POLICY_BALANCED: Config.SecurityConfig.PacketSignaturePolicy.ValueType  # 1
         """
-        Prefer authenticated packets while retaining compatibility with unsigned packets from nodes not known to sign.
-        Rejects unsigned, signable broadcasts from nodes that have previously signed.
+        Broadcasts are signed, and NodeInfo and position even when unicast. Licensed (ham) mode has no PKI, so it
+        also signs the unicasts PKI would cover; its acks carry an ack proof instead of a signature.
+        Unsigned packets are accepted, including from nodes that have signed before, but an unsigned NodeInfo
+        does not change the name or role of a node that has signed before.
+        Recommended only on a mesh with no relays running firmware older than 2.8: those strip signatures, so a
+        signer's NodeInfo relayed through them arrives unsigned and its name and role changes are not applied.
+        The same holds for a node that has signed before and no longer signs.
         """
         PACKET_SIGNATURE_POLICY_STRICT: Config.SecurityConfig.PacketSignaturePolicy.ValueType  # 2
         """
-        Accept only packets authenticated by a verified XEdDSA signature or successful PKI decryption.
-        Unsigned, malformed, invalid, or unverifiable packets are ignored.
+        Broadcasts are signed, and NodeInfo and position even when unicast. Licensed (ham) mode has no PKI, so it
+        also signs the unicasts PKI would cover; its acks carry an ack proof instead of a signature.
+        Only packets with a verified signature, or PKI-encrypted packets, are accepted.
+        Unsigned packets are dropped, except acks and other routing packets, which carry their own proof,
+        traceroutes, and key verification messages, which the users' security number authenticates.
+        A signature from a node whose key is not yet known cannot be checked, and the packet is dropped,
+        except a traceroute.
         """
 
         PUBLIC_KEY_FIELD_NUMBER: builtins.int
@@ -2116,7 +2168,7 @@ class Config(google.protobuf.message.Message):
         """
         serial_enabled: builtins.bool
         """
-        Serial Console over the Stream API."
+        Serial Console over the Stream API.
         """
         debug_log_api_enabled: builtins.bool
         """
@@ -2127,9 +2179,10 @@ class Config(google.protobuf.message.Message):
         """
         Allow incoming device control over the insecure legacy admin channel.
         """
-        packet_signature_policy: Global___Config.SecurityConfig.PacketSignaturePolicy.ValueType
+        packet_signature_policy: global___Config.SecurityConfig.PacketSignaturePolicy.ValueType
         """
-        Determines the packet signature policy applied to remotely received mesh packets.
+        Determines whether this device signs the packets it sends, and which received packets it accepts.
+        See PacketSignaturePolicy.
         """
         @property
         def admin_key(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.bytes]:
@@ -2147,10 +2200,9 @@ class Config(google.protobuf.message.Message):
             serial_enabled: builtins.bool = ...,
             debug_log_api_enabled: builtins.bool = ...,
             admin_channel_enabled: builtins.bool = ...,
-            packet_signature_policy: Global___Config.SecurityConfig.PacketSignaturePolicy.ValueType = ...,
+            packet_signature_policy: global___Config.SecurityConfig.PacketSignaturePolicy.ValueType = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["admin_channel_enabled", b"admin_channel_enabled", "admin_key", b"admin_key", "debug_log_api_enabled", b"debug_log_api_enabled", "is_managed", b"is_managed", "packet_signature_policy", b"packet_signature_policy", "private_key", b"private_key", "public_key", b"public_key", "serial_enabled", b"serial_enabled"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["admin_channel_enabled", b"admin_channel_enabled", "admin_key", b"admin_key", "debug_log_api_enabled", b"debug_log_api_enabled", "is_managed", b"is_managed", "packet_signature_policy", b"packet_signature_policy", "private_key", b"private_key", "public_key", b"public_key", "serial_enabled", b"serial_enabled"]) -> None: ...
 
     @typing.final
     class SessionkeyConfig(google.protobuf.message.Message):
@@ -2175,45 +2227,41 @@ class Config(google.protobuf.message.Message):
     SESSIONKEY_FIELD_NUMBER: builtins.int
     DEVICE_UI_FIELD_NUMBER: builtins.int
     @property
-    def device(self) -> Global___Config.DeviceConfig: ...
+    def device(self) -> global___Config.DeviceConfig: ...
     @property
-    def position(self) -> Global___Config.PositionConfig: ...
+    def position(self) -> global___Config.PositionConfig: ...
     @property
-    def power(self) -> Global___Config.PowerConfig: ...
+    def power(self) -> global___Config.PowerConfig: ...
     @property
-    def network(self) -> Global___Config.NetworkConfig: ...
+    def network(self) -> global___Config.NetworkConfig: ...
     @property
-    def display(self) -> Global___Config.DisplayConfig: ...
+    def display(self) -> global___Config.DisplayConfig: ...
     @property
-    def lora(self) -> Global___Config.LoRaConfig: ...
+    def lora(self) -> global___Config.LoRaConfig: ...
     @property
-    def bluetooth(self) -> Global___Config.BluetoothConfig: ...
+    def bluetooth(self) -> global___Config.BluetoothConfig: ...
     @property
-    def security(self) -> Global___Config.SecurityConfig: ...
+    def security(self) -> global___Config.SecurityConfig: ...
     @property
-    def sessionkey(self) -> Global___Config.SessionkeyConfig: ...
+    def sessionkey(self) -> global___Config.SessionkeyConfig: ...
     @property
     def device_ui(self) -> device_ui_pb2.DeviceUIConfig: ...
     def __init__(
         self,
         *,
-        device: Global___Config.DeviceConfig | None = ...,
-        position: Global___Config.PositionConfig | None = ...,
-        power: Global___Config.PowerConfig | None = ...,
-        network: Global___Config.NetworkConfig | None = ...,
-        display: Global___Config.DisplayConfig | None = ...,
-        lora: Global___Config.LoRaConfig | None = ...,
-        bluetooth: Global___Config.BluetoothConfig | None = ...,
-        security: Global___Config.SecurityConfig | None = ...,
-        sessionkey: Global___Config.SessionkeyConfig | None = ...,
+        device: global___Config.DeviceConfig | None = ...,
+        position: global___Config.PositionConfig | None = ...,
+        power: global___Config.PowerConfig | None = ...,
+        network: global___Config.NetworkConfig | None = ...,
+        display: global___Config.DisplayConfig | None = ...,
+        lora: global___Config.LoRaConfig | None = ...,
+        bluetooth: global___Config.BluetoothConfig | None = ...,
+        security: global___Config.SecurityConfig | None = ...,
+        sessionkey: global___Config.SessionkeyConfig | None = ...,
         device_ui: device_ui_pb2.DeviceUIConfig | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["bluetooth", b"bluetooth", "device", b"device", "device_ui", b"device_ui", "display", b"display", "lora", b"lora", "network", b"network", "payload_variant", b"payload_variant", "position", b"position", "power", b"power", "security", b"security", "sessionkey", b"sessionkey"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["bluetooth", b"bluetooth", "device", b"device", "device_ui", b"device_ui", "display", b"display", "lora", b"lora", "network", b"network", "payload_variant", b"payload_variant", "position", b"position", "power", b"power", "security", b"security", "sessionkey", b"sessionkey"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["device", "position", "power", "network", "display", "lora", "bluetooth", "security", "sessionkey", "device_ui"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["bluetooth", b"bluetooth", "device", b"device", "device_ui", b"device_ui", "display", b"display", "lora", b"lora", "network", b"network", "payload_variant", b"payload_variant", "position", b"position", "power", b"power", "security", b"security", "sessionkey", b"sessionkey"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["bluetooth", b"bluetooth", "device", b"device", "device_ui", b"device_ui", "display", b"display", "lora", b"lora", "network", b"network", "payload_variant", b"payload_variant", "position", b"position", "power", b"power", "security", b"security", "sessionkey", b"sessionkey"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["device", "position", "power", "network", "display", "lora", "bluetooth", "security", "sessionkey", "device_ui"] | None: ...
 
-Global___Config: typing_extensions.TypeAlias = Config
+global___Config = Config

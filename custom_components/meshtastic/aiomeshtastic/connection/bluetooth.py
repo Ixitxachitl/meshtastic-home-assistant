@@ -5,12 +5,13 @@
 
 import asyncio
 import struct
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import suppress
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 import bleak
 from bleak import BaseBleakClient, BleakClient, BleakGATTCharacteristic
+from bleak.exc import BleakDBusError, BleakGATTProtocolError
 from bleak_retry_connector import establish_connection
 from google.protobuf import message
 
@@ -25,13 +26,54 @@ if TYPE_CHECKING:
     from bleak.backends.service import BleakGATTService
 
 
+_T = TypeVar("_T")
+
+# GATT status codes a bond can cure: insufficient authentication and insufficient encryption
+_AUTH_ATT_CODES = frozenset({0x05, 0x0F})
+_PAIR_TIMEOUT = 30
+
+
 class BluetoothConnectionError(ClientApiConnectionError):
     pass
 
 
-class BluetoothConnectionServiceNotFoundError:
+class BluetoothPairingRequiredError(BluetoothConnectionError):
+    def __init__(self) -> None:
+        super().__init__(
+            "The radio requires Bluetooth pairing and pairing did not succeed. Home Assistant cannot enter a PIN: "
+            "pair the radio with the host or Bluetooth proxy first, or set its Bluetooth pairing mode to No PIN"
+        )
+
+
+def _is_auth_error(err: BaseException) -> bool:
+    """Tell a GATT authentication or encryption failure from any other Bluetooth error."""
+    seen: set[int] = set()
+    current: BaseException | None = err
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        if isinstance(current, BleakGATTProtocolError):  # BlueZ and bleak 3 backends
+            return int(current.code) in _AUTH_ATT_CODES
+        if isinstance(current, BleakDBusError):  # BlueZ answers NotPermitted "Not paired" without an ATT code
+            return (
+                current.dbus_error == "org.bluez.Error.NotPermitted"
+                and "not paired" in (current.dbus_error_details or "").lower()
+            )
+        # bleak_esphome re-raises aioesphomeapi's BluetoothGATTAPIError as a plain BleakError, so read its cause
+        gatt_error = getattr(current, "error", None)
+        if type(current).__name__ == "BluetoothGATTAPIError" and gatt_error is not None:
+            return getattr(gatt_error, "error", None) in _AUTH_ATT_CODES
+        current = current.__cause__
+    return False
+
+
+class BluetoothConnectionServiceNotFoundError(ClientApiConnectionError):
     def __init__(self) -> None:
         super().__init__("Bluetooth meshtastic service not found")
+
+
+class BluetoothDeviceNotFoundError(ClientApiConnectionError):
+    def __init__(self, address: str) -> None:
+        super().__init__(f"No connectable Bluetooth device at {address}")
 
 
 class BluetoothConnection(ClientApiConnection):
@@ -44,29 +86,77 @@ class BluetoothConnection(ClientApiConnection):
     def __init__(
         self,
         ble_address: str,
-        ble_device: Any | None = None,
+        ble_device_provider: Callable[[], Any | None] | None = None,
         bleak_client_backend: type[BaseBleakClient] | None = None,
         connect_timeout: float = 10.0,
     ) -> None:
         super().__init__()
         self._ble_address = ble_address
-        self._ble_device = ble_device
+        self._ble_device_provider = ble_device_provider
         self._bleak_client_backend = bleak_client_backend
         self._connect_timeout = connect_timeout
         self._ble_meshtastic_service: BleakGATTService | None = None
-        self._ble_from_radio: BleakGATTCharacteristic | None
-        self._ble_to_radio: BleakGATTCharacteristic | None
-        self._ble_from_num: BleakGATTCharacteristic | None
-        self._ble_log: BleakGATTCharacteristic | None
+        self._ble_from_radio: BleakGATTCharacteristic
+        self._ble_to_radio: BleakGATTCharacteristic
+        self._ble_from_num: BleakGATTCharacteristic
+        self._ble_log: BleakGATTCharacteristic
         self._write_lock = asyncio.Lock()
         self._last_packet_number = None
         self._force_read_event = asyncio.Event()
+        self._pair_lock = asyncio.Lock()
+        self._pair_attempted = False
+        self._paired = False
 
     async def _connect(self) -> None:
-        if self._ble_device is not None:
+        self._pair_attempted = False
+        self._paired = False
+        await self._open_client()
+
+    async def _gatt(self, operation: Callable[[], Awaitable[_T]]) -> _T:
+        """
+        Run a GATT operation, pairing once and retrying once if the radio demands authentication.
+
+        A radio without a PIN never fails with an authentication error, so it is never asked to pair.
+        """
+        try:
+            return await operation()
+        except bleak.BleakError as err:
+            if not _is_auth_error(err):
+                raise
+            await self._pair_once(err)
+        try:
+            return await operation()
+        except bleak.BleakError as err:
+            if _is_auth_error(err):
+                raise BluetoothPairingRequiredError from err
+            raise
+
+    async def _pair_once(self, cause: BaseException) -> None:
+        async with self._pair_lock:  # concurrent operations fail together; only the first pairs
+            if self._pair_attempted:
+                if not self._paired:
+                    raise BluetoothPairingRequiredError from cause
+                return
+            self._pair_attempted = True
+            self._logger.info("Radio rejected a GATT operation for missing authentication, requesting pairing")
+            try:
+                await asyncio.wait_for(self._bleak_client.pair(), timeout=_PAIR_TIMEOUT)
+            except Exception as err:  # BleakError, NotImplementedError on old proxy firmware, TimeoutError
+                self._logger.debug("Pairing failed", exc_info=True)
+                raise BluetoothPairingRequiredError from err
+            self._paired = True
+            if not self._bleak_client.is_connected:
+                await self._open_client()
+
+    async def _open_client(self) -> None:
+        if self._ble_device_provider is not None:
+            # a device from an earlier connect can name an adapter or proxy that is gone
+            ble_device = self._ble_device_provider()
+            if ble_device is None:
+                raise BluetoothDeviceNotFoundError(self._ble_address)
             self._bleak_client = await establish_connection(
                 client_class=BleakClient,
-                device=self._ble_device,
+                device=ble_device,
                 name=self._ble_address,
                 max_attempts=3,
             )
@@ -76,35 +166,35 @@ class BluetoothConnection(ClientApiConnection):
             )
             await self._bleak_client.connect()
 
-        # attempt pairing, we don't know if it is required. Should not harm if
-        # not needed. if pairing is required, external input is necessary as we are not
-        # able to fully pair with bleak see https://github.com/hbldh/bleak/issues/1434.
-        # possible workaround: https://technotes.kynetics.com/2018/pairing_agents_bluez/
-        try:
-            await self._bleak_client.pair()
-        except:  # noqa: E722
-            self._logger.debug("Pairing failed", exc_info=True)
-
-        self._ble_meshtastic_service = self._bleak_client.services[BluetoothConnection.BTM_SERVICE_UUID]
+        self._ble_meshtastic_service = cast(
+            "BleakGATTService | None", self._bleak_client.services[BluetoothConnection.BTM_SERVICE_UUID]
+        )
 
         if self._ble_meshtastic_service is None:
             raise BluetoothConnectionServiceNotFoundError
 
-        self._ble_from_radio = self._ble_meshtastic_service.get_characteristic(
-            BluetoothConnection.BTM_CHARACTERISTIC_FROM_RADIO_UUID
+        # get_characteristic returns None for a missing one; the cast keeps the field types free of Optional
+        self._ble_from_radio = cast(
+            "BleakGATTCharacteristic",
+            self._ble_meshtastic_service.get_characteristic(BluetoothConnection.BTM_CHARACTERISTIC_FROM_RADIO_UUID),
         )
-        self._ble_to_radio = self._ble_meshtastic_service.get_characteristic(
-            BluetoothConnection.BTM_CHARACTERISTIC_TO_RADIO_UUID
+        self._ble_to_radio = cast(
+            "BleakGATTCharacteristic",
+            self._ble_meshtastic_service.get_characteristic(BluetoothConnection.BTM_CHARACTERISTIC_TO_RADIO_UUID),
         )
-        self._ble_from_num = self._ble_meshtastic_service.get_characteristic(
-            BluetoothConnection.BTM_CHARACTERISTIC_FROM_NUM_UUID
+        self._ble_from_num = cast(
+            "BleakGATTCharacteristic",
+            self._ble_meshtastic_service.get_characteristic(BluetoothConnection.BTM_CHARACTERISTIC_FROM_NUM_UUID),
         )
-        self._ble_log = self._ble_meshtastic_service.get_characteristic(BluetoothConnection.BTM_CHARACTERISTIC_LOG_UUID)
+        self._ble_log = cast(
+            "BleakGATTCharacteristic",
+            self._ble_meshtastic_service.get_characteristic(BluetoothConnection.BTM_CHARACTERISTIC_LOG_UUID),
+        )
 
     async def _disconnect(self) -> None:
         try:
             await self._bleak_client.disconnect()
-        except:  # noqa: E722
+        except Exception:
             self._logger.debug("Disconnecting failed", exc_info=True)
 
     @property
@@ -118,7 +208,7 @@ class BluetoothConnection(ClientApiConnection):
         notify_timeout_duration: int,
         notify_timeout_count: int,
         max_notify_timeouts_before_restart: int,
-        restart_notify_func: callable,
+        restart_notify_func: Callable[[], Awaitable[None]],
     ) -> tuple[bool, int]:
         """Wait for packet notification or force read event."""
         wait_notify = asyncio.create_task(packet_num_queue.get(), name="wait_notify")
@@ -161,10 +251,10 @@ class BluetoothConnection(ClientApiConnection):
 
         return continue_active_read, notify_timeout_count
 
-    async def _packet_stream(self) -> AsyncGenerator[mesh_pb2.FromRadio, Any]:  # noqa: PLR0915
+    async def _packet_stream(self) -> AsyncGenerator[mesh_pb2.FromRadio, Any]:
         if not self.is_connected:
             return
-        packet_num_queue = asyncio.Queue()
+        packet_num_queue: asyncio.Queue[int] = asyncio.Queue()
         force_read_event = self._force_read_event
 
         def notification_handler(_: BleakGATTCharacteristic, data: bytearray) -> None:
@@ -181,8 +271,10 @@ class BluetoothConnection(ClientApiConnection):
         try:
 
             async def start_notify() -> None:
-                await asyncio.wait_for(
-                    self._bleak_client.start_notify(self._ble_from_num, notification_handler), timeout=30
+                await self._gatt(
+                    lambda: asyncio.wait_for(
+                        self._bleak_client.start_notify(self._ble_from_num, notification_handler), timeout=30
+                    )
                 )
 
             async def stop_notify() -> None:
@@ -193,7 +285,7 @@ class BluetoothConnection(ClientApiConnection):
                     with suppress(Exception):
                         await stop_notify()
                     await start_notify()
-                except:  # noqa: E722
+                except Exception:
                     self._logger.debug("Restart notify failed", exc_info=True)
 
             await start_notify()
@@ -202,9 +294,8 @@ class BluetoothConnection(ClientApiConnection):
             notify_timeout_duration = 300
             max_notify_timeouts_before_restart = 2
             while True:
-                packet = await self._bleak_client.read_gatt_char(self._ble_from_radio)
-                if not isinstance(packet, bytes):
-                    packet = bytes(packet)
+                raw_packet = await self._gatt(lambda: self._bleak_client.read_gatt_char(self._ble_from_radio))
+                packet = raw_packet if isinstance(raw_packet, bytes) else bytes(raw_packet)
                 if packet == b"":
                     # no more packets available, waiting for notification or force_read event.
                     # if we do not receive bluetooth notifications for an extended period of time, this could be an
@@ -256,7 +347,7 @@ class BluetoothConnection(ClientApiConnection):
 
         async with self._write_lock:
             try:
-                await self._bleak_client.write_gatt_char(self._ble_to_radio, data)
+                await self._gatt(lambda: self._bleak_client.write_gatt_char(self._ble_to_radio, data))
             except bleak.BleakError:
                 self._logger.debug("Failed to send data", exc_info=True)
                 return False

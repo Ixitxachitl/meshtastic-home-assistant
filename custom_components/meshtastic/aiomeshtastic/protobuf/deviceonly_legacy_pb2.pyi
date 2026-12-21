@@ -10,13 +10,7 @@ import google.protobuf.internal.containers
 import google.protobuf.message
 from . import deviceonly_pb2
 from . import telemetry_pb2
-import sys
 import typing
-
-if sys.version_info >= (3, 10):
-    import typing as typing_extensions
-else:
-    import typing_extensions
 
 DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
@@ -81,15 +75,11 @@ class NodeInfoLite_Legacy(google.protobuf.message.Message):
         next_hop: builtins.int = ...,
         bitfield: builtins.int = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away", "device_metrics", b"device_metrics", "hops_away", b"hops_away", "position", b"position", "user", b"user"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away", "bitfield", b"bitfield", "channel", b"channel", "device_metrics", b"device_metrics", "hops_away", b"hops_away", "is_favorite", b"is_favorite", "is_ignored", b"is_ignored", "last_heard", b"last_heard", "next_hop", b"next_hop", "num", b"num", "position", b"position", "snr", b"snr", "user", b"user", "via_mqtt", b"via_mqtt"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__hops_away: typing_extensions.TypeAlias = typing.Literal["hops_away"]
-    _WhichOneofArgType__hops_away: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__hops_away) -> _WhichOneofReturnType__hops_away | None: ...
+    def HasField(self, field_name: typing.Literal["_hops_away", b"_hops_away", "device_metrics", b"device_metrics", "hops_away", b"hops_away", "position", b"position", "user", b"user"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_hops_away", b"_hops_away", "bitfield", b"bitfield", "channel", b"channel", "device_metrics", b"device_metrics", "hops_away", b"hops_away", "is_favorite", b"is_favorite", "is_ignored", b"is_ignored", "last_heard", b"last_heard", "next_hop", b"next_hop", "num", b"num", "position", b"position", "snr", b"snr", "user", b"user", "via_mqtt", b"via_mqtt"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_hops_away", b"_hops_away"]) -> typing.Literal["hops_away"] | None: ...
 
-Global___NodeInfoLite_Legacy: typing_extensions.TypeAlias = NodeInfoLite_Legacy
+global___NodeInfoLite_Legacy = NodeInfoLite_Legacy
 
 @typing.final
 class NodeDatabase_Legacy(google.protobuf.message.Message):
@@ -104,14 +94,13 @@ class NodeDatabase_Legacy(google.protobuf.message.Message):
     NODES_FIELD_NUMBER: builtins.int
     version: builtins.int
     @property
-    def nodes(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NodeInfoLite_Legacy]: ...
+    def nodes(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___NodeInfoLite_Legacy]: ...
     def __init__(
         self,
         *,
         version: builtins.int = ...,
-        nodes: collections.abc.Iterable[Global___NodeInfoLite_Legacy] | None = ...,
+        nodes: collections.abc.Iterable[global___NodeInfoLite_Legacy] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["nodes", b"nodes", "version", b"version"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["nodes", b"nodes", "version", b"version"]) -> None: ...
 
-Global___NodeDatabase_Legacy: typing_extensions.TypeAlias = NodeDatabase_Legacy
+global___NodeDatabase_Legacy = NodeDatabase_Legacy

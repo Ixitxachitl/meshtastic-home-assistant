@@ -8,7 +8,7 @@ import typing
 from abc import ABC, abstractmethod
 from enum import StrEnum
 
-import voluptuous as vol
+import probatio as vol
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
@@ -19,7 +19,7 @@ from .coordinator import MeshtasticDataUpdateCoordinator
 
 if typing.TYPE_CHECKING:
     from homeassistant.helpers.entity import EntityDescription
-    from homeassistant.helpers.typing import UndefinedType
+    from homeassistant.helpers.typing import Undefined
 
 
 class MeshtasticDeviceClass(StrEnum):
@@ -66,7 +66,7 @@ def _gateway_short_prefix(short_name: str, long_name: str) -> str:
 
 
 class GatewayEntity(MeshtasticEntity):
-    _attr_icon = "mdi:radio-handheld"
+    _attr_translation_key = "gateway"
 
     def __init__(  # noqa: PLR0913
         self,
@@ -87,9 +87,9 @@ class GatewayEntity(MeshtasticEntity):
         self._attr_has_entity_name = True
 
         def flatten(
-            dictionary: dict[str, typing.Any], parent_key: str = "", separator: str = "_"
+            dictionary: typing.MutableMapping[str, typing.Any], parent_key: str = "", separator: str = "_"
         ) -> dict[str, typing.Any]:
-            items = []
+            items: list[tuple[str, typing.Any]] = []
             for key, value in dictionary.items():
                 new_key = parent_key + separator + key if parent_key else key
                 if isinstance(value, typing.MutableMapping):
@@ -113,8 +113,6 @@ class GatewayEntity(MeshtasticEntity):
 
 
 class GatewayChannelEntity(MeshtasticEntity):
-    _attr_icon = "mdi:forum"
-
     @staticmethod
     def build_unique_id(
         config_entry_id: str,
@@ -139,7 +137,7 @@ class GatewayChannelEntity(MeshtasticEntity):
         super().__init__(config_entry_id, gateway_node, MeshtasticDeviceClass.CHANNEL, index)
 
         self._index = index
-        self._attr_messages = []
+        self._attr_messages: list[typing.Any] = []
         self._settings = settings
         self._gateway_suggested_id = gateway_entity.suggested_object_id
         self._attr_unique_id = self.build_unique_id(config_entry_id, gateway_node, index)
@@ -155,7 +153,7 @@ class GatewayChannelEntity(MeshtasticEntity):
             self._attr_has_entity_name = True
             self._attr_name = "Secondary"
 
-        self._attr_name = "Channel " + self._attr_name
+        self._attr_name = "Channel " + typing.cast("str", self._attr_name)
 
         if has_logbook:
             self._attr_state = "logging"
@@ -168,7 +166,6 @@ class GatewayChannelEntity(MeshtasticEntity):
             STATE_ATTRIBUTE_CHANNEL_NODE: gateway_node,
             "primary": primary,
             "secondary": secondary,
-            "psk": self._settings["psk"],
             "uplink_enabled": self._settings["uplinkEnabled"],
             "downlink_enabled": self._settings["downlinkEnabled"],
         }
@@ -179,8 +176,6 @@ class GatewayChannelEntity(MeshtasticEntity):
 
 
 class GatewayDirectMessageEntity(MeshtasticEntity):
-    _attr_icon = "mdi:message-lock"
-    _attr_name = "Direct Messages"
     _attr_translation_key = "direct_messages"
     _attr_has_entity_name = True
     _attr_should_poll = False
@@ -212,12 +207,12 @@ class GatewayDirectMessageEntity(MeshtasticEntity):
         return f"{self._gateway_suggested_id} DM"
 
     @property
-    def name(self) -> str | UndefinedType | None:
+    def name(self) -> str | Undefined | None:
         return super().name
 
     def _name_internal(
         self, device_class_name: str | None, platform_translations: dict[str, str]
-    ) -> str | UndefinedType | None:
+    ) -> str | Undefined | None:
         return super()._name_internal(device_class_name, platform_translations)
 
 
@@ -239,12 +234,12 @@ class MeshtasticCoordinatorEntity(CoordinatorEntity[MeshtasticDataUpdateCoordina
         pass
 
     @property
-    def name(self) -> str | UndefinedType | None:
+    def name(self) -> str | Undefined | None:
         return super().name
 
     def _name_internal(
         self, device_class_name: str | None, platform_translations: dict[str, str]
-    ) -> str | UndefinedType | None:
+    ) -> str | Undefined | None:
         return super()._name_internal(device_class_name, platform_translations)
 
 
@@ -275,6 +270,7 @@ class MeshtasticNodeEntity(MeshtasticCoordinatorEntity, ABC):
             f"{coordinator.config_entry.entry_id}_{platform}_{self.node_id}_{self.entity_description.key}"
         )
         self._attr_has_entity_name = True
+        self._attr_translation_key = entity_description.translation_key or entity_description.key
 
     @property
     def node_id(self) -> int:

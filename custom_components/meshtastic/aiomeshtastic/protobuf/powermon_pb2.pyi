@@ -94,7 +94,7 @@ class PowerMon(google.protobuf.message.Message):
         self,
     ) -> None: ...
 
-Global___PowerMon: typing_extensions.TypeAlias = PowerMon
+global___PowerMon = PowerMon
 
 @typing.final
 class PowerStressMessage(google.protobuf.message.Message):
@@ -205,7 +205,7 @@ class PowerStressMessage(google.protobuf.message.Message):
 
     CMD_FIELD_NUMBER: builtins.int
     NUM_SECONDS_FIELD_NUMBER: builtins.int
-    cmd: Global___PowerStressMessage.Opcode.ValueType
+    cmd: global___PowerStressMessage.Opcode.ValueType
     """
     What type of HardwareMessage is this?
     """
@@ -213,10 +213,9 @@ class PowerStressMessage(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        cmd: Global___PowerStressMessage.Opcode.ValueType = ...,
+        cmd: global___PowerStressMessage.Opcode.ValueType = ...,
         num_seconds: builtins.float = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["cmd", b"cmd", "num_seconds", b"num_seconds"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["cmd", b"cmd", "num_seconds", b"num_seconds"]) -> None: ...
 
-Global___PowerStressMessage: typing_extensions.TypeAlias = PowerStressMessage
+global___PowerStressMessage = PowerStressMessage

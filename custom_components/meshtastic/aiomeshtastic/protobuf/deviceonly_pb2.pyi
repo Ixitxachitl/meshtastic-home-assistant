@@ -13,13 +13,7 @@ from . import config_pb2
 from . import localonly_pb2
 from . import mesh_pb2
 from . import telemetry_pb2
-import sys
 import typing
-
-if sys.version_info >= (3, 10):
-    import typing as typing_extensions
-else:
-    import typing_extensions
 
 DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
@@ -76,10 +70,9 @@ class PositionLite(google.protobuf.message.Message):
         location_source: mesh_pb2.Position.LocSource.ValueType = ...,
         precision_bits: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["altitude", b"altitude", "latitude_i", b"latitude_i", "location_source", b"location_source", "longitude_i", b"longitude_i", "precision_bits", b"precision_bits", "time", b"time"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["altitude", b"altitude", "latitude_i", b"latitude_i", "location_source", b"location_source", "longitude_i", b"longitude_i", "precision_bits", b"precision_bits", "time", b"time"]) -> None: ...
 
-Global___PositionLite: typing_extensions.TypeAlias = PositionLite
+global___PositionLite = PositionLite
 
 @typing.final
 class UserLite(google.protobuf.message.Message):
@@ -144,15 +137,11 @@ class UserLite(google.protobuf.message.Message):
         public_key: builtins.bytes = ...,
         is_unmessagable: builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_is_unmessagable", b"_is_unmessagable", "is_unmessagable", b"is_unmessagable"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_is_unmessagable", b"_is_unmessagable", "hw_model", b"hw_model", "is_licensed", b"is_licensed", "is_unmessagable", b"is_unmessagable", "long_name", b"long_name", "macaddr", b"macaddr", "public_key", b"public_key", "role", b"role", "short_name", b"short_name"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__is_unmessagable: typing_extensions.TypeAlias = typing.Literal["is_unmessagable"]
-    _WhichOneofArgType__is_unmessagable: typing_extensions.TypeAlias = typing.Literal["_is_unmessagable", b"_is_unmessagable"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__is_unmessagable) -> _WhichOneofReturnType__is_unmessagable | None: ...
+    def HasField(self, field_name: typing.Literal["_is_unmessagable", b"_is_unmessagable", "is_unmessagable", b"is_unmessagable"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_is_unmessagable", b"_is_unmessagable", "hw_model", b"hw_model", "is_licensed", b"is_licensed", "is_unmessagable", b"is_unmessagable", "long_name", b"long_name", "macaddr", b"macaddr", "public_key", b"public_key", "role", b"role", "short_name", b"short_name"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_is_unmessagable", b"_is_unmessagable"]) -> typing.Literal["is_unmessagable"] | None: ...
 
-Global___UserLite: typing_extensions.TypeAlias = UserLite
+global___UserLite = UserLite
 
 @typing.final
 class NodeInfoLite(google.protobuf.message.Message):
@@ -199,6 +188,12 @@ class NodeInfoLite(google.protobuf.message.Message):
     bitfield: builtins.int
     """
     Bitfield for storing booleans. See NODEINFO_BITFIELD_* in src/mesh/NodeDB.h.
+    Bit 11 is NODEINFO_BITFIELD_HAS_RF_HEAR, set once this node has been heard
+    over our own radio and never cleared afterwards. Bits 12..23 hold a
+    fingerprint of the LoRa slot it was last heard on. NodeInfo.heard_on_current_lora
+    is derived from those two together, not stored: it is true when the node has
+    been heard over RF and its recorded slot matches the slot the radio is
+    currently committed to. Bits 24..31 are reserved.
     """
     long_name: builtins.str
     """Flattened user fields (formerly UserLite). macaddr dropped (deprecated 1.2.11).
@@ -249,15 +244,11 @@ class NodeInfoLite(google.protobuf.message.Message):
         public_key: builtins.bytes = ...,
         snr_q4: builtins.int = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away", "hops_away", b"hops_away"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away", "bitfield", b"bitfield", "channel", b"channel", "hops_away", b"hops_away", "hw_model", b"hw_model", "last_heard", b"last_heard", "long_name", b"long_name", "next_hop", b"next_hop", "num", b"num", "public_key", b"public_key", "role", b"role", "short_name", b"short_name", "snr", b"snr", "snr_q4", b"snr_q4"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__hops_away: typing_extensions.TypeAlias = typing.Literal["hops_away"]
-    _WhichOneofArgType__hops_away: typing_extensions.TypeAlias = typing.Literal["_hops_away", b"_hops_away"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__hops_away) -> _WhichOneofReturnType__hops_away | None: ...
+    def HasField(self, field_name: typing.Literal["_hops_away", b"_hops_away", "hops_away", b"hops_away"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_hops_away", b"_hops_away", "bitfield", b"bitfield", "channel", b"channel", "hops_away", b"hops_away", "hw_model", b"hw_model", "last_heard", b"last_heard", "long_name", b"long_name", "next_hop", b"next_hop", "num", b"num", "public_key", b"public_key", "role", b"role", "short_name", b"short_name", "snr", b"snr", "snr_q4", b"snr_q4"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_hops_away", b"_hops_away"]) -> typing.Literal["hops_away"] | None: ...
 
-Global___NodeInfoLite: typing_extensions.TypeAlias = NodeInfoLite
+global___NodeInfoLite = NodeInfoLite
 
 @typing.final
 class DeviceState(google.protobuf.message.Message):
@@ -350,12 +341,10 @@ class DeviceState(google.protobuf.message.Message):
         rx_waypoint: mesh_pb2.MeshPacket | None = ...,
         node_remote_hardware_pins: collections.abc.Iterable[mesh_pb2.NodeRemoteHardwarePin] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["my_node", b"my_node", "owner", b"owner", "rx_text_message", b"rx_text_message", "rx_waypoint", b"rx_waypoint"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["did_gps_reset", b"did_gps_reset", "my_node", b"my_node", "no_save", b"no_save", "node_remote_hardware_pins", b"node_remote_hardware_pins", "owner", b"owner", "receive_queue", b"receive_queue", "rx_text_message", b"rx_text_message", "rx_waypoint", b"rx_waypoint", "version", b"version"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["my_node", b"my_node", "owner", b"owner", "rx_text_message", b"rx_text_message", "rx_waypoint", b"rx_waypoint"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["did_gps_reset", b"did_gps_reset", "my_node", b"my_node", "no_save", b"no_save", "node_remote_hardware_pins", b"node_remote_hardware_pins", "owner", b"owner", "receive_queue", b"receive_queue", "rx_text_message", b"rx_text_message", "rx_waypoint", b"rx_waypoint", "version", b"version"]) -> None: ...
 
-Global___DeviceState: typing_extensions.TypeAlias = DeviceState
+global___DeviceState = DeviceState
 
 @typing.final
 class NodePositionEntry(google.protobuf.message.Message):
@@ -369,19 +358,17 @@ class NodePositionEntry(google.protobuf.message.Message):
     POSITION_FIELD_NUMBER: builtins.int
     num: builtins.int
     @property
-    def position(self) -> Global___PositionLite: ...
+    def position(self) -> global___PositionLite: ...
     def __init__(
         self,
         *,
         num: builtins.int = ...,
-        position: Global___PositionLite | None = ...,
+        position: global___PositionLite | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["position", b"position"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["num", b"num", "position", b"position"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["position", b"position"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["num", b"num", "position", b"position"]) -> None: ...
 
-Global___NodePositionEntry: typing_extensions.TypeAlias = NodePositionEntry
+global___NodePositionEntry = NodePositionEntry
 
 @typing.final
 class NodeTelemetryEntry(google.protobuf.message.Message):
@@ -398,12 +385,10 @@ class NodeTelemetryEntry(google.protobuf.message.Message):
         num: builtins.int = ...,
         device_metrics: telemetry_pb2.DeviceMetrics | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["device_metrics", b"device_metrics"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["device_metrics", b"device_metrics", "num", b"num"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["device_metrics", b"device_metrics"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["device_metrics", b"device_metrics", "num", b"num"]) -> None: ...
 
-Global___NodeTelemetryEntry: typing_extensions.TypeAlias = NodeTelemetryEntry
+global___NodeTelemetryEntry = NodeTelemetryEntry
 
 @typing.final
 class NodeEnvironmentEntry(google.protobuf.message.Message):
@@ -420,12 +405,10 @@ class NodeEnvironmentEntry(google.protobuf.message.Message):
         num: builtins.int = ...,
         environment_metrics: telemetry_pb2.EnvironmentMetrics | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["environment_metrics", b"environment_metrics"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["environment_metrics", b"environment_metrics", "num", b"num"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["environment_metrics", b"environment_metrics"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["environment_metrics", b"environment_metrics", "num", b"num"]) -> None: ...
 
-Global___NodeEnvironmentEntry: typing_extensions.TypeAlias = NodeEnvironmentEntry
+global___NodeEnvironmentEntry = NodeEnvironmentEntry
 
 @typing.final
 class NodeStatusEntry(google.protobuf.message.Message):
@@ -442,12 +425,10 @@ class NodeStatusEntry(google.protobuf.message.Message):
         num: builtins.int = ...,
         status: mesh_pb2.StatusMessage | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["status", b"status"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["num", b"num", "status", b"status"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["status", b"status"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["num", b"num", "status", b"status"]) -> None: ...
 
-Global___NodeStatusEntry: typing_extensions.TypeAlias = NodeStatusEntry
+global___NodeStatusEntry = NodeStatusEntry
 
 @typing.final
 class NodeDatabase(google.protobuf.message.Message):
@@ -466,37 +447,36 @@ class NodeDatabase(google.protobuf.message.Message):
     NodeDB.cpp in the device code.
     """
     @property
-    def nodes(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NodeInfoLite]:
+    def nodes(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___NodeInfoLite]:
         """
         New lite version of NodeDB to decrease memory footprint
         """
 
     @property
-    def positions(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NodePositionEntry]:
+    def positions(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___NodePositionEntry]:
         """Per-NodeNum satellite arrays. Constrained platforms (e.g. STM32WL) omit
         these via MESHTASTIC_EXCLUDE_*DB build flags.
         """
 
     @property
-    def telemetry(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NodeTelemetryEntry]: ...
+    def telemetry(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___NodeTelemetryEntry]: ...
     @property
-    def status(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NodeStatusEntry]: ...
+    def status(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___NodeStatusEntry]: ...
     @property
-    def environment(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NodeEnvironmentEntry]: ...
+    def environment(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___NodeEnvironmentEntry]: ...
     def __init__(
         self,
         *,
         version: builtins.int = ...,
-        nodes: collections.abc.Iterable[Global___NodeInfoLite] | None = ...,
-        positions: collections.abc.Iterable[Global___NodePositionEntry] | None = ...,
-        telemetry: collections.abc.Iterable[Global___NodeTelemetryEntry] | None = ...,
-        status: collections.abc.Iterable[Global___NodeStatusEntry] | None = ...,
-        environment: collections.abc.Iterable[Global___NodeEnvironmentEntry] | None = ...,
+        nodes: collections.abc.Iterable[global___NodeInfoLite] | None = ...,
+        positions: collections.abc.Iterable[global___NodePositionEntry] | None = ...,
+        telemetry: collections.abc.Iterable[global___NodeTelemetryEntry] | None = ...,
+        status: collections.abc.Iterable[global___NodeStatusEntry] | None = ...,
+        environment: collections.abc.Iterable[global___NodeEnvironmentEntry] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["environment", b"environment", "nodes", b"nodes", "positions", b"positions", "status", b"status", "telemetry", b"telemetry", "version", b"version"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["environment", b"environment", "nodes", b"nodes", "positions", b"positions", "status", b"status", "telemetry", b"telemetry", "version", b"version"]) -> None: ...
 
-Global___NodeDatabase: typing_extensions.TypeAlias = NodeDatabase
+global___NodeDatabase = NodeDatabase
 
 @typing.final
 class ChannelFile(google.protobuf.message.Message):
@@ -526,10 +506,9 @@ class ChannelFile(google.protobuf.message.Message):
         channels: collections.abc.Iterable[channel_pb2.Channel] | None = ...,
         version: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["channels", b"channels", "version", b"version"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["channels", b"channels", "version", b"version"]) -> None: ...
 
-Global___ChannelFile: typing_extensions.TypeAlias = ChannelFile
+global___ChannelFile = ChannelFile
 
 @typing.final
 class BackupPreferences(google.protobuf.message.Message):
@@ -566,7 +545,7 @@ class BackupPreferences(google.protobuf.message.Message):
         """
 
     @property
-    def channels(self) -> Global___ChannelFile:
+    def channels(self) -> global___ChannelFile:
         """
         The node's channels
         """
@@ -584,12 +563,10 @@ class BackupPreferences(google.protobuf.message.Message):
         timestamp: builtins.int = ...,
         config: localonly_pb2.LocalConfig | None = ...,
         module_config: localonly_pb2.LocalModuleConfig | None = ...,
-        channels: Global___ChannelFile | None = ...,
+        channels: global___ChannelFile | None = ...,
         owner: mesh_pb2.User | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["channels", b"channels", "config", b"config", "module_config", b"module_config", "owner", b"owner"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["channels", b"channels", "config", b"config", "module_config", b"module_config", "owner", b"owner", "timestamp", b"timestamp", "version", b"version"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["channels", b"channels", "config", b"config", "module_config", b"module_config", "owner", b"owner"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["channels", b"channels", "config", b"config", "module_config", b"module_config", "owner", b"owner", "timestamp", b"timestamp", "version", b"version"]) -> None: ...
 
-Global___BackupPreferences: typing_extensions.TypeAlias = BackupPreferences
+global___BackupPreferences = BackupPreferences

@@ -1,0 +1,54 @@
+diff --git a/apps/web/index.html b/apps/web/index.html
+index c77c6a0..6fabdd8 100644
+--- a/apps/web/index.html
++++ b/apps/web/index.html
+@@ -15,6 +15,7 @@
+       content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+     />
+     <meta name="description" content="Meshtastic Web Client" />
++    <meta name="referrer" content="no-referrer" />
+     <title>Meshtastic Web Client</title>
+   </head>
+   <body>
+diff --git a/apps/web/src/routes.tsx b/apps/web/src/routes.tsx
+index 6936860..410dcd4 100644
+--- a/apps/web/src/routes.tsx
++++ b/apps/web/src/routes.tsx
+@@ -8,6 +8,7 @@ import ConfigPage from "@pages/Settings/index.tsx";
+ import { settingsSearchSchema } from "@pages/Settings/sectionProps.ts";
+ import WelcomePage from "@pages/Welcome/index.tsx";
+ import {
++  createHashHistory,
+   createRootRouteWithContext,
+   createRoute,
+   createRouter,
+@@ -240,6 +241,7 @@ export const routeTree = rootRoute.addChildren([
+
+ const router = createRouter({
+   routeTree,
++  history: createHashHistory(),
+   context: {
+     stores: {
+       app: {} as ReturnType<typeof useAppStore>,
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index f569a93..1772f96 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -5,7 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
+ import basicSsl from "@vitejs/plugin-basic-ssl";
+ import react from "@vitejs/plugin-react";
+ import { defineConfig, loadEnv, type Plugin } from "vite";
+-import { VitePWA } from "vite-plugin-pwa";
+
+ let hash = "";
+ // Builds without tags (staging, previews, shallow clones) leave this empty,
+@@ -76,9 +75,6 @@ export default defineConfig(({ mode }) => {
+           : "Meshtastic Web Client",
+         cookieYesClientId: isProd ? env.VITE_COOKIEYES_CLIENT_ID : undefined,
+       }),
+-      VitePWA({
+-        selfDestroying: true,
+-      }),
+     ],
+     optimizeDeps: {
+       include: ["react/jsx-runtime"],

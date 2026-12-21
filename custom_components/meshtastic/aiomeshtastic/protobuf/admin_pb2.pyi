@@ -61,7 +61,7 @@ OTA_WIFI: OTAMode.ValueType  # 2
 """
 Reboot into OTA mode for WiFi firmware update
 """
-Global___OTAMode: typing_extensions.TypeAlias = OTAMode
+global___OTAMode = OTAMode
 
 @typing.final
 class AdminMessage(google.protobuf.message.Message):
@@ -376,8 +376,7 @@ class AdminMessage(google.protobuf.message.Message):
             touch_x: builtins.int = ...,
             touch_y: builtins.int = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["event_code", b"event_code", "kb_char", b"kb_char", "touch_x", b"touch_x", "touch_y", b"touch_y"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["event_code", b"event_code", "kb_char", b"kb_char", "touch_x", b"touch_x", "touch_y", b"touch_y"]) -> None: ...
 
     @typing.final
     class OTAEvent(google.protobuf.message.Message):
@@ -390,7 +389,7 @@ class AdminMessage(google.protobuf.message.Message):
 
         REBOOT_OTA_MODE_FIELD_NUMBER: builtins.int
         OTA_HASH_FIELD_NUMBER: builtins.int
-        reboot_ota_mode: Global___OTAMode.ValueType
+        reboot_ota_mode: global___OTAMode.ValueType
         """
         Tell the node to reboot into OTA mode for firmware update via BLE or WiFi (ESP32 only for now)
         """
@@ -402,11 +401,10 @@ class AdminMessage(google.protobuf.message.Message):
         def __init__(
             self,
             *,
-            reboot_ota_mode: Global___OTAMode.ValueType = ...,
+            reboot_ota_mode: global___OTAMode.ValueType = ...,
             ota_hash: builtins.bytes = ...,
         ) -> None: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["ota_hash", b"ota_hash", "reboot_ota_mode", b"reboot_ota_mode"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def ClearField(self, field_name: typing.Literal["ota_hash", b"ota_hash", "reboot_ota_mode", b"reboot_ota_mode"]) -> None: ...
 
     SESSION_PASSKEY_FIELD_NUMBER: builtins.int
     GET_CHANNEL_REQUEST_FIELD_NUMBER: builtins.int
@@ -453,6 +451,8 @@ class AdminMessage(google.protobuf.message.Message):
     SET_IGNORED_NODE_FIELD_NUMBER: builtins.int
     REMOVE_IGNORED_NODE_FIELD_NUMBER: builtins.int
     TOGGLE_MUTED_NODE_FIELD_NUMBER: builtins.int
+    GET_DISPLAY_FRAME_REQUEST_FIELD_NUMBER: builtins.int
+    SET_DISPLAY_MIRROR_FIELD_NUMBER: builtins.int
     BEGIN_EDIT_SETTINGS_FIELD_NUMBER: builtins.int
     COMMIT_EDIT_SETTINGS_FIELD_NUMBER: builtins.int
     ADD_CONTACT_FIELD_NUMBER: builtins.int
@@ -482,11 +482,11 @@ class AdminMessage(google.protobuf.message.Message):
     """
     Send the current owner data in the response to this message.
     """
-    get_config_request: Global___AdminMessage.ConfigType.ValueType
+    get_config_request: global___AdminMessage.ConfigType.ValueType
     """
     Ask for the following config data to be sent
     """
-    get_module_config_request: Global___AdminMessage.ModuleConfigType.ValueType
+    get_module_config_request: global___AdminMessage.ModuleConfigType.ValueType
     """
     Ask for the following config data to be sent
     """
@@ -531,15 +531,15 @@ class AdminMessage(google.protobuf.message.Message):
     """
     Set zero and offset for scale chips
     """
-    backup_preferences: Global___AdminMessage.BackupLocation.ValueType
+    backup_preferences: global___AdminMessage.BackupLocation.ValueType
     """
     Backup the node's preferences
     """
-    restore_preferences: Global___AdminMessage.BackupLocation.ValueType
+    restore_preferences: global___AdminMessage.BackupLocation.ValueType
     """
     Restore the node's preferences
     """
-    remove_backup_preferences: Global___AdminMessage.BackupLocation.ValueType
+    remove_backup_preferences: global___AdminMessage.BackupLocation.ValueType
     """
     Remove backups of the node's preferences
     """
@@ -587,6 +587,25 @@ class AdminMessage(google.protobuf.message.Message):
     toggle_muted_node: builtins.int
     """
     Set specified node-num to be muted
+    """
+    get_display_frame_request: builtins.bool
+    """
+    Request a single frame of the device's display framebuffer.
+    The frame is delivered to the local client as FromRadio.display_frame
+    chunks (see DisplayFrame in mesh.proto). There is no AdminMessage
+    response. Local connection only: a node receiving this over the mesh,
+    or a build without a display, ignores it. During active mirroring it
+    forces one frame on the next redraw even if the screen is unchanged.
+    """
+    set_display_mirror: builtins.bool
+    """
+    Enable (true) or disable (false) continuous mirroring of the device
+    display. Unlike most bool verbs in this oneof, false is meaningful.
+    While enabled, the device sends a DisplayFrame after each screen
+    redraw that changed the framebuffer, as FromRadio.display_frame
+    chunks; the first frame arrives immediately and acts as the
+    acknowledgement. Local connection only (see get_display_frame_request)
+    and not persisted across reboot.
     """
     begin_edit_settings: builtins.bool
     """
@@ -666,19 +685,19 @@ class AdminMessage(google.protobuf.message.Message):
         """
 
     @property
-    def set_ham_mode(self) -> Global___HamParameters:
+    def set_ham_mode(self) -> global___HamParameters:
         """
         Setup a node for licensed amateur (ham) radio operation
         """
 
     @property
-    def get_node_remote_hardware_pins_response(self) -> Global___NodeRemoteHardwarePinsResponse:
+    def get_node_remote_hardware_pins_response(self) -> global___NodeRemoteHardwarePinsResponse:
         """
         Respond with the mesh's nodes with their available gpio pins for RemoteHardware module use
         """
 
     @property
-    def send_input_event(self) -> Global___AdminMessage.InputEvent:
+    def send_input_event(self) -> global___AdminMessage.InputEvent:
         """
         Send an input event to the node.
         This is used to trigger physical input events like button presses, touch events, etc.
@@ -731,31 +750,31 @@ class AdminMessage(google.protobuf.message.Message):
         """
 
     @property
-    def add_contact(self) -> Global___SharedContact:
+    def add_contact(self) -> global___SharedContact:
         """
         Add a contact (User) to the nodedb
         """
 
     @property
-    def key_verification(self) -> Global___KeyVerificationAdmin:
+    def key_verification(self) -> global___KeyVerificationAdmin:
         """
         Initiate or respond to a key verification request
         """
 
     @property
-    def ota_request(self) -> Global___AdminMessage.OTAEvent:
+    def ota_request(self) -> global___AdminMessage.OTAEvent:
         """
         Tell the node to reset into the OTA Loader
         """
 
     @property
-    def sensor_config(self) -> Global___SensorConfig:
+    def sensor_config(self) -> global___SensorConfig:
         """
         Parameters and sensor configuration
         """
 
     @property
-    def lockdown_auth(self) -> Global___LockdownAuth:
+    def lockdown_auth(self) -> global___LockdownAuth:
         """
         Lockdown passphrase delivery / unlock / lock-now command for hardened
         firmware builds (see MESHTASTIC_LOCKDOWN). Used to provision the
@@ -775,9 +794,9 @@ class AdminMessage(google.protobuf.message.Message):
         get_channel_response: channel_pb2.Channel | None = ...,
         get_owner_request: builtins.bool = ...,
         get_owner_response: mesh_pb2.User | None = ...,
-        get_config_request: Global___AdminMessage.ConfigType.ValueType = ...,
+        get_config_request: global___AdminMessage.ConfigType.ValueType = ...,
         get_config_response: config_pb2.Config | None = ...,
-        get_module_config_request: Global___AdminMessage.ModuleConfigType.ValueType = ...,
+        get_module_config_request: global___AdminMessage.ModuleConfigType.ValueType = ...,
         get_module_config_response: module_config_pb2.ModuleConfig | None = ...,
         get_canned_message_module_messages_request: builtins.bool = ...,
         get_canned_message_module_messages_response: builtins.str = ...,
@@ -787,16 +806,16 @@ class AdminMessage(google.protobuf.message.Message):
         get_ringtone_response: builtins.str = ...,
         get_device_connection_status_request: builtins.bool = ...,
         get_device_connection_status_response: connection_status_pb2.DeviceConnectionStatus | None = ...,
-        set_ham_mode: Global___HamParameters | None = ...,
+        set_ham_mode: global___HamParameters | None = ...,
         get_node_remote_hardware_pins_request: builtins.bool = ...,
-        get_node_remote_hardware_pins_response: Global___NodeRemoteHardwarePinsResponse | None = ...,
+        get_node_remote_hardware_pins_response: global___NodeRemoteHardwarePinsResponse | None = ...,
         enter_dfu_mode_request: builtins.bool = ...,
         delete_file_request: builtins.str = ...,
         set_scale: builtins.int = ...,
-        backup_preferences: Global___AdminMessage.BackupLocation.ValueType = ...,
-        restore_preferences: Global___AdminMessage.BackupLocation.ValueType = ...,
-        remove_backup_preferences: Global___AdminMessage.BackupLocation.ValueType = ...,
-        send_input_event: Global___AdminMessage.InputEvent | None = ...,
+        backup_preferences: global___AdminMessage.BackupLocation.ValueType = ...,
+        restore_preferences: global___AdminMessage.BackupLocation.ValueType = ...,
+        remove_backup_preferences: global___AdminMessage.BackupLocation.ValueType = ...,
+        send_input_event: global___AdminMessage.InputEvent | None = ...,
         set_owner: mesh_pb2.User | None = ...,
         set_channel: channel_pb2.Channel | None = ...,
         set_config: config_pb2.Config | None = ...,
@@ -815,10 +834,12 @@ class AdminMessage(google.protobuf.message.Message):
         set_ignored_node: builtins.int = ...,
         remove_ignored_node: builtins.int = ...,
         toggle_muted_node: builtins.int = ...,
+        get_display_frame_request: builtins.bool = ...,
+        set_display_mirror: builtins.bool = ...,
         begin_edit_settings: builtins.bool = ...,
         commit_edit_settings: builtins.bool = ...,
-        add_contact: Global___SharedContact | None = ...,
-        key_verification: Global___KeyVerificationAdmin | None = ...,
+        add_contact: global___SharedContact | None = ...,
+        key_verification: global___KeyVerificationAdmin | None = ...,
         factory_reset_device: builtins.int = ...,
         reboot_ota_seconds: builtins.int = ...,
         exit_simulator: builtins.bool = ...,
@@ -826,19 +847,15 @@ class AdminMessage(google.protobuf.message.Message):
         shutdown_seconds: builtins.int = ...,
         factory_reset_config: builtins.int = ...,
         nodedb_reset: builtins.bool = ...,
-        ota_request: Global___AdminMessage.OTAEvent | None = ...,
-        sensor_config: Global___SensorConfig | None = ...,
-        lockdown_auth: Global___LockdownAuth | None = ...,
+        ota_request: global___AdminMessage.OTAEvent | None = ...,
+        sensor_config: global___SensorConfig | None = ...,
+        lockdown_auth: global___LockdownAuth | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["add_contact", b"add_contact", "backup_preferences", b"backup_preferences", "begin_edit_settings", b"begin_edit_settings", "commit_edit_settings", b"commit_edit_settings", "delete_file_request", b"delete_file_request", "enter_dfu_mode_request", b"enter_dfu_mode_request", "exit_simulator", b"exit_simulator", "factory_reset_config", b"factory_reset_config", "factory_reset_device", b"factory_reset_device", "get_canned_message_module_messages_request", b"get_canned_message_module_messages_request", "get_canned_message_module_messages_response", b"get_canned_message_module_messages_response", "get_channel_request", b"get_channel_request", "get_channel_response", b"get_channel_response", "get_config_request", b"get_config_request", "get_config_response", b"get_config_response", "get_device_connection_status_request", b"get_device_connection_status_request", "get_device_connection_status_response", b"get_device_connection_status_response", "get_device_metadata_request", b"get_device_metadata_request", "get_device_metadata_response", b"get_device_metadata_response", "get_module_config_request", b"get_module_config_request", "get_module_config_response", b"get_module_config_response", "get_node_remote_hardware_pins_request", b"get_node_remote_hardware_pins_request", "get_node_remote_hardware_pins_response", b"get_node_remote_hardware_pins_response", "get_owner_request", b"get_owner_request", "get_owner_response", b"get_owner_response", "get_ringtone_request", b"get_ringtone_request", "get_ringtone_response", b"get_ringtone_response", "get_ui_config_request", b"get_ui_config_request", "get_ui_config_response", b"get_ui_config_response", "key_verification", b"key_verification", "lockdown_auth", b"lockdown_auth", "nodedb_reset", b"nodedb_reset", "ota_request", b"ota_request", "payload_variant", b"payload_variant", "reboot_ota_seconds", b"reboot_ota_seconds", "reboot_seconds", b"reboot_seconds", "remove_backup_preferences", b"remove_backup_preferences", "remove_by_nodenum", b"remove_by_nodenum", "remove_favorite_node", b"remove_favorite_node", "remove_fixed_position", b"remove_fixed_position", "remove_ignored_node", b"remove_ignored_node", "restore_preferences", b"restore_preferences", "send_input_event", b"send_input_event", "sensor_config", b"sensor_config", "set_canned_message_module_messages", b"set_canned_message_module_messages", "set_channel", b"set_channel", "set_config", b"set_config", "set_favorite_node", b"set_favorite_node", "set_fixed_position", b"set_fixed_position", "set_ham_mode", b"set_ham_mode", "set_ignored_node", b"set_ignored_node", "set_module_config", b"set_module_config", "set_owner", b"set_owner", "set_ringtone_message", b"set_ringtone_message", "set_scale", b"set_scale", "set_time_only", b"set_time_only", "shutdown_seconds", b"shutdown_seconds", "store_ui_config", b"store_ui_config", "toggle_muted_node", b"toggle_muted_node"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["add_contact", b"add_contact", "backup_preferences", b"backup_preferences", "begin_edit_settings", b"begin_edit_settings", "commit_edit_settings", b"commit_edit_settings", "delete_file_request", b"delete_file_request", "enter_dfu_mode_request", b"enter_dfu_mode_request", "exit_simulator", b"exit_simulator", "factory_reset_config", b"factory_reset_config", "factory_reset_device", b"factory_reset_device", "get_canned_message_module_messages_request", b"get_canned_message_module_messages_request", "get_canned_message_module_messages_response", b"get_canned_message_module_messages_response", "get_channel_request", b"get_channel_request", "get_channel_response", b"get_channel_response", "get_config_request", b"get_config_request", "get_config_response", b"get_config_response", "get_device_connection_status_request", b"get_device_connection_status_request", "get_device_connection_status_response", b"get_device_connection_status_response", "get_device_metadata_request", b"get_device_metadata_request", "get_device_metadata_response", b"get_device_metadata_response", "get_module_config_request", b"get_module_config_request", "get_module_config_response", b"get_module_config_response", "get_node_remote_hardware_pins_request", b"get_node_remote_hardware_pins_request", "get_node_remote_hardware_pins_response", b"get_node_remote_hardware_pins_response", "get_owner_request", b"get_owner_request", "get_owner_response", b"get_owner_response", "get_ringtone_request", b"get_ringtone_request", "get_ringtone_response", b"get_ringtone_response", "get_ui_config_request", b"get_ui_config_request", "get_ui_config_response", b"get_ui_config_response", "key_verification", b"key_verification", "lockdown_auth", b"lockdown_auth", "nodedb_reset", b"nodedb_reset", "ota_request", b"ota_request", "payload_variant", b"payload_variant", "reboot_ota_seconds", b"reboot_ota_seconds", "reboot_seconds", b"reboot_seconds", "remove_backup_preferences", b"remove_backup_preferences", "remove_by_nodenum", b"remove_by_nodenum", "remove_favorite_node", b"remove_favorite_node", "remove_fixed_position", b"remove_fixed_position", "remove_ignored_node", b"remove_ignored_node", "restore_preferences", b"restore_preferences", "send_input_event", b"send_input_event", "sensor_config", b"sensor_config", "session_passkey", b"session_passkey", "set_canned_message_module_messages", b"set_canned_message_module_messages", "set_channel", b"set_channel", "set_config", b"set_config", "set_favorite_node", b"set_favorite_node", "set_fixed_position", b"set_fixed_position", "set_ham_mode", b"set_ham_mode", "set_ignored_node", b"set_ignored_node", "set_module_config", b"set_module_config", "set_owner", b"set_owner", "set_ringtone_message", b"set_ringtone_message", "set_scale", b"set_scale", "set_time_only", b"set_time_only", "shutdown_seconds", b"shutdown_seconds", "store_ui_config", b"store_ui_config", "toggle_muted_node", b"toggle_muted_node"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["get_channel_request", "get_channel_response", "get_owner_request", "get_owner_response", "get_config_request", "get_config_response", "get_module_config_request", "get_module_config_response", "get_canned_message_module_messages_request", "get_canned_message_module_messages_response", "get_device_metadata_request", "get_device_metadata_response", "get_ringtone_request", "get_ringtone_response", "get_device_connection_status_request", "get_device_connection_status_response", "set_ham_mode", "get_node_remote_hardware_pins_request", "get_node_remote_hardware_pins_response", "enter_dfu_mode_request", "delete_file_request", "set_scale", "backup_preferences", "restore_preferences", "remove_backup_preferences", "send_input_event", "set_owner", "set_channel", "set_config", "set_module_config", "set_canned_message_module_messages", "set_ringtone_message", "remove_by_nodenum", "set_favorite_node", "remove_favorite_node", "set_fixed_position", "remove_fixed_position", "set_time_only", "get_ui_config_request", "get_ui_config_response", "store_ui_config", "set_ignored_node", "remove_ignored_node", "toggle_muted_node", "begin_edit_settings", "commit_edit_settings", "add_contact", "key_verification", "factory_reset_device", "reboot_ota_seconds", "exit_simulator", "reboot_seconds", "shutdown_seconds", "factory_reset_config", "nodedb_reset", "ota_request", "sensor_config", "lockdown_auth"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["add_contact", b"add_contact", "backup_preferences", b"backup_preferences", "begin_edit_settings", b"begin_edit_settings", "commit_edit_settings", b"commit_edit_settings", "delete_file_request", b"delete_file_request", "enter_dfu_mode_request", b"enter_dfu_mode_request", "exit_simulator", b"exit_simulator", "factory_reset_config", b"factory_reset_config", "factory_reset_device", b"factory_reset_device", "get_canned_message_module_messages_request", b"get_canned_message_module_messages_request", "get_canned_message_module_messages_response", b"get_canned_message_module_messages_response", "get_channel_request", b"get_channel_request", "get_channel_response", b"get_channel_response", "get_config_request", b"get_config_request", "get_config_response", b"get_config_response", "get_device_connection_status_request", b"get_device_connection_status_request", "get_device_connection_status_response", b"get_device_connection_status_response", "get_device_metadata_request", b"get_device_metadata_request", "get_device_metadata_response", b"get_device_metadata_response", "get_display_frame_request", b"get_display_frame_request", "get_module_config_request", b"get_module_config_request", "get_module_config_response", b"get_module_config_response", "get_node_remote_hardware_pins_request", b"get_node_remote_hardware_pins_request", "get_node_remote_hardware_pins_response", b"get_node_remote_hardware_pins_response", "get_owner_request", b"get_owner_request", "get_owner_response", b"get_owner_response", "get_ringtone_request", b"get_ringtone_request", "get_ringtone_response", b"get_ringtone_response", "get_ui_config_request", b"get_ui_config_request", "get_ui_config_response", b"get_ui_config_response", "key_verification", b"key_verification", "lockdown_auth", b"lockdown_auth", "nodedb_reset", b"nodedb_reset", "ota_request", b"ota_request", "payload_variant", b"payload_variant", "reboot_ota_seconds", b"reboot_ota_seconds", "reboot_seconds", b"reboot_seconds", "remove_backup_preferences", b"remove_backup_preferences", "remove_by_nodenum", b"remove_by_nodenum", "remove_favorite_node", b"remove_favorite_node", "remove_fixed_position", b"remove_fixed_position", "remove_ignored_node", b"remove_ignored_node", "restore_preferences", b"restore_preferences", "send_input_event", b"send_input_event", "sensor_config", b"sensor_config", "set_canned_message_module_messages", b"set_canned_message_module_messages", "set_channel", b"set_channel", "set_config", b"set_config", "set_display_mirror", b"set_display_mirror", "set_favorite_node", b"set_favorite_node", "set_fixed_position", b"set_fixed_position", "set_ham_mode", b"set_ham_mode", "set_ignored_node", b"set_ignored_node", "set_module_config", b"set_module_config", "set_owner", b"set_owner", "set_ringtone_message", b"set_ringtone_message", "set_scale", b"set_scale", "set_time_only", b"set_time_only", "shutdown_seconds", b"shutdown_seconds", "store_ui_config", b"store_ui_config", "toggle_muted_node", b"toggle_muted_node"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["add_contact", b"add_contact", "backup_preferences", b"backup_preferences", "begin_edit_settings", b"begin_edit_settings", "commit_edit_settings", b"commit_edit_settings", "delete_file_request", b"delete_file_request", "enter_dfu_mode_request", b"enter_dfu_mode_request", "exit_simulator", b"exit_simulator", "factory_reset_config", b"factory_reset_config", "factory_reset_device", b"factory_reset_device", "get_canned_message_module_messages_request", b"get_canned_message_module_messages_request", "get_canned_message_module_messages_response", b"get_canned_message_module_messages_response", "get_channel_request", b"get_channel_request", "get_channel_response", b"get_channel_response", "get_config_request", b"get_config_request", "get_config_response", b"get_config_response", "get_device_connection_status_request", b"get_device_connection_status_request", "get_device_connection_status_response", b"get_device_connection_status_response", "get_device_metadata_request", b"get_device_metadata_request", "get_device_metadata_response", b"get_device_metadata_response", "get_display_frame_request", b"get_display_frame_request", "get_module_config_request", b"get_module_config_request", "get_module_config_response", b"get_module_config_response", "get_node_remote_hardware_pins_request", b"get_node_remote_hardware_pins_request", "get_node_remote_hardware_pins_response", b"get_node_remote_hardware_pins_response", "get_owner_request", b"get_owner_request", "get_owner_response", b"get_owner_response", "get_ringtone_request", b"get_ringtone_request", "get_ringtone_response", b"get_ringtone_response", "get_ui_config_request", b"get_ui_config_request", "get_ui_config_response", b"get_ui_config_response", "key_verification", b"key_verification", "lockdown_auth", b"lockdown_auth", "nodedb_reset", b"nodedb_reset", "ota_request", b"ota_request", "payload_variant", b"payload_variant", "reboot_ota_seconds", b"reboot_ota_seconds", "reboot_seconds", b"reboot_seconds", "remove_backup_preferences", b"remove_backup_preferences", "remove_by_nodenum", b"remove_by_nodenum", "remove_favorite_node", b"remove_favorite_node", "remove_fixed_position", b"remove_fixed_position", "remove_ignored_node", b"remove_ignored_node", "restore_preferences", b"restore_preferences", "send_input_event", b"send_input_event", "sensor_config", b"sensor_config", "session_passkey", b"session_passkey", "set_canned_message_module_messages", b"set_canned_message_module_messages", "set_channel", b"set_channel", "set_config", b"set_config", "set_display_mirror", b"set_display_mirror", "set_favorite_node", b"set_favorite_node", "set_fixed_position", b"set_fixed_position", "set_ham_mode", b"set_ham_mode", "set_ignored_node", b"set_ignored_node", "set_module_config", b"set_module_config", "set_owner", b"set_owner", "set_ringtone_message", b"set_ringtone_message", "set_scale", b"set_scale", "set_time_only", b"set_time_only", "shutdown_seconds", b"shutdown_seconds", "store_ui_config", b"store_ui_config", "toggle_muted_node", b"toggle_muted_node"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["get_channel_request", "get_channel_response", "get_owner_request", "get_owner_response", "get_config_request", "get_config_response", "get_module_config_request", "get_module_config_response", "get_canned_message_module_messages_request", "get_canned_message_module_messages_response", "get_device_metadata_request", "get_device_metadata_response", "get_ringtone_request", "get_ringtone_response", "get_device_connection_status_request", "get_device_connection_status_response", "set_ham_mode", "get_node_remote_hardware_pins_request", "get_node_remote_hardware_pins_response", "enter_dfu_mode_request", "delete_file_request", "set_scale", "backup_preferences", "restore_preferences", "remove_backup_preferences", "send_input_event", "set_owner", "set_channel", "set_config", "set_module_config", "set_canned_message_module_messages", "set_ringtone_message", "remove_by_nodenum", "set_favorite_node", "remove_favorite_node", "set_fixed_position", "remove_fixed_position", "set_time_only", "get_ui_config_request", "get_ui_config_response", "store_ui_config", "set_ignored_node", "remove_ignored_node", "toggle_muted_node", "get_display_frame_request", "set_display_mirror", "begin_edit_settings", "commit_edit_settings", "add_contact", "key_verification", "factory_reset_device", "reboot_ota_seconds", "exit_simulator", "reboot_seconds", "shutdown_seconds", "factory_reset_config", "nodedb_reset", "ota_request", "sensor_config", "lockdown_auth"] | None: ...
 
-Global___AdminMessage: typing_extensions.TypeAlias = AdminMessage
+global___AdminMessage = AdminMessage
 
 @typing.final
 class LockdownAuth(google.protobuf.message.Message):
@@ -915,7 +932,7 @@ class LockdownAuth(google.protobuf.message.Message):
     token at unlock time: the client-supplied boots_remaining when
     non-zero, otherwise the firmware default (TOKEN_DEFAULT_BOOTS).
     Note that boots_remaining == 0 in this message means "use firmware
-    default", NOT "zero boots" — a client computing the ceiling for
+    default", NOT "zero boots" - a client computing the ceiling for
     display should mirror that resolution rather than multiplying the
     raw request value.
 
@@ -925,7 +942,7 @@ class LockdownAuth(google.protobuf.message.Message):
 
     Uses millis() (CPU uptime), not wall-clock time, so the cap is
     immune to GPS spoofing, RTC backup-battery removal, and Faraday
-    cage isolation — none of those move the uptime counter. The only
+    cage isolation - none of those move the uptime counter. The only
     way to reset the session clock is a reboot, which costs a boot
     from the on-flash, HMAC-bound counter.
     """
@@ -944,7 +961,7 @@ class LockdownAuth(google.protobuf.message.Message):
 
     NOT reversed by this operation: APPROTECT. Once the debug port
     lockout has been burned (on silicon where it is effective) it is
-    permanent — disabling lockdown decrypts your data and removes the
+    permanent - disabling lockdown decrypts your data and removes the
     access gates, but the SWD/JTAG port stays locked for the life of
     the device (recoverable only via a full chip erase over a debug
     probe, which destroys all data). Clients should make this
@@ -963,10 +980,9 @@ class LockdownAuth(google.protobuf.message.Message):
         max_session_seconds: builtins.int = ...,
         disable: builtins.bool = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["boots_remaining", b"boots_remaining", "disable", b"disable", "lock_now", b"lock_now", "max_session_seconds", b"max_session_seconds", "passphrase", b"passphrase", "valid_until_epoch", b"valid_until_epoch"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["boots_remaining", b"boots_remaining", "disable", b"disable", "lock_now", b"lock_now", "max_session_seconds", b"max_session_seconds", "passphrase", b"passphrase", "valid_until_epoch", b"valid_until_epoch"]) -> None: ...
 
-Global___LockdownAuth: typing_extensions.TypeAlias = LockdownAuth
+global___LockdownAuth = LockdownAuth
 
 @typing.final
 class HamParameters(google.protobuf.message.Message):
@@ -1013,10 +1029,9 @@ class HamParameters(google.protobuf.message.Message):
         short_name: builtins.str = ...,
         long_name: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["call_sign", b"call_sign", "frequency", b"frequency", "long_name", b"long_name", "short_name", b"short_name", "tx_power", b"tx_power"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["call_sign", b"call_sign", "frequency", b"frequency", "long_name", b"long_name", "short_name", b"short_name", "tx_power", b"tx_power"]) -> None: ...
 
-Global___HamParameters: typing_extensions.TypeAlias = HamParameters
+global___HamParameters = HamParameters
 
 @typing.final
 class NodeRemoteHardwarePinsResponse(google.protobuf.message.Message):
@@ -1038,10 +1053,9 @@ class NodeRemoteHardwarePinsResponse(google.protobuf.message.Message):
         *,
         node_remote_hardware_pins: collections.abc.Iterable[mesh_pb2.NodeRemoteHardwarePin] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["node_remote_hardware_pins", b"node_remote_hardware_pins"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["node_remote_hardware_pins", b"node_remote_hardware_pins"]) -> None: ...
 
-Global___NodeRemoteHardwarePinsResponse: typing_extensions.TypeAlias = NodeRemoteHardwarePinsResponse
+global___NodeRemoteHardwarePinsResponse = NodeRemoteHardwarePinsResponse
 
 @typing.final
 class SharedContact(google.protobuf.message.Message):
@@ -1077,12 +1091,10 @@ class SharedContact(google.protobuf.message.Message):
         should_ignore: builtins.bool = ...,
         manually_verified: builtins.bool = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["user", b"user"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["manually_verified", b"manually_verified", "node_num", b"node_num", "should_ignore", b"should_ignore", "user", b"user"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["user", b"user"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["manually_verified", b"manually_verified", "node_num", b"node_num", "should_ignore", b"should_ignore", "user", b"user"]) -> None: ...
 
-Global___SharedContact: typing_extensions.TypeAlias = SharedContact
+global___SharedContact = SharedContact
 
 @typing.final
 class KeyVerificationAdmin(google.protobuf.message.Message):
@@ -1143,7 +1155,7 @@ class KeyVerificationAdmin(google.protobuf.message.Message):
     REMOTE_NODENUM_FIELD_NUMBER: builtins.int
     NONCE_FIELD_NUMBER: builtins.int
     SECURITY_NUMBER_FIELD_NUMBER: builtins.int
-    message_type: Global___KeyVerificationAdmin.MessageType.ValueType
+    message_type: global___KeyVerificationAdmin.MessageType.ValueType
     remote_nodenum: builtins.int
     """
     The nodenum we're requesting
@@ -1159,20 +1171,16 @@ class KeyVerificationAdmin(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        message_type: Global___KeyVerificationAdmin.MessageType.ValueType = ...,
+        message_type: global___KeyVerificationAdmin.MessageType.ValueType = ...,
         remote_nodenum: builtins.int = ...,
         nonce: builtins.int = ...,
         security_number: builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_security_number", b"_security_number", "security_number", b"security_number"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_security_number", b"_security_number", "message_type", b"message_type", "nonce", b"nonce", "remote_nodenum", b"remote_nodenum", "security_number", b"security_number"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__security_number: typing_extensions.TypeAlias = typing.Literal["security_number"]
-    _WhichOneofArgType__security_number: typing_extensions.TypeAlias = typing.Literal["_security_number", b"_security_number"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__security_number) -> _WhichOneofReturnType__security_number | None: ...
+    def HasField(self, field_name: typing.Literal["_security_number", b"_security_number", "security_number", b"security_number"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_security_number", b"_security_number", "message_type", b"message_type", "nonce", b"nonce", "remote_nodenum", b"remote_nodenum", "security_number", b"security_number"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_security_number", b"_security_number"]) -> typing.Literal["security_number"] | None: ...
 
-Global___KeyVerificationAdmin: typing_extensions.TypeAlias = KeyVerificationAdmin
+global___KeyVerificationAdmin = KeyVerificationAdmin
 
 @typing.final
 class SensorConfig(google.protobuf.message.Message):
@@ -1186,43 +1194,43 @@ class SensorConfig(google.protobuf.message.Message):
     SEN6X_CONFIG_FIELD_NUMBER: builtins.int
     AS3935_CONFIG_FIELD_NUMBER: builtins.int
     @property
-    def scd4x_config(self) -> Global___SCD4X_config:
+    def scd4x_config(self) -> global___SCD4X_config:
         """
         SCD4X CO2 Sensor configuration
         """
 
     @property
-    def sen5x_config(self) -> Global___SEN5X_config:
+    def sen5x_config(self) -> global___SEN5X_config:
         """
         SEN5X PM Sensor configuration
         """
 
     @property
-    def scd30_config(self) -> Global___SCD30_config:
+    def scd30_config(self) -> global___SCD30_config:
         """
         SCD30 CO2 Sensor configuration
         """
 
     @property
-    def shtxx_config(self) -> Global___SHTXX_config:
+    def shtxx_config(self) -> global___SHTXX_config:
         """
         SHTXX temperature and relative humidity sensor configuration
         """
 
     @property
-    def ds248x_config(self) -> Global___DS248X_config:
+    def ds248x_config(self) -> global___DS248X_config:
         """
         DS248X-800 temperature sensor configuration
         """
 
     @property
-    def sen6x_config(self) -> Global___SEN6X_config:
+    def sen6x_config(self) -> global___SEN6X_config:
         """
         SEN6X PM/RHT/VOC/NOx/CO2/HCHO Sensor configuration
         """
 
     @property
-    def as3935_config(self) -> Global___AS3935_config:
+    def as3935_config(self) -> global___AS3935_config:
         """
         AS3935 lightning sensor configuration
         """
@@ -1230,20 +1238,18 @@ class SensorConfig(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        scd4x_config: Global___SCD4X_config | None = ...,
-        sen5x_config: Global___SEN5X_config | None = ...,
-        scd30_config: Global___SCD30_config | None = ...,
-        shtxx_config: Global___SHTXX_config | None = ...,
-        ds248x_config: Global___DS248X_config | None = ...,
-        sen6x_config: Global___SEN6X_config | None = ...,
-        as3935_config: Global___AS3935_config | None = ...,
+        scd4x_config: global___SCD4X_config | None = ...,
+        sen5x_config: global___SEN5X_config | None = ...,
+        scd30_config: global___SCD30_config | None = ...,
+        shtxx_config: global___SHTXX_config | None = ...,
+        ds248x_config: global___DS248X_config | None = ...,
+        sen6x_config: global___SEN6X_config | None = ...,
+        as3935_config: global___AS3935_config | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["as3935_config", b"as3935_config", "ds248x_config", b"ds248x_config", "scd30_config", b"scd30_config", "scd4x_config", b"scd4x_config", "sen5x_config", b"sen5x_config", "sen6x_config", b"sen6x_config", "shtxx_config", b"shtxx_config"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["as3935_config", b"as3935_config", "ds248x_config", b"ds248x_config", "scd30_config", b"scd30_config", "scd4x_config", b"scd4x_config", "sen5x_config", b"sen5x_config", "sen6x_config", b"sen6x_config", "shtxx_config", b"shtxx_config"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["as3935_config", b"as3935_config", "ds248x_config", b"ds248x_config", "scd30_config", b"scd30_config", "scd4x_config", b"scd4x_config", "sen5x_config", b"sen5x_config", "sen6x_config", b"sen6x_config", "shtxx_config", b"shtxx_config"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["as3935_config", b"as3935_config", "ds248x_config", b"ds248x_config", "scd30_config", b"scd30_config", "scd4x_config", b"scd4x_config", "sen5x_config", b"sen5x_config", "sen6x_config", b"sen6x_config", "shtxx_config", b"shtxx_config"]) -> None: ...
 
-Global___SensorConfig: typing_extensions.TypeAlias = SensorConfig
+global___SensorConfig = SensorConfig
 
 @typing.final
 class SCD4X_config(google.protobuf.message.Message):
@@ -1295,40 +1301,24 @@ class SCD4X_config(google.protobuf.message.Message):
         factory_reset: builtins.bool | None = ...,
         set_power_mode: builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_power_mode", b"_set_power_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_power_mode", b"set_power_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_power_mode", b"_set_power_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_power_mode", b"set_power_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__factory_reset: typing_extensions.TypeAlias = typing.Literal["factory_reset"]
-    _WhichOneofArgType__factory_reset: typing_extensions.TypeAlias = typing.Literal["_factory_reset", b"_factory_reset"]
-    _WhichOneofReturnType__set_altitude: typing_extensions.TypeAlias = typing.Literal["set_altitude"]
-    _WhichOneofArgType__set_altitude: typing_extensions.TypeAlias = typing.Literal["_set_altitude", b"_set_altitude"]
-    _WhichOneofReturnType__set_ambient_pressure: typing_extensions.TypeAlias = typing.Literal["set_ambient_pressure"]
-    _WhichOneofArgType__set_ambient_pressure: typing_extensions.TypeAlias = typing.Literal["_set_ambient_pressure", b"_set_ambient_pressure"]
-    _WhichOneofReturnType__set_asc: typing_extensions.TypeAlias = typing.Literal["set_asc"]
-    _WhichOneofArgType__set_asc: typing_extensions.TypeAlias = typing.Literal["_set_asc", b"_set_asc"]
-    _WhichOneofReturnType__set_power_mode: typing_extensions.TypeAlias = typing.Literal["set_power_mode"]
-    _WhichOneofArgType__set_power_mode: typing_extensions.TypeAlias = typing.Literal["_set_power_mode", b"_set_power_mode"]
-    _WhichOneofReturnType__set_target_co2_conc: typing_extensions.TypeAlias = typing.Literal["set_target_co2_conc"]
-    _WhichOneofArgType__set_target_co2_conc: typing_extensions.TypeAlias = typing.Literal["_set_target_co2_conc", b"_set_target_co2_conc"]
-    _WhichOneofReturnType__set_temperature: typing_extensions.TypeAlias = typing.Literal["set_temperature"]
-    _WhichOneofArgType__set_temperature: typing_extensions.TypeAlias = typing.Literal["_set_temperature", b"_set_temperature"]
+    def HasField(self, field_name: typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_power_mode", b"_set_power_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_power_mode", b"set_power_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_power_mode", b"_set_power_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_power_mode", b"set_power_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__factory_reset) -> _WhichOneofReturnType__factory_reset | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_factory_reset", b"_factory_reset"]) -> typing.Literal["factory_reset"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_altitude) -> _WhichOneofReturnType__set_altitude | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_altitude", b"_set_altitude"]) -> typing.Literal["set_altitude"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_ambient_pressure) -> _WhichOneofReturnType__set_ambient_pressure | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_ambient_pressure", b"_set_ambient_pressure"]) -> typing.Literal["set_ambient_pressure"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_asc) -> _WhichOneofReturnType__set_asc | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_asc", b"_set_asc"]) -> typing.Literal["set_asc"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_power_mode) -> _WhichOneofReturnType__set_power_mode | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_power_mode", b"_set_power_mode"]) -> typing.Literal["set_power_mode"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_target_co2_conc) -> _WhichOneofReturnType__set_target_co2_conc | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_target_co2_conc", b"_set_target_co2_conc"]) -> typing.Literal["set_target_co2_conc"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_temperature) -> _WhichOneofReturnType__set_temperature | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_temperature", b"_set_temperature"]) -> typing.Literal["set_temperature"] | None: ...
 
-Global___SCD4X_config: typing_extensions.TypeAlias = SCD4X_config
+global___SCD4X_config = SCD4X_config
 
 @typing.final
 class SEN5X_config(google.protobuf.message.Message):
@@ -1356,24 +1346,16 @@ class SEN5X_config(google.protobuf.message.Message):
         set_one_shot_mode: builtins.bool | None = ...,
         start_fan_cleaning: builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "set_one_shot_mode", b"set_one_shot_mode", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "set_one_shot_mode", b"set_one_shot_mode", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__set_one_shot_mode: typing_extensions.TypeAlias = typing.Literal["set_one_shot_mode"]
-    _WhichOneofArgType__set_one_shot_mode: typing_extensions.TypeAlias = typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode"]
-    _WhichOneofReturnType__set_temperature: typing_extensions.TypeAlias = typing.Literal["set_temperature"]
-    _WhichOneofArgType__set_temperature: typing_extensions.TypeAlias = typing.Literal["_set_temperature", b"_set_temperature"]
-    _WhichOneofReturnType__start_fan_cleaning: typing_extensions.TypeAlias = typing.Literal["start_fan_cleaning"]
-    _WhichOneofArgType__start_fan_cleaning: typing_extensions.TypeAlias = typing.Literal["_start_fan_cleaning", b"_start_fan_cleaning"]
+    def HasField(self, field_name: typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "set_one_shot_mode", b"set_one_shot_mode", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "set_one_shot_mode", b"set_one_shot_mode", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_one_shot_mode) -> _WhichOneofReturnType__set_one_shot_mode | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode"]) -> typing.Literal["set_one_shot_mode"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_temperature) -> _WhichOneofReturnType__set_temperature | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_temperature", b"_set_temperature"]) -> typing.Literal["set_temperature"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__start_fan_cleaning) -> _WhichOneofReturnType__start_fan_cleaning | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_start_fan_cleaning", b"_start_fan_cleaning"]) -> typing.Literal["start_fan_cleaning"] | None: ...
 
-Global___SEN5X_config: typing_extensions.TypeAlias = SEN5X_config
+global___SEN5X_config = SEN5X_config
 
 @typing.final
 class SEN6X_config(google.protobuf.message.Message):
@@ -1431,44 +1413,26 @@ class SEN6X_config(google.protobuf.message.Message):
         set_ambient_pressure: builtins.int | None = ...,
         factory_reset: builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_one_shot_mode", b"_set_one_shot_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_one_shot_mode", b"set_one_shot_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_one_shot_mode", b"_set_one_shot_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_one_shot_mode", b"set_one_shot_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__factory_reset: typing_extensions.TypeAlias = typing.Literal["factory_reset"]
-    _WhichOneofArgType__factory_reset: typing_extensions.TypeAlias = typing.Literal["_factory_reset", b"_factory_reset"]
-    _WhichOneofReturnType__set_altitude: typing_extensions.TypeAlias = typing.Literal["set_altitude"]
-    _WhichOneofArgType__set_altitude: typing_extensions.TypeAlias = typing.Literal["_set_altitude", b"_set_altitude"]
-    _WhichOneofReturnType__set_ambient_pressure: typing_extensions.TypeAlias = typing.Literal["set_ambient_pressure"]
-    _WhichOneofArgType__set_ambient_pressure: typing_extensions.TypeAlias = typing.Literal["_set_ambient_pressure", b"_set_ambient_pressure"]
-    _WhichOneofReturnType__set_asc: typing_extensions.TypeAlias = typing.Literal["set_asc"]
-    _WhichOneofArgType__set_asc: typing_extensions.TypeAlias = typing.Literal["_set_asc", b"_set_asc"]
-    _WhichOneofReturnType__set_one_shot_mode: typing_extensions.TypeAlias = typing.Literal["set_one_shot_mode"]
-    _WhichOneofArgType__set_one_shot_mode: typing_extensions.TypeAlias = typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode"]
-    _WhichOneofReturnType__set_target_co2_conc: typing_extensions.TypeAlias = typing.Literal["set_target_co2_conc"]
-    _WhichOneofArgType__set_target_co2_conc: typing_extensions.TypeAlias = typing.Literal["_set_target_co2_conc", b"_set_target_co2_conc"]
-    _WhichOneofReturnType__set_temperature: typing_extensions.TypeAlias = typing.Literal["set_temperature"]
-    _WhichOneofArgType__set_temperature: typing_extensions.TypeAlias = typing.Literal["_set_temperature", b"_set_temperature"]
-    _WhichOneofReturnType__start_fan_cleaning: typing_extensions.TypeAlias = typing.Literal["start_fan_cleaning"]
-    _WhichOneofArgType__start_fan_cleaning: typing_extensions.TypeAlias = typing.Literal["_start_fan_cleaning", b"_start_fan_cleaning"]
+    def HasField(self, field_name: typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_one_shot_mode", b"_set_one_shot_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_one_shot_mode", b"set_one_shot_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_factory_reset", b"_factory_reset", "_set_altitude", b"_set_altitude", "_set_ambient_pressure", b"_set_ambient_pressure", "_set_asc", b"_set_asc", "_set_one_shot_mode", b"_set_one_shot_mode", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_start_fan_cleaning", b"_start_fan_cleaning", "factory_reset", b"factory_reset", "set_altitude", b"set_altitude", "set_ambient_pressure", b"set_ambient_pressure", "set_asc", b"set_asc", "set_one_shot_mode", b"set_one_shot_mode", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "start_fan_cleaning", b"start_fan_cleaning"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__factory_reset) -> _WhichOneofReturnType__factory_reset | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_factory_reset", b"_factory_reset"]) -> typing.Literal["factory_reset"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_altitude) -> _WhichOneofReturnType__set_altitude | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_altitude", b"_set_altitude"]) -> typing.Literal["set_altitude"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_ambient_pressure) -> _WhichOneofReturnType__set_ambient_pressure | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_ambient_pressure", b"_set_ambient_pressure"]) -> typing.Literal["set_ambient_pressure"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_asc) -> _WhichOneofReturnType__set_asc | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_asc", b"_set_asc"]) -> typing.Literal["set_asc"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_one_shot_mode) -> _WhichOneofReturnType__set_one_shot_mode | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_one_shot_mode", b"_set_one_shot_mode"]) -> typing.Literal["set_one_shot_mode"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_target_co2_conc) -> _WhichOneofReturnType__set_target_co2_conc | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_target_co2_conc", b"_set_target_co2_conc"]) -> typing.Literal["set_target_co2_conc"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_temperature) -> _WhichOneofReturnType__set_temperature | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_temperature", b"_set_temperature"]) -> typing.Literal["set_temperature"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__start_fan_cleaning) -> _WhichOneofReturnType__start_fan_cleaning | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_start_fan_cleaning", b"_start_fan_cleaning"]) -> typing.Literal["start_fan_cleaning"] | None: ...
 
-Global___SEN6X_config: typing_extensions.TypeAlias = SEN6X_config
+global___SEN6X_config = SEN6X_config
 
 @typing.final
 class SCD30_config(google.protobuf.message.Message):
@@ -1514,36 +1478,22 @@ class SCD30_config(google.protobuf.message.Message):
         set_measurement_interval: builtins.int | None = ...,
         soft_reset: builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_altitude", b"_set_altitude", "_set_asc", b"_set_asc", "_set_measurement_interval", b"_set_measurement_interval", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_soft_reset", b"_soft_reset", "set_altitude", b"set_altitude", "set_asc", b"set_asc", "set_measurement_interval", b"set_measurement_interval", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "soft_reset", b"soft_reset"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_altitude", b"_set_altitude", "_set_asc", b"_set_asc", "_set_measurement_interval", b"_set_measurement_interval", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_soft_reset", b"_soft_reset", "set_altitude", b"set_altitude", "set_asc", b"set_asc", "set_measurement_interval", b"set_measurement_interval", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "soft_reset", b"soft_reset"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__set_altitude: typing_extensions.TypeAlias = typing.Literal["set_altitude"]
-    _WhichOneofArgType__set_altitude: typing_extensions.TypeAlias = typing.Literal["_set_altitude", b"_set_altitude"]
-    _WhichOneofReturnType__set_asc: typing_extensions.TypeAlias = typing.Literal["set_asc"]
-    _WhichOneofArgType__set_asc: typing_extensions.TypeAlias = typing.Literal["_set_asc", b"_set_asc"]
-    _WhichOneofReturnType__set_measurement_interval: typing_extensions.TypeAlias = typing.Literal["set_measurement_interval"]
-    _WhichOneofArgType__set_measurement_interval: typing_extensions.TypeAlias = typing.Literal["_set_measurement_interval", b"_set_measurement_interval"]
-    _WhichOneofReturnType__set_target_co2_conc: typing_extensions.TypeAlias = typing.Literal["set_target_co2_conc"]
-    _WhichOneofArgType__set_target_co2_conc: typing_extensions.TypeAlias = typing.Literal["_set_target_co2_conc", b"_set_target_co2_conc"]
-    _WhichOneofReturnType__set_temperature: typing_extensions.TypeAlias = typing.Literal["set_temperature"]
-    _WhichOneofArgType__set_temperature: typing_extensions.TypeAlias = typing.Literal["_set_temperature", b"_set_temperature"]
-    _WhichOneofReturnType__soft_reset: typing_extensions.TypeAlias = typing.Literal["soft_reset"]
-    _WhichOneofArgType__soft_reset: typing_extensions.TypeAlias = typing.Literal["_soft_reset", b"_soft_reset"]
+    def HasField(self, field_name: typing.Literal["_set_altitude", b"_set_altitude", "_set_asc", b"_set_asc", "_set_measurement_interval", b"_set_measurement_interval", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_soft_reset", b"_soft_reset", "set_altitude", b"set_altitude", "set_asc", b"set_asc", "set_measurement_interval", b"set_measurement_interval", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "soft_reset", b"soft_reset"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_set_altitude", b"_set_altitude", "_set_asc", b"_set_asc", "_set_measurement_interval", b"_set_measurement_interval", "_set_target_co2_conc", b"_set_target_co2_conc", "_set_temperature", b"_set_temperature", "_soft_reset", b"_soft_reset", "set_altitude", b"set_altitude", "set_asc", b"set_asc", "set_measurement_interval", b"set_measurement_interval", "set_target_co2_conc", b"set_target_co2_conc", "set_temperature", b"set_temperature", "soft_reset", b"soft_reset"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_altitude) -> _WhichOneofReturnType__set_altitude | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_altitude", b"_set_altitude"]) -> typing.Literal["set_altitude"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_asc) -> _WhichOneofReturnType__set_asc | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_asc", b"_set_asc"]) -> typing.Literal["set_asc"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_measurement_interval) -> _WhichOneofReturnType__set_measurement_interval | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_measurement_interval", b"_set_measurement_interval"]) -> typing.Literal["set_measurement_interval"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_target_co2_conc) -> _WhichOneofReturnType__set_target_co2_conc | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_target_co2_conc", b"_set_target_co2_conc"]) -> typing.Literal["set_target_co2_conc"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_temperature) -> _WhichOneofReturnType__set_temperature | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_temperature", b"_set_temperature"]) -> typing.Literal["set_temperature"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__soft_reset) -> _WhichOneofReturnType__soft_reset | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_soft_reset", b"_soft_reset"]) -> typing.Literal["soft_reset"] | None: ...
 
-Global___SCD30_config: typing_extensions.TypeAlias = SCD30_config
+global___SCD30_config = SCD30_config
 
 @typing.final
 class SHTXX_config(google.protobuf.message.Message):
@@ -1559,15 +1509,11 @@ class SHTXX_config(google.protobuf.message.Message):
         *,
         set_accuracy: builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_accuracy", b"_set_accuracy", "set_accuracy", b"set_accuracy"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_accuracy", b"_set_accuracy", "set_accuracy", b"set_accuracy"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__set_accuracy: typing_extensions.TypeAlias = typing.Literal["set_accuracy"]
-    _WhichOneofArgType__set_accuracy: typing_extensions.TypeAlias = typing.Literal["_set_accuracy", b"_set_accuracy"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_accuracy) -> _WhichOneofReturnType__set_accuracy | None: ...
+    def HasField(self, field_name: typing.Literal["_set_accuracy", b"_set_accuracy", "set_accuracy", b"set_accuracy"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_set_accuracy", b"_set_accuracy", "set_accuracy", b"set_accuracy"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_accuracy", b"_set_accuracy"]) -> typing.Literal["set_accuracy"] | None: ...
 
-Global___SHTXX_config: typing_extensions.TypeAlias = SHTXX_config
+global___SHTXX_config = SHTXX_config
 
 @typing.final
 class DS248X_config(google.protobuf.message.Message):
@@ -1583,15 +1529,11 @@ class DS248X_config(google.protobuf.message.Message):
         *,
         main_temperature_channel: builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_main_temperature_channel", b"_main_temperature_channel", "main_temperature_channel", b"main_temperature_channel"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_main_temperature_channel", b"_main_temperature_channel", "main_temperature_channel", b"main_temperature_channel"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__main_temperature_channel: typing_extensions.TypeAlias = typing.Literal["main_temperature_channel"]
-    _WhichOneofArgType__main_temperature_channel: typing_extensions.TypeAlias = typing.Literal["_main_temperature_channel", b"_main_temperature_channel"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__main_temperature_channel) -> _WhichOneofReturnType__main_temperature_channel | None: ...
+    def HasField(self, field_name: typing.Literal["_main_temperature_channel", b"_main_temperature_channel", "main_temperature_channel", b"main_temperature_channel"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_main_temperature_channel", b"_main_temperature_channel", "main_temperature_channel", b"main_temperature_channel"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_main_temperature_channel", b"_main_temperature_channel"]) -> typing.Literal["main_temperature_channel"] | None: ...
 
-Global___DS248X_config: typing_extensions.TypeAlias = DS248X_config
+global___DS248X_config = DS248X_config
 
 @typing.final
 class AS3935_config(google.protobuf.message.Message):
@@ -1608,12 +1550,8 @@ class AS3935_config(google.protobuf.message.Message):
         *,
         set_tuning_cap_pf: builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_tuning_cap_pf", b"_set_tuning_cap_pf", "set_tuning_cap_pf", b"set_tuning_cap_pf"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_set_tuning_cap_pf", b"_set_tuning_cap_pf", "set_tuning_cap_pf", b"set_tuning_cap_pf"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__set_tuning_cap_pf: typing_extensions.TypeAlias = typing.Literal["set_tuning_cap_pf"]
-    _WhichOneofArgType__set_tuning_cap_pf: typing_extensions.TypeAlias = typing.Literal["_set_tuning_cap_pf", b"_set_tuning_cap_pf"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__set_tuning_cap_pf) -> _WhichOneofReturnType__set_tuning_cap_pf | None: ...
+    def HasField(self, field_name: typing.Literal["_set_tuning_cap_pf", b"_set_tuning_cap_pf", "set_tuning_cap_pf", b"set_tuning_cap_pf"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_set_tuning_cap_pf", b"_set_tuning_cap_pf", "set_tuning_cap_pf", b"set_tuning_cap_pf"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_set_tuning_cap_pf", b"_set_tuning_cap_pf"]) -> typing.Literal["set_tuning_cap_pf"] | None: ...
 
-Global___AS3935_config: typing_extensions.TypeAlias = AS3935_config
+global___AS3935_config = AS3935_config

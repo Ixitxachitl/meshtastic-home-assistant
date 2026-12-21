@@ -148,7 +148,7 @@ Brown: Team.ValueType  # 14
 """
 Brown
 """
-Global___Team: typing_extensions.TypeAlias = Team
+global___Team = Team
 
 class _MemberRole:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -234,7 +234,7 @@ K9: MemberRole.ValueType  # 8
 """
 Doggo
 """
-Global___MemberRole: typing_extensions.TypeAlias = MemberRole
+global___MemberRole = MemberRole
 
 class _CotHow:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -313,7 +313,7 @@ CotHow_m_s: CotHow.ValueType  # 7
 """
 Machine simulated
 """
-Global___CotHow: typing_extensions.TypeAlias = CotHow
+global___CotHow = CotHow
 
 class _CotType:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -810,7 +810,7 @@ class _CotTypeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTy
     CotType_m_t_t: _CotType.ValueType  # 125
     """-- TAKTALK plugin shapes --
     CoT types unique to the TAKTALK ATAK plugin. Note `y-` has a literal
-    trailing dash and no second atom — that's the wire format ATAK emits
+    trailing dash and no second atom - that's the wire format ATAK emits
     for TAKTALK room broadcasts. The CotType enum encodes the literal
     string verbatim (CotType_y -> "y-") so receivers reconstruct the
     original event type byte-for-byte without consulting cot_type_str.
@@ -824,7 +824,7 @@ class _CotTypeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTy
     y-: TAKTALK room/membership broadcast. Payload carried via the
     TakTalkRoomData typed variant (sender_callsign, room_id, room_name,
     participants). The CoT type literally has a trailing dash and no
-    second atom — not a typo.
+    second atom - not a typo.
     """
 
 class CotType(_CotType, metaclass=_CotTypeEnumTypeWrapper):
@@ -1323,7 +1323,7 @@ TaskRequest typed variant.
 CotType_m_t_t: CotType.ValueType  # 125
 """-- TAKTALK plugin shapes --
 CoT types unique to the TAKTALK ATAK plugin. Note `y-` has a literal
-trailing dash and no second atom — that's the wire format ATAK emits
+trailing dash and no second atom - that's the wire format ATAK emits
 for TAKTALK room broadcasts. The CotType enum encodes the literal
 string verbatim (CotType_y -> "y-") so receivers reconstruct the
 original event type byte-for-byte without consulting cot_type_str.
@@ -1337,9 +1337,9 @@ CotType_y: CotType.ValueType  # 126
 y-: TAKTALK room/membership broadcast. Payload carried via the
 TakTalkRoomData typed variant (sender_callsign, room_id, room_name,
 participants). The CoT type literally has a trailing dash and no
-second atom — not a typo.
+second atom - not a typo.
 """
-Global___CotType: typing_extensions.TypeAlias = CotType
+global___CotType = CotType
 
 class _GeoPointSource:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -1385,7 +1385,7 @@ GeoPointSource_NETWORK: GeoPointSource.ValueType  # 3
 """
 Network/external
 """
-Global___GeoPointSource: typing_extensions.TypeAlias = GeoPointSource
+global___GeoPointSource = GeoPointSource
 
 @typing.final
 class TAKPacket(google.protobuf.message.Message):
@@ -1412,31 +1412,31 @@ class TAKPacket(google.protobuf.message.Message):
     May be compressed / truncated by the sender (EUD)
     """
     @property
-    def contact(self) -> Global___Contact:
+    def contact(self) -> global___Contact:
         """
         The contact / callsign for ATAK user
         """
 
     @property
-    def group(self) -> Global___Group:
+    def group(self) -> global___Group:
         """
         The group for ATAK user
         """
 
     @property
-    def status(self) -> Global___Status:
+    def status(self) -> global___Status:
         """
         The status of the ATAK EUD
         """
 
     @property
-    def pli(self) -> Global___PLI:
+    def pli(self) -> global___PLI:
         """
         TAK position report
         """
 
     @property
-    def chat(self) -> Global___GeoChat:
+    def chat(self) -> global___GeoChat:
         """
         ATAK GeoChat message
         """
@@ -1445,22 +1445,18 @@ class TAKPacket(google.protobuf.message.Message):
         self,
         *,
         is_compressed: builtins.bool = ...,
-        contact: Global___Contact | None = ...,
-        group: Global___Group | None = ...,
-        status: Global___Status | None = ...,
-        pli: Global___PLI | None = ...,
-        chat: Global___GeoChat | None = ...,
+        contact: global___Contact | None = ...,
+        group: global___Group | None = ...,
+        status: global___Status | None = ...,
+        pli: global___PLI | None = ...,
+        chat: global___GeoChat | None = ...,
         detail: builtins.bytes = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["chat", b"chat", "contact", b"contact", "detail", b"detail", "group", b"group", "payload_variant", b"payload_variant", "pli", b"pli", "status", b"status"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["chat", b"chat", "contact", b"contact", "detail", b"detail", "group", b"group", "is_compressed", b"is_compressed", "payload_variant", b"payload_variant", "pli", b"pli", "status", b"status"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["pli", "chat", "detail"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def HasField(self, field_name: typing.Literal["chat", b"chat", "contact", b"contact", "detail", b"detail", "group", b"group", "payload_variant", b"payload_variant", "pli", b"pli", "status", b"status"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["chat", b"chat", "contact", b"contact", "detail", b"detail", "group", b"group", "is_compressed", b"is_compressed", "payload_variant", b"payload_variant", "pli", b"pli", "status", b"status"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["pli", "chat", "detail"] | None: ...
 
-Global___TAKPacket: typing_extensions.TypeAlias = TAKPacket
+global___TAKPacket = TAKPacket
 
 @typing.final
 class GeoChat(google.protobuf.message.Message):
@@ -1527,7 +1523,7 @@ class GeoChat(google.protobuf.message.Message):
     receipt_type so receivers can match the ack back to the original
     outbound GeoChat by its event uid.
     """
-    receipt_type: Global___GeoChat.ReceiptType.ValueType
+    receipt_type: global___GeoChat.ReceiptType.ValueType
     """
     Receipt kind discriminator. See ReceiptType doc. Default ReceiptType_None
     means this is a regular chat message, not a receipt.
@@ -1572,37 +1568,25 @@ class GeoChat(google.protobuf.message.Message):
         to: builtins.str | None = ...,
         to_callsign: builtins.str | None = ...,
         receipt_for_uid: builtins.str = ...,
-        receipt_type: Global___GeoChat.ReceiptType.ValueType = ...,
+        receipt_type: global___GeoChat.ReceiptType.ValueType = ...,
         lang: builtins.str | None = ...,
         room_id: builtins.str | None = ...,
         voice_profile_id: builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_lang", b"_lang", "_room_id", b"_room_id", "_to", b"_to", "_to_callsign", b"_to_callsign", "_voice_profile_id", b"_voice_profile_id", "lang", b"lang", "room_id", b"room_id", "to", b"to", "to_callsign", b"to_callsign", "voice_profile_id", b"voice_profile_id"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_lang", b"_lang", "_room_id", b"_room_id", "_to", b"_to", "_to_callsign", b"_to_callsign", "_voice_profile_id", b"_voice_profile_id", "lang", b"lang", "message", b"message", "receipt_for_uid", b"receipt_for_uid", "receipt_type", b"receipt_type", "room_id", b"room_id", "to", b"to", "to_callsign", b"to_callsign", "voice_profile_id", b"voice_profile_id"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__lang: typing_extensions.TypeAlias = typing.Literal["lang"]
-    _WhichOneofArgType__lang: typing_extensions.TypeAlias = typing.Literal["_lang", b"_lang"]
-    _WhichOneofReturnType__room_id: typing_extensions.TypeAlias = typing.Literal["room_id"]
-    _WhichOneofArgType__room_id: typing_extensions.TypeAlias = typing.Literal["_room_id", b"_room_id"]
-    _WhichOneofReturnType__to: typing_extensions.TypeAlias = typing.Literal["to"]
-    _WhichOneofArgType__to: typing_extensions.TypeAlias = typing.Literal["_to", b"_to"]
-    _WhichOneofReturnType__to_callsign: typing_extensions.TypeAlias = typing.Literal["to_callsign"]
-    _WhichOneofArgType__to_callsign: typing_extensions.TypeAlias = typing.Literal["_to_callsign", b"_to_callsign"]
-    _WhichOneofReturnType__voice_profile_id: typing_extensions.TypeAlias = typing.Literal["voice_profile_id"]
-    _WhichOneofArgType__voice_profile_id: typing_extensions.TypeAlias = typing.Literal["_voice_profile_id", b"_voice_profile_id"]
+    def HasField(self, field_name: typing.Literal["_lang", b"_lang", "_room_id", b"_room_id", "_to", b"_to", "_to_callsign", b"_to_callsign", "_voice_profile_id", b"_voice_profile_id", "lang", b"lang", "room_id", b"room_id", "to", b"to", "to_callsign", b"to_callsign", "voice_profile_id", b"voice_profile_id"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_lang", b"_lang", "_room_id", b"_room_id", "_to", b"_to", "_to_callsign", b"_to_callsign", "_voice_profile_id", b"_voice_profile_id", "lang", b"lang", "message", b"message", "receipt_for_uid", b"receipt_for_uid", "receipt_type", b"receipt_type", "room_id", b"room_id", "to", b"to", "to_callsign", b"to_callsign", "voice_profile_id", b"voice_profile_id"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__lang) -> _WhichOneofReturnType__lang | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_lang", b"_lang"]) -> typing.Literal["lang"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__room_id) -> _WhichOneofReturnType__room_id | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_room_id", b"_room_id"]) -> typing.Literal["room_id"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__to) -> _WhichOneofReturnType__to | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_to", b"_to"]) -> typing.Literal["to"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__to_callsign) -> _WhichOneofReturnType__to_callsign | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_to_callsign", b"_to_callsign"]) -> typing.Literal["to_callsign"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__voice_profile_id) -> _WhichOneofReturnType__voice_profile_id | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_voice_profile_id", b"_voice_profile_id"]) -> typing.Literal["voice_profile_id"] | None: ...
 
-Global___GeoChat: typing_extensions.TypeAlias = GeoChat
+global___GeoChat = GeoChat
 
 @typing.final
 class Group(google.protobuf.message.Message):
@@ -1615,11 +1599,11 @@ class Group(google.protobuf.message.Message):
 
     ROLE_FIELD_NUMBER: builtins.int
     TEAM_FIELD_NUMBER: builtins.int
-    role: Global___MemberRole.ValueType
+    role: global___MemberRole.ValueType
     """
     Role of the group member
     """
-    team: Global___Team.ValueType
+    team: global___Team.ValueType
     """
     Team (color)
     Default Cyan
@@ -1627,13 +1611,12 @@ class Group(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        role: Global___MemberRole.ValueType = ...,
-        team: Global___Team.ValueType = ...,
+        role: global___MemberRole.ValueType = ...,
+        team: global___Team.ValueType = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["role", b"role", "team", b"team"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["role", b"role", "team", b"team"]) -> None: ...
 
-Global___Group: typing_extensions.TypeAlias = Group
+global___Group = Group
 
 @typing.final
 class Status(google.protobuf.message.Message):
@@ -1654,10 +1637,9 @@ class Status(google.protobuf.message.Message):
         *,
         battery: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["battery", b"battery"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["battery", b"battery"]) -> None: ...
 
-Global___Status: typing_extensions.TypeAlias = Status
+global___Status = Status
 
 @typing.final
 class Contact(google.protobuf.message.Message):
@@ -1686,10 +1668,9 @@ class Contact(google.protobuf.message.Message):
         callsign: builtins.str = ...,
         device_callsign: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["callsign", b"callsign", "device_callsign", b"device_callsign"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["callsign", b"callsign", "device_callsign", b"device_callsign"]) -> None: ...
 
-Global___Contact: typing_extensions.TypeAlias = Contact
+global___Contact = Contact
 
 @typing.final
 class PLI(google.protobuf.message.Message):
@@ -1735,10 +1716,9 @@ class PLI(google.protobuf.message.Message):
         speed: builtins.int = ...,
         course: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["altitude", b"altitude", "course", b"course", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i", "speed", b"speed"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["altitude", b"altitude", "course", b"course", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i", "speed", b"speed"]) -> None: ...
 
-Global___PLI: typing_extensions.TypeAlias = PLI
+global___PLI = PLI
 
 @typing.final
 class AircraftTrack(google.protobuf.message.Message):
@@ -1807,10 +1787,9 @@ class AircraftTrack(google.protobuf.message.Message):
         gps: builtins.bool = ...,
         cot_host_id: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["aircraft_type", b"aircraft_type", "category", b"category", "cot_host_id", b"cot_host_id", "flight", b"flight", "gps", b"gps", "icao", b"icao", "registration", b"registration", "rssi_x10", b"rssi_x10", "squawk", b"squawk"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["aircraft_type", b"aircraft_type", "category", b"category", "cot_host_id", b"cot_host_id", "flight", b"flight", "gps", b"gps", "icao", b"icao", "registration", b"registration", "rssi_x10", b"rssi_x10", "squawk", b"squawk"]) -> None: ...
 
-Global___AircraftTrack: typing_extensions.TypeAlias = AircraftTrack
+global___AircraftTrack = AircraftTrack
 
 @typing.final
 class CotGeoPoint(google.protobuf.message.Message):
@@ -1829,10 +1808,10 @@ class CotGeoPoint(google.protobuf.message.Message):
     hundred meters of the anchor has per-vertex deltas in the ±10^4 range.
     Under sint32+zigzag those encode as 2 bytes each (tag+varint), versus the
     4 bytes that sfixed32 would always require. At 32 vertices that is ~128
-    bytes of savings — the difference between fitting under the LoRa MTU or
+    bytes of savings - the difference between fitting under the LoRa MTU or
     not. Absolute coordinates (values ~10^9) would cost sint32 varint 5 bytes
     per field, which is why TAKPacketV2's top-level latitude_i / longitude_i
-    stay sfixed32 — only small values win with sint32.
+    stay sfixed32 - only small values win with sint32.
     """
 
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
@@ -1854,10 +1833,9 @@ class CotGeoPoint(google.protobuf.message.Message):
         lat_delta_i: builtins.int = ...,
         lon_delta_i: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["lat_delta_i", b"lat_delta_i", "lon_delta_i", b"lon_delta_i"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["lat_delta_i", b"lat_delta_i", "lon_delta_i", b"lon_delta_i"]) -> None: ...
 
-Global___CotGeoPoint: typing_extensions.TypeAlias = CotGeoPoint
+global___CotGeoPoint = CotGeoPoint
 
 @typing.final
 class DrawnShape(google.protobuf.message.Message):
@@ -1918,7 +1896,7 @@ class DrawnShape(google.protobuf.message.Message):
         Kind_Ellipse: DrawnShape._Kind.ValueType  # 8
         """
         u-d-c-e: Ellipse with distinct major/minor axes (same storage as
-        Kind_Circle — uses major_cm/minor_cm/angle_deg — but receivers
+        Kind_Circle - uses major_cm/minor_cm/angle_deg - but receivers
         render it as a non-circular ellipse rather than a round circle).
         """
         Kind_Vehicle2D: DrawnShape._Kind.ValueType  # 9
@@ -1973,7 +1951,7 @@ class DrawnShape(google.protobuf.message.Message):
     Kind_Ellipse: DrawnShape.Kind.ValueType  # 8
     """
     u-d-c-e: Ellipse with distinct major/minor axes (same storage as
-    Kind_Circle — uses major_cm/minor_cm/angle_deg — but receivers
+    Kind_Circle - uses major_cm/minor_cm/angle_deg - but receivers
     render it as a non-circular ellipse rather than a round circle).
     """
     Kind_Vehicle2D: DrawnShape.Kind.ValueType  # 9
@@ -1995,7 +1973,7 @@ class DrawnShape(google.protobuf.message.Message):
         DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         StyleMode_Unspecified: DrawnShape._StyleMode.ValueType  # 0
         """
-        Unspecified — receiver infers from which color fields are non-zero.
+        Unspecified - receiver infers from which color fields are non-zero.
         """
         StyleMode_StrokeOnly: DrawnShape._StyleMode.ValueType  # 1
         """
@@ -2027,7 +2005,7 @@ class DrawnShape(google.protobuf.message.Message):
 
     StyleMode_Unspecified: DrawnShape.StyleMode.ValueType  # 0
     """
-    Unspecified — receiver infers from which color fields are non-zero.
+    Unspecified - receiver infers from which color fields are non-zero.
     """
     StyleMode_StrokeOnly: DrawnShape.StyleMode.ValueType  # 1
     """
@@ -2063,11 +2041,11 @@ class DrawnShape(google.protobuf.message.Message):
     BULLSEYE_BEARING_REF_FIELD_NUMBER: builtins.int
     BULLSEYE_FLAGS_FIELD_NUMBER: builtins.int
     BULLSEYE_UID_REF_FIELD_NUMBER: builtins.int
-    kind: Global___DrawnShape.Kind.ValueType
+    kind: global___DrawnShape.Kind.ValueType
     """
     Shape kind (circle, rectangle, freeform, etc.)
     """
-    style: Global___DrawnShape.StyleMode.ValueType
+    style: global___DrawnShape.StyleMode.ValueType
     """
     Explicit stroke/fill/both discriminator. See StyleMode doc.
     """
@@ -2085,7 +2063,7 @@ class DrawnShape(google.protobuf.message.Message):
     0 and 360 are equivalent rotations. In proto3, an unset uint32 reads
     as 0, so senders should emit 0 when the angle is unspecified.
     """
-    stroke_color: Global___Team.ValueType
+    stroke_color: global___Team.ValueType
     """
     Stroke color as a named palette entry from the Team enum. If
     Unspecifed_Color, the exact ARGB is carried in stroke_argb.
@@ -2103,7 +2081,7 @@ class DrawnShape(google.protobuf.message.Message):
     Stroke weight in tenths of a unit (e.g. 30 = 3.0). Typical ATAK
     range 10..60.
     """
-    fill_color: Global___Team.ValueType
+    fill_color: global___Team.ValueType
     """
     Fill color as a named palette entry. See stroke_color docs.
     Valid only when style is FillOnly or StrokeAndFill.
@@ -2148,15 +2126,15 @@ class DrawnShape(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        kind: Global___DrawnShape.Kind.ValueType = ...,
-        style: Global___DrawnShape.StyleMode.ValueType = ...,
+        kind: global___DrawnShape.Kind.ValueType = ...,
+        style: global___DrawnShape.StyleMode.ValueType = ...,
         major_cm: builtins.int = ...,
         minor_cm: builtins.int = ...,
         angle_deg: builtins.int = ...,
-        stroke_color: Global___Team.ValueType = ...,
+        stroke_color: global___Team.ValueType = ...,
         stroke_argb: builtins.int = ...,
         stroke_weight_x10: builtins.int = ...,
-        fill_color: Global___Team.ValueType = ...,
+        fill_color: global___Team.ValueType = ...,
         fill_argb: builtins.int = ...,
         labels_on: builtins.bool = ...,
         vertex_lat_deltas: collections.abc.Iterable[builtins.int] | None = ...,
@@ -2167,10 +2145,9 @@ class DrawnShape(google.protobuf.message.Message):
         bullseye_flags: builtins.int = ...,
         bullseye_uid_ref: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["angle_deg", b"angle_deg", "bullseye_bearing_ref", b"bullseye_bearing_ref", "bullseye_distance_dm", b"bullseye_distance_dm", "bullseye_flags", b"bullseye_flags", "bullseye_uid_ref", b"bullseye_uid_ref", "fill_argb", b"fill_argb", "fill_color", b"fill_color", "kind", b"kind", "labels_on", b"labels_on", "major_cm", b"major_cm", "minor_cm", b"minor_cm", "stroke_argb", b"stroke_argb", "stroke_color", b"stroke_color", "stroke_weight_x10", b"stroke_weight_x10", "style", b"style", "truncated", b"truncated", "vertex_lat_deltas", b"vertex_lat_deltas", "vertex_lon_deltas", b"vertex_lon_deltas"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["angle_deg", b"angle_deg", "bullseye_bearing_ref", b"bullseye_bearing_ref", "bullseye_distance_dm", b"bullseye_distance_dm", "bullseye_flags", b"bullseye_flags", "bullseye_uid_ref", b"bullseye_uid_ref", "fill_argb", b"fill_argb", "fill_color", b"fill_color", "kind", b"kind", "labels_on", b"labels_on", "major_cm", b"major_cm", "minor_cm", b"minor_cm", "stroke_argb", b"stroke_argb", "stroke_color", b"stroke_color", "stroke_weight_x10", b"stroke_weight_x10", "style", b"style", "truncated", b"truncated", "vertex_lat_deltas", b"vertex_lat_deltas", "vertex_lon_deltas", b"vertex_lon_deltas"]) -> None: ...
 
-Global___DrawnShape: typing_extensions.TypeAlias = DrawnShape
+global___DrawnShape = DrawnShape
 
 @typing.final
 class Marker(google.protobuf.message.Message):
@@ -2194,7 +2171,7 @@ class Marker(google.protobuf.message.Message):
         DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         Kind_Unspecified: Marker._Kind.ValueType  # 0
         """
-        Unspecified — fall back to TAKPacketV2.cot_type_id
+        Unspecified - fall back to TAKPacketV2.cot_type_id
         """
         Kind_Spot: Marker._Kind.ValueType  # 1
         """
@@ -2256,7 +2233,7 @@ class Marker(google.protobuf.message.Message):
 
     Kind_Unspecified: Marker.Kind.ValueType  # 0
     """
-    Unspecified — fall back to TAKPacketV2.cot_type_id
+    Unspecified - fall back to TAKPacketV2.cot_type_id
     """
     Kind_Spot: Marker.Kind.ValueType  # 1
     """
@@ -2317,11 +2294,11 @@ class Marker(google.protobuf.message.Message):
     PARENT_TYPE_FIELD_NUMBER: builtins.int
     PARENT_CALLSIGN_FIELD_NUMBER: builtins.int
     ICONSET_FIELD_NUMBER: builtins.int
-    kind: Global___Marker.Kind.ValueType
+    kind: global___Marker.Kind.ValueType
     """
     Marker kind
     """
-    color: Global___Team.ValueType
+    color: global___Team.ValueType
     """
     Marker color as a named palette entry. If Unspecifed_Color, the exact
     ARGB is in color_argb.
@@ -2360,8 +2337,8 @@ class Marker(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        kind: Global___Marker.Kind.ValueType = ...,
-        color: Global___Team.ValueType = ...,
+        kind: global___Marker.Kind.ValueType = ...,
+        color: global___Team.ValueType = ...,
         color_argb: builtins.int = ...,
         readiness: builtins.bool = ...,
         parent_uid: builtins.str = ...,
@@ -2369,10 +2346,9 @@ class Marker(google.protobuf.message.Message):
         parent_callsign: builtins.str = ...,
         iconset: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["color", b"color", "color_argb", b"color_argb", "iconset", b"iconset", "kind", b"kind", "parent_callsign", b"parent_callsign", "parent_type", b"parent_type", "parent_uid", b"parent_uid", "readiness", b"readiness"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["color", b"color", "color_argb", b"color_argb", "iconset", b"iconset", "kind", b"kind", "parent_callsign", b"parent_callsign", "parent_type", b"parent_type", "parent_uid", b"parent_uid", "readiness", b"readiness"]) -> None: ...
 
-Global___Marker: typing_extensions.TypeAlias = Marker
+global___Marker = Marker
 
 @typing.final
 class RangeAndBearing(google.protobuf.message.Message):
@@ -2381,7 +2357,7 @@ class RangeAndBearing(google.protobuf.message.Message):
 
     Covers CoT type u-rb-a. The anchor position is on
     TAKPacketV2.latitude_i/longitude_i; the target endpoint is carried as a
-    CotGeoPoint — same delta-from-anchor encoding used by DrawnShape.vertices
+    CotGeoPoint - same delta-from-anchor encoding used by DrawnShape.vertices
     so a self-anchored RAB (common case) encodes in zero bytes.
     """
 
@@ -2406,7 +2382,7 @@ class RangeAndBearing(google.protobuf.message.Message):
     """
     Bearing in degrees * 100 (0..36000).
     """
-    stroke_color: Global___Team.ValueType
+    stroke_color: global___Team.ValueType
     """
     Stroke color as a Team palette entry. See DrawnShape.stroke_color doc.
     """
@@ -2419,7 +2395,7 @@ class RangeAndBearing(google.protobuf.message.Message):
     Stroke weight * 10 (e.g. 30 = 3.0).
     """
     @property
-    def anchor(self) -> Global___CotGeoPoint:
+    def anchor(self) -> global___CotGeoPoint:
         """
         Target/anchor endpoint (delta-encoded from TAKPacketV2.latitude_i/longitude_i).
         """
@@ -2427,20 +2403,18 @@ class RangeAndBearing(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        anchor: Global___CotGeoPoint | None = ...,
+        anchor: global___CotGeoPoint | None = ...,
         anchor_uid: builtins.str = ...,
         range_cm: builtins.int = ...,
         bearing_cdeg: builtins.int = ...,
-        stroke_color: Global___Team.ValueType = ...,
+        stroke_color: global___Team.ValueType = ...,
         stroke_argb: builtins.int = ...,
         stroke_weight_x10: builtins.int = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["anchor", b"anchor"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["anchor", b"anchor", "anchor_uid", b"anchor_uid", "bearing_cdeg", b"bearing_cdeg", "range_cm", b"range_cm", "stroke_argb", b"stroke_argb", "stroke_color", b"stroke_color", "stroke_weight_x10", b"stroke_weight_x10"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal["anchor", b"anchor"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["anchor", b"anchor", "anchor_uid", b"anchor_uid", "bearing_cdeg", b"bearing_cdeg", "range_cm", b"range_cm", "stroke_argb", b"stroke_argb", "stroke_color", b"stroke_color", "stroke_weight_x10", b"stroke_weight_x10"]) -> None: ...
 
-Global___RangeAndBearing: typing_extensions.TypeAlias = RangeAndBearing
+global___RangeAndBearing = RangeAndBearing
 
 @typing.final
 class Route(google.protobuf.message.Message):
@@ -2579,7 +2553,7 @@ class Route(google.protobuf.message.Message):
         Link role: 0 = waypoint (b-m-p-w), 1 = checkpoint (b-m-p-c).
         """
         @property
-        def point(self) -> Global___CotGeoPoint:
+        def point(self) -> global___CotGeoPoint:
             """
             Waypoint position (delta-encoded from TAKPacketV2.latitude_i/longitude_i).
             """
@@ -2587,15 +2561,13 @@ class Route(google.protobuf.message.Message):
         def __init__(
             self,
             *,
-            point: Global___CotGeoPoint | None = ...,
+            point: global___CotGeoPoint | None = ...,
             uid: builtins.str = ...,
             callsign: builtins.str = ...,
             link_type: builtins.int = ...,
         ) -> None: ...
-        _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["point", b"point"]
-        def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-        _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["callsign", b"callsign", "link_type", b"link_type", "point", b"point", "uid", b"uid"]
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def HasField(self, field_name: typing.Literal["point", b"point"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["callsign", b"callsign", "link_type", b"link_type", "point", b"point", "uid", b"uid"]) -> None: ...
 
     METHOD_FIELD_NUMBER: builtins.int
     DIRECTION_FIELD_NUMBER: builtins.int
@@ -2603,11 +2575,11 @@ class Route(google.protobuf.message.Message):
     STROKE_WEIGHT_X10_FIELD_NUMBER: builtins.int
     LINKS_FIELD_NUMBER: builtins.int
     TRUNCATED_FIELD_NUMBER: builtins.int
-    method: Global___Route.Method.ValueType
+    method: global___Route.Method.ValueType
     """
     Travel method
     """
-    direction: Global___Route.Direction.ValueType
+    direction: global___Route.Direction.ValueType
     """
     Direction (infil/exfil)
     """
@@ -2624,7 +2596,7 @@ class Route(google.protobuf.message.Message):
     True if the sender truncated `links` to fit the pool.
     """
     @property
-    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Route.Link]:
+    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___Route.Link]:
         """
         Ordered list of route control points. Capped at 16.
         """
@@ -2632,17 +2604,16 @@ class Route(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        method: Global___Route.Method.ValueType = ...,
-        direction: Global___Route.Direction.ValueType = ...,
+        method: global___Route.Method.ValueType = ...,
+        direction: global___Route.Direction.ValueType = ...,
         prefix: builtins.str = ...,
         stroke_weight_x10: builtins.int = ...,
-        links: collections.abc.Iterable[Global___Route.Link] | None = ...,
+        links: collections.abc.Iterable[global___Route.Link] | None = ...,
         truncated: builtins.bool = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["direction", b"direction", "links", b"links", "method", b"method", "prefix", b"prefix", "stroke_weight_x10", b"stroke_weight_x10", "truncated", b"truncated"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["direction", b"direction", "links", b"links", "method", b"method", "prefix", b"prefix", "stroke_weight_x10", b"stroke_weight_x10", "truncated", b"truncated"]) -> None: ...
 
-Global___Route: typing_extensions.TypeAlias = Route
+global___Route = Route
 
 @typing.final
 class CasevacReport(google.protobuf.message.Message):
@@ -2784,7 +2755,7 @@ class CasevacReport(google.protobuf.message.Message):
     ENEMY_FIELD_NUMBER: builtins.int
     HLZ_REMARKS_FIELD_NUMBER: builtins.int
     ZMIST_FIELD_NUMBER: builtins.int
-    precedence: Global___CasevacReport.Precedence.ValueType
+    precedence: global___CasevacReport.Precedence.ValueType
     """
     Line 3: precedence / urgency.
     """
@@ -2805,11 +2776,11 @@ class CasevacReport(google.protobuf.message.Message):
     """
     Line 5: number of ambulatory (walking-wounded) patients.
     """
-    security: Global___CasevacReport.Security.ValueType
+    security: global___CasevacReport.Security.ValueType
     """
     Line 6: security situation at the PZ.
     """
-    hlz_marking: Global___CasevacReport.HlzMarking.ValueType
+    hlz_marking: global___CasevacReport.HlzMarking.ValueType
     """
     Line 7: HLZ marking method.
     """
@@ -2842,7 +2813,7 @@ class CasevacReport(google.protobuf.message.Message):
     "Victor 6"). Capped tight in options.
     """
     title: builtins.str
-    """--- v2.x medline extensions (tags 16–33) --------------------------------
+    """--- v2.x medline extensions (tags 16-33) --------------------------------
 
     Fields 16+ cost a 2-byte tag instead of 1 byte, but they're usually
     sparse so the on-wire delta is modest when most stay unset. A fully
@@ -2859,14 +2830,14 @@ class CasevacReport(google.protobuf.message.Message):
     """
     medline_remarks: builtins.str
     """
-    Primary medline free-text — the single most clinically important line
+    Primary medline free-text - the single most clinically important line
     on a MEDLINE form (e.g. "2 urgent litter patients, smoke on approach").
     MUST be preserved under MTU pressure as long as any casevac is sent.
     """
     urgent_count: builtins.int
     """
     Line 3 (newer ATAK format): patient counts by precedence level.
-    Coexists with the enum-style `precedence` field (tag 1) — older ATAK
+    Coexists with the enum-style `precedence` field (tag 1) - older ATAK
     emits a single enum, newer ATAK emits these counts, and both can be
     set simultaneously. Senders populate whichever style(s) the source
     XML had; receivers prefer counts when non-zero.
@@ -2932,10 +2903,10 @@ class CasevacReport(google.protobuf.message.Message):
     (e.g. "Primary HLZ is soccer field").
     """
     @property
-    def zmist(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ZMistEntry]:
+    def zmist(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___ZMistEntry]:
         """
         Per-patient clinical records. Each entry is one patient's ZMIST card
-        (Zap number / Mechanism / Injuries / Signs / Treatment). Repeatable —
+        (Zap number / Mechanism / Injuries / Signs / Treatment). Repeatable -
         a mass-casualty event can carry 1-6 entries in practice, limited by
         the 237 B LoRa MTU.
         """
@@ -2943,12 +2914,12 @@ class CasevacReport(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        precedence: Global___CasevacReport.Precedence.ValueType = ...,
+        precedence: global___CasevacReport.Precedence.ValueType = ...,
         equipment_flags: builtins.int = ...,
         litter_patients: builtins.int = ...,
         ambulatory_patients: builtins.int = ...,
-        security: Global___CasevacReport.Security.ValueType = ...,
-        hlz_marking: Global___CasevacReport.HlzMarking.ValueType = ...,
+        security: global___CasevacReport.Security.ValueType = ...,
+        hlz_marking: global___CasevacReport.HlzMarking.ValueType = ...,
         zone_marker: builtins.str = ...,
         us_military: builtins.int = ...,
         us_civilian: builtins.int = ...,
@@ -2975,17 +2946,16 @@ class CasevacReport(google.protobuf.message.Message):
         friendlies: builtins.str = ...,
         enemy: builtins.str = ...,
         hlz_remarks: builtins.str = ...,
-        zmist: collections.abc.Iterable[Global___ZMistEntry] | None = ...,
+        zmist: collections.abc.Iterable[global___ZMistEntry] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["ambulatory_patients", b"ambulatory_patients", "child", b"child", "convenience_count", b"convenience_count", "enemy", b"enemy", "epw", b"epw", "equipment_detail", b"equipment_detail", "equipment_flags", b"equipment_flags", "frequency", b"frequency", "friendlies", b"friendlies", "hlz_marking", b"hlz_marking", "hlz_remarks", b"hlz_remarks", "litter_patients", b"litter_patients", "marked_by", b"marked_by", "medline_remarks", b"medline_remarks", "non_us_civilian", b"non_us_civilian", "non_us_military", b"non_us_military", "obstacles", b"obstacles", "precedence", b"precedence", "priority_count", b"priority_count", "routine_count", b"routine_count", "security", b"security", "terrain_flags", b"terrain_flags", "terrain_other_detail", b"terrain_other_detail", "terrain_slope_dir", b"terrain_slope_dir", "title", b"title", "urgent_count", b"urgent_count", "urgent_surgical_count", b"urgent_surgical_count", "us_civilian", b"us_civilian", "us_military", b"us_military", "winds_are_from", b"winds_are_from", "zmist", b"zmist", "zone_marker", b"zone_marker", "zone_protected_coord", b"zone_protected_coord"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["ambulatory_patients", b"ambulatory_patients", "child", b"child", "convenience_count", b"convenience_count", "enemy", b"enemy", "epw", b"epw", "equipment_detail", b"equipment_detail", "equipment_flags", b"equipment_flags", "frequency", b"frequency", "friendlies", b"friendlies", "hlz_marking", b"hlz_marking", "hlz_remarks", b"hlz_remarks", "litter_patients", b"litter_patients", "marked_by", b"marked_by", "medline_remarks", b"medline_remarks", "non_us_civilian", b"non_us_civilian", "non_us_military", b"non_us_military", "obstacles", b"obstacles", "precedence", b"precedence", "priority_count", b"priority_count", "routine_count", b"routine_count", "security", b"security", "terrain_flags", b"terrain_flags", "terrain_other_detail", b"terrain_other_detail", "terrain_slope_dir", b"terrain_slope_dir", "title", b"title", "urgent_count", b"urgent_count", "urgent_surgical_count", b"urgent_surgical_count", "us_civilian", b"us_civilian", "us_military", b"us_military", "winds_are_from", b"winds_are_from", "zmist", b"zmist", "zone_marker", b"zone_marker", "zone_protected_coord", b"zone_protected_coord"]) -> None: ...
 
-Global___CasevacReport: typing_extensions.TypeAlias = CasevacReport
+global___CasevacReport = CasevacReport
 
 @typing.final
 class ZMistEntry(google.protobuf.message.Message):
     """
-    Per-patient clinical summary record — one entry per patient in a CASEVAC.
+    Per-patient clinical summary record - one entry per patient in a CASEVAC.
     Maps directly to ATAK's <zMist> child element inside <zMistsMap>.
     All fields are optional free-text; senders populate what they have.
     """
@@ -3004,7 +2974,7 @@ class ZMistEntry(google.protobuf.message.Message):
     """
     z: builtins.str
     """
-    Zap number — unique patient tracking ID (often a terse code like
+    Zap number - unique patient tracking ID (often a terse code like
     "Gunshot" or a serial).
     """
     m: builtins.str
@@ -3033,10 +3003,9 @@ class ZMistEntry(google.protobuf.message.Message):
         s: builtins.str = ...,
         t: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["i", b"i", "m", b"m", "s", b"s", "t", b"t", "title", b"title", "z", b"z"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["i", b"i", "m", b"m", "s", b"s", "t", b"t", "title", b"title", "z", b"z"]) -> None: ...
 
-Global___ZMistEntry: typing_extensions.TypeAlias = ZMistEntry
+global___ZMistEntry = ZMistEntry
 
 @typing.final
 class EmergencyAlert(google.protobuf.message.Message):
@@ -3090,7 +3059,7 @@ class EmergencyAlert(google.protobuf.message.Message):
     TYPE_FIELD_NUMBER: builtins.int
     AUTHORING_UID_FIELD_NUMBER: builtins.int
     CANCEL_REFERENCE_UID_FIELD_NUMBER: builtins.int
-    type: Global___EmergencyAlert.Type.ValueType
+    type: global___EmergencyAlert.Type.ValueType
     """
     Alert discriminator.
     """
@@ -3108,14 +3077,13 @@ class EmergencyAlert(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        type: Global___EmergencyAlert.Type.ValueType = ...,
+        type: global___EmergencyAlert.Type.ValueType = ...,
         authoring_uid: builtins.str = ...,
         cancel_reference_uid: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["authoring_uid", b"authoring_uid", "cancel_reference_uid", b"cancel_reference_uid", "type", b"type"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["authoring_uid", b"authoring_uid", "cancel_reference_uid", b"cancel_reference_uid", "type", b"type"]) -> None: ...
 
-Global___EmergencyAlert: typing_extensions.TypeAlias = EmergencyAlert
+global___EmergencyAlert = EmergencyAlert
 
 @typing.final
 class TaskRequest(google.protobuf.message.Message):
@@ -3127,7 +3095,7 @@ class TaskRequest(google.protobuf.message.Message):
     creation time; the fields below carry structured metadata the raw-detail
     fallback currently loses.
 
-    Fields are deliberately lean — this variant is closer to the MTU ceiling
+    Fields are deliberately lean - this variant is closer to the MTU ceiling
     than the others, so every string is capped in options.
     """
 
@@ -3203,8 +3171,8 @@ class TaskRequest(google.protobuf.message.Message):
     """
     UID of the assigned unit. Empty = unassigned / broadcast task.
     """
-    priority: Global___TaskRequest.Priority.ValueType
-    status: Global___TaskRequest.Status.ValueType
+    priority: global___TaskRequest.Priority.ValueType
+    status: global___TaskRequest.Status.ValueType
     note: builtins.str
     """
     Optional short note (reason, constraints, grid reference). Capped
@@ -3216,21 +3184,20 @@ class TaskRequest(google.protobuf.message.Message):
         task_type: builtins.str = ...,
         target_uid: builtins.str = ...,
         assignee_uid: builtins.str = ...,
-        priority: Global___TaskRequest.Priority.ValueType = ...,
-        status: Global___TaskRequest.Status.ValueType = ...,
+        priority: global___TaskRequest.Priority.ValueType = ...,
+        status: global___TaskRequest.Status.ValueType = ...,
         note: builtins.str = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["assignee_uid", b"assignee_uid", "note", b"note", "priority", b"priority", "status", b"status", "target_uid", b"target_uid", "task_type", b"task_type"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["assignee_uid", b"assignee_uid", "note", b"note", "priority", b"priority", "status", b"status", "target_uid", b"target_uid", "task_type", b"task_type"]) -> None: ...
 
-Global___TaskRequest: typing_extensions.TypeAlias = TaskRequest
+global___TaskRequest = TaskRequest
 
 @typing.final
 class TAKEnvironment(google.protobuf.message.Message):
     """
     Weather annotation from <environment> CoT detail element.
 
-    Attaches to any TAKPacketV2 regardless of payload_variant — an Aircraft,
+    Attaches to any TAKPacketV2 regardless of payload_variant - an Aircraft,
     PLI, or Marker can all carry observed conditions at the emitting station.
     ATAK-CIV ships an XSD for <environment> but no dedicated handler, so the
     element round-trips through the generic detail pipeline; this message
@@ -3239,7 +3206,7 @@ class TAKEnvironment(google.protobuf.message.Message):
     Target wire cost: ~6-8 bytes compressed with a fully populated instance.
 
     Named `TAKEnvironment` (not just `Environment`) because the bare name
-    collides with `SwiftUI.Environment` — every SwiftUI view in a consuming
+    collides with `SwiftUI.Environment` - every SwiftUI view in a consuming
     iOS app uses the `@Environment` property wrapper, and importing the
     generated proto module would make `Environment` ambiguous in every one
     of those files. The `TAK` prefix matches the convention used by the
@@ -3276,10 +3243,9 @@ class TAKEnvironment(google.protobuf.message.Message):
         wind_direction_deg: builtins.int = ...,
         wind_speed_cm_s: builtins.int = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["temperature_c_x10", b"temperature_c_x10", "wind_direction_deg", b"wind_direction_deg", "wind_speed_cm_s", b"wind_speed_cm_s"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["temperature_c_x10", b"temperature_c_x10", "wind_direction_deg", b"wind_direction_deg", "wind_speed_cm_s", b"wind_speed_cm_s"]) -> None: ...
 
-Global___TAKEnvironment: typing_extensions.TypeAlias = TAKEnvironment
+global___TAKEnvironment = TAKEnvironment
 
 @typing.final
 class SensorFov(google.protobuf.message.Message):
@@ -3293,7 +3259,7 @@ class SensorFov(google.protobuf.message.Message):
     The receiving ATAK client restores those from its own defaults, same as
     every other CoT carried over Meshtastic today.
 
-    Attaches to any TAKPacketV2 — a PLI with a sensor on the operator's head,
+    Attaches to any TAKPacketV2 - a PLI with a sensor on the operator's head,
     an Aircraft with a FLIR turret, a Marker dropped on a UAV.
     Target wire cost: ~7-14 bytes compressed (dominated by model string).
     """
@@ -3347,7 +3313,7 @@ class SensorFov(google.protobuf.message.Message):
     ELEVATION_DEG_FIELD_NUMBER: builtins.int
     ROLL_DEG_FIELD_NUMBER: builtins.int
     MODEL_FIELD_NUMBER: builtins.int
-    type: Global___SensorFov.SensorType.ValueType
+    type: global___SensorFov.SensorType.ValueType
     azimuth_deg: builtins.int
     """
     Azimuth in whole degrees, 0-359. "Pointing direction" of the cone axis,
@@ -3357,7 +3323,7 @@ class SensorFov(google.protobuf.message.Message):
     range_m: builtins.int
     """
     Maximum range of the cone in meters.
-    Optional — if unset, receivers should use the ATAK-CIV default of 100m.
+    Optional - if unset, receivers should use the ATAK-CIV default of 100m.
     """
     fov_horizontal_deg: builtins.int
     """
@@ -3367,7 +3333,7 @@ class SensorFov(google.protobuf.message.Message):
     fov_vertical_deg: builtins.int
     """
     Vertical field of view in whole degrees. ATAK-CIV default is 45°.
-    Optional — a value of 0 means "not set / use horizontal FOV".
+    Optional - a value of 0 means "not set / use horizontal FOV".
     """
     elevation_deg: builtins.int
     """
@@ -3377,17 +3343,17 @@ class SensorFov(google.protobuf.message.Message):
     roll_deg: builtins.int
     """
     Roll (camera tilt) in whole degrees, -180 to +180.
-    Optional — use 0 if the sensor doesn't track roll.
+    Optional - use 0 if the sensor doesn't track roll.
     """
     model: builtins.str
     """
     Free-form device model identifier, e.g. "FLIR-Boson-640", "SEEK".
-    Optional — empty string means "unknown model" (ATAK-CIV default).
+    Optional - empty string means "unknown model" (ATAK-CIV default).
     """
     def __init__(
         self,
         *,
-        type: Global___SensorFov.SensorType.ValueType = ...,
+        type: global___SensorFov.SensorType.ValueType = ...,
         azimuth_deg: builtins.int = ...,
         range_m: builtins.int | None = ...,
         fov_horizontal_deg: builtins.int = ...,
@@ -3396,15 +3362,11 @@ class SensorFov(google.protobuf.message.Message):
         roll_deg: builtins.int = ...,
         model: builtins.str = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_range_m", b"_range_m", "range_m", b"range_m"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_range_m", b"_range_m", "azimuth_deg", b"azimuth_deg", "elevation_deg", b"elevation_deg", "fov_horizontal_deg", b"fov_horizontal_deg", "fov_vertical_deg", b"fov_vertical_deg", "model", b"model", "range_m", b"range_m", "roll_deg", b"roll_deg", "type", b"type"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__range_m: typing_extensions.TypeAlias = typing.Literal["range_m"]
-    _WhichOneofArgType__range_m: typing_extensions.TypeAlias = typing.Literal["_range_m", b"_range_m"]
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__range_m) -> _WhichOneofReturnType__range_m | None: ...
+    def HasField(self, field_name: typing.Literal["_range_m", b"_range_m", "range_m", b"range_m"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_range_m", b"_range_m", "azimuth_deg", b"azimuth_deg", "elevation_deg", b"elevation_deg", "fov_horizontal_deg", b"fov_horizontal_deg", "fov_vertical_deg", b"fov_vertical_deg", "model", b"model", "range_m", b"range_m", "roll_deg", b"roll_deg", "type", b"type"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_range_m", b"_range_m"]) -> typing.Literal["range_m"] | None: ...
 
-Global___SensorFov: typing_extensions.TypeAlias = SensorFov
+global___SensorFov = SensorFov
 
 @typing.final
 class TakTalkMessage(google.protobuf.message.Message):
@@ -3412,7 +3374,7 @@ class TakTalkMessage(google.protobuf.message.Message):
     TAKTALK chat message payload (CoT type m-t-t).
 
     TAKTALK is an ATAK plugin for voice + text team messaging. The voice
-    audio stream goes over UDP/RTP and is NOT carried by the mesh — only
+    audio stream goes over UDP/RTP and is NOT carried by the mesh - only
     the text envelope (this message) is. `from_voice` marks messages sent
     via push-to-talk speech-to-text so receivers can render a mic icon
     next to the text.
@@ -3462,10 +3424,9 @@ class TakTalkMessage(google.protobuf.message.Message):
         lang: builtins.str = ...,
         from_voice: builtins.bool = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["chatroom_id", b"chatroom_id", "from_voice", b"from_voice", "lang", b"lang", "text", b"text"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["chatroom_id", b"chatroom_id", "from_voice", b"from_voice", "lang", b"lang", "text", b"text"]) -> None: ...
 
-Global___TakTalkMessage: typing_extensions.TypeAlias = TakTalkMessage
+global___TakTalkMessage = TakTalkMessage
 
 @typing.final
 class TakTalkRoomData(google.protobuf.message.Message):
@@ -3475,7 +3436,7 @@ class TakTalkRoomData(google.protobuf.message.Message):
     Announces a TAKTALK chatroom's friendly name and roster so peers can
     resolve room UUIDs (used in TakTalkMessage.chatroom_id and
     GeoChat.room_id) to a display name and participant list. Not a chat
-    message itself — these events are emitted by TAKTALK when rooms are
+    message itself - these events are emitted by TAKTALK when rooms are
     created or memberships change.
     """
 
@@ -3520,10 +3481,9 @@ class TakTalkRoomData(google.protobuf.message.Message):
         room_name: builtins.str = ...,
         participants: collections.abc.Iterable[builtins.str] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["participants", b"participants", "room_id", b"room_id", "room_name", b"room_name", "sender_callsign", b"sender_callsign"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["participants", b"participants", "room_id", b"room_id", "room_name", b"room_name", "sender_callsign", b"sender_callsign"]) -> None: ...
 
-Global___TakTalkRoomData: typing_extensions.TypeAlias = TakTalkRoomData
+global___TakTalkRoomData = TakTalkRoomData
 
 @typing.final
 class Marti(google.protobuf.message.Message):
@@ -3552,7 +3512,7 @@ class Marti(google.protobuf.message.Message):
         primary-vs-cc distinction the same way ATAK does.
 
         If dest_callsign is [TAKPacketV2.callsign] (self-addressed, unusual but
-        legal — e.g. ATAK echoing back to its own room), the builder still emits
+        legal - e.g. ATAK echoing back to its own room), the builder still emits
         the element so loopback shapes round-trip cleanly.
         """
 
@@ -3561,10 +3521,9 @@ class Marti(google.protobuf.message.Message):
         *,
         dest_callsign: collections.abc.Iterable[builtins.str] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["dest_callsign", b"dest_callsign"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal["dest_callsign", b"dest_callsign"]) -> None: ...
 
-Global___Marti: typing_extensions.TypeAlias = Marti
+global___Marti = Marti
 
 @typing.final
 class TAKPacketV2(google.protobuf.message.Message):
@@ -3603,6 +3562,7 @@ class TAKPacketV2(google.protobuf.message.Message):
     REMARKS_FIELD_NUMBER: builtins.int
     ENVIRONMENT_FIELD_NUMBER: builtins.int
     SENSOR_FOV_FIELD_NUMBER: builtins.int
+    START_EPOCH_LO14_FIELD_NUMBER: builtins.int
     MARTI_FIELD_NUMBER: builtins.int
     CHAT_FIELD_NUMBER: builtins.int
     AIRCRAFT_FIELD_NUMBER: builtins.int
@@ -3616,12 +3576,12 @@ class TAKPacketV2(google.protobuf.message.Message):
     TASK_FIELD_NUMBER: builtins.int
     TAKTALK_FIELD_NUMBER: builtins.int
     TAKTALK_ROOM_FIELD_NUMBER: builtins.int
-    cot_type_id: Global___CotType.ValueType
+    cot_type_id: global___CotType.ValueType
     """
     Well-known CoT event type enum.
     Use CotType_Other with cot_type_str for unknown types.
     """
-    how: Global___CotHow.ValueType
+    how: global___CotHow.ValueType
     """
     How the coordinates were generated
     """
@@ -3629,11 +3589,11 @@ class TAKPacketV2(google.protobuf.message.Message):
     """
     Callsign
     """
-    team: Global___Team.ValueType
+    team: global___Team.ValueType
     """
     Team color assignment
     """
-    role: Global___MemberRole.ValueType
+    role: global___MemberRole.ValueType
     """
     Role of the group member
     """
@@ -3668,11 +3628,11 @@ class TAKPacketV2(google.protobuf.message.Message):
     """
     Battery level 0-100
     """
-    geo_src: Global___GeoPointSource.ValueType
+    geo_src: global___GeoPointSource.ValueType
     """
     Geopoint source
     """
-    alt_src: Global___GeoPointSource.ValueType
+    alt_src: global___GeoPointSource.ValueType
     """
     Altitude source
     """
@@ -3724,6 +3684,14 @@ class TAKPacketV2(google.protobuf.message.Message):
     GeoChat messages carry their text in GeoChat.message instead.
     Empty string (proto3 default) means no remarks were present.
     """
+    start_epoch_lo14: builtins.int
+    """
+    Low 14 bits of the event's `start` time, as epoch seconds UTC. 14 bits rather
+    than a full timestamp, so the field costs 4 bytes on the wire instead of 7.
+    Order and deduplicates packets from a single sender. Valid only when within an
+    hour of current wall time. `optional` is deliberate. It costs essentially
+    nothing and distinguishes "sender did not populate this" from a legitimate zero.
+    """
     raw_detail: builtins.bytes
     """
     Generic CoT detail XML for unmapped types. Kept as a fallback for CoT
@@ -3731,11 +3699,11 @@ class TAKPacketV2(google.protobuf.message.Message):
     tools, and routes have dedicated variants below and should not land here.
     """
     @property
-    def environment(self) -> Global___TAKEnvironment:
+    def environment(self) -> global___TAKEnvironment:
         """--- Sensor / environment annotations ----------------------------------
 
         Both fields are OPTIONAL and attach to any payload_variant. They
-        describe observed conditions at the emitting station — a PLI with
+        describe observed conditions at the emitting station - a PLI with
         environment data, an Aircraft with a sensor cone, a Marker with both.
         Absent by default; presence is signaled by the message being non-null.
 
@@ -3746,13 +3714,13 @@ class TAKPacketV2(google.protobuf.message.Message):
         """
 
     @property
-    def sensor_fov(self) -> Global___SensorFov:
+    def sensor_fov(self) -> global___SensorFov:
         """
         Sensor field-of-view cone (camera, FLIR, laser, etc.). From <sensor>.
         """
 
     @property
-    def marti(self) -> Global___Marti:
+    def marti(self) -> global___Marti:
         """
         Directed-routing recipient list (CoT <marti><dest callsign='X'/>…</marti>).
         Empty / unset = broadcast to all peers (the default for situational-awareness
@@ -3765,63 +3733,63 @@ class TAKPacketV2(google.protobuf.message.Message):
         """
 
     @property
-    def chat(self) -> Global___GeoChat:
+    def chat(self) -> global___GeoChat:
         """
         ATAK GeoChat message
         """
 
     @property
-    def aircraft(self) -> Global___AircraftTrack:
+    def aircraft(self) -> global___AircraftTrack:
         """
         Aircraft track data (ADS-B, military air)
         """
 
     @property
-    def shape(self) -> Global___DrawnShape:
+    def shape(self) -> global___DrawnShape:
         """
         User-drawn tactical graphic: circle, rectangle, polygon, polyline,
         telestration, ranging circle, or bullseye. See DrawnShape.
         """
 
     @property
-    def marker(self) -> Global___Marker:
+    def marker(self) -> global___Marker:
         """
         Fixed point of interest: spot marker, waypoint, checkpoint, 2525
         symbol, or custom icon. See Marker.
         """
 
     @property
-    def rab(self) -> Global___RangeAndBearing:
+    def rab(self) -> global___RangeAndBearing:
         """
         Range and bearing measurement line. See RangeAndBearing.
         """
 
     @property
-    def route(self) -> Global___Route:
+    def route(self) -> global___Route:
         """
         Named route with ordered waypoints and control points. See Route.
         """
 
     @property
-    def casevac(self) -> Global___CasevacReport:
+    def casevac(self) -> global___CasevacReport:
         """
         9-line MEDEVAC request. See CasevacReport.
         """
 
     @property
-    def emergency(self) -> Global___EmergencyAlert:
+    def emergency(self) -> global___EmergencyAlert:
         """
         Emergency beacon / 911 alert. See EmergencyAlert.
         """
 
     @property
-    def task(self) -> Global___TaskRequest:
+    def task(self) -> global___TaskRequest:
         """
         Task / engage request. See TaskRequest.
         """
 
     @property
-    def taktalk(self) -> Global___TakTalkMessage:
+    def taktalk(self) -> global___TakTalkMessage:
         """
         TAKTALK chat message (CoT type m-t-t). See TakTalkMessage.
         Voice audio itself rides UDP/RTP outside the mesh; this carries the
@@ -3829,7 +3797,7 @@ class TAKPacketV2(google.protobuf.message.Message):
         """
 
     @property
-    def taktalk_room(self) -> Global___TakTalkRoomData:
+    def taktalk_room(self) -> global___TakTalkRoomData:
         """
         TAKTALK room/membership broadcast (CoT type y-). See TakTalkRoomData.
         Resolves room UUIDs (used in TakTalkMessage.chatroom_id and
@@ -3839,19 +3807,19 @@ class TAKPacketV2(google.protobuf.message.Message):
     def __init__(
         self,
         *,
-        cot_type_id: Global___CotType.ValueType = ...,
-        how: Global___CotHow.ValueType = ...,
+        cot_type_id: global___CotType.ValueType = ...,
+        how: global___CotHow.ValueType = ...,
         callsign: builtins.str = ...,
-        team: Global___Team.ValueType = ...,
-        role: Global___MemberRole.ValueType = ...,
+        team: global___Team.ValueType = ...,
+        role: global___MemberRole.ValueType = ...,
         latitude_i: builtins.int = ...,
         longitude_i: builtins.int = ...,
         altitude: builtins.int = ...,
         speed: builtins.int = ...,
         course: builtins.int = ...,
         battery: builtins.int = ...,
-        geo_src: Global___GeoPointSource.ValueType = ...,
-        alt_src: Global___GeoPointSource.ValueType = ...,
+        geo_src: global___GeoPointSource.ValueType = ...,
+        alt_src: global___GeoPointSource.ValueType = ...,
         uid: builtins.str = ...,
         device_callsign: builtins.str = ...,
         stale_seconds: builtins.int = ...,
@@ -3863,41 +3831,34 @@ class TAKPacketV2(google.protobuf.message.Message):
         phone: builtins.str = ...,
         cot_type_str: builtins.str = ...,
         remarks: builtins.str = ...,
-        environment: Global___TAKEnvironment | None = ...,
-        sensor_fov: Global___SensorFov | None = ...,
-        marti: Global___Marti | None = ...,
-        chat: Global___GeoChat | None = ...,
-        aircraft: Global___AircraftTrack | None = ...,
+        environment: global___TAKEnvironment | None = ...,
+        sensor_fov: global___SensorFov | None = ...,
+        start_epoch_lo14: builtins.int | None = ...,
+        marti: global___Marti | None = ...,
+        chat: global___GeoChat | None = ...,
+        aircraft: global___AircraftTrack | None = ...,
         raw_detail: builtins.bytes = ...,
-        shape: Global___DrawnShape | None = ...,
-        marker: Global___Marker | None = ...,
-        rab: Global___RangeAndBearing | None = ...,
-        route: Global___Route | None = ...,
-        casevac: Global___CasevacReport | None = ...,
-        emergency: Global___EmergencyAlert | None = ...,
-        task: Global___TaskRequest | None = ...,
-        taktalk: Global___TakTalkMessage | None = ...,
-        taktalk_room: Global___TakTalkRoomData | None = ...,
+        shape: global___DrawnShape | None = ...,
+        marker: global___Marker | None = ...,
+        rab: global___RangeAndBearing | None = ...,
+        route: global___Route | None = ...,
+        casevac: global___CasevacReport | None = ...,
+        emergency: global___EmergencyAlert | None = ...,
+        task: global___TaskRequest | None = ...,
+        taktalk: global___TakTalkMessage | None = ...,
+        taktalk_room: global___TakTalkRoomData | None = ...,
     ) -> None: ...
-    _HasFieldArgType: typing_extensions.TypeAlias = typing.Literal["_environment", b"_environment", "_marti", b"_marti", "_sensor_fov", b"_sensor_fov", "aircraft", b"aircraft", "casevac", b"casevac", "chat", b"chat", "emergency", b"emergency", "environment", b"environment", "marker", b"marker", "marti", b"marti", "payload_variant", b"payload_variant", "rab", b"rab", "raw_detail", b"raw_detail", "route", b"route", "sensor_fov", b"sensor_fov", "shape", b"shape", "taktalk", b"taktalk", "taktalk_room", b"taktalk_room", "task", b"task"]
-    def HasField(self, field_name: _HasFieldArgType) -> builtins.bool: ...
-    _ClearFieldArgType: typing_extensions.TypeAlias = typing.Literal["_environment", b"_environment", "_marti", b"_marti", "_sensor_fov", b"_sensor_fov", "aircraft", b"aircraft", "alt_src", b"alt_src", "altitude", b"altitude", "battery", b"battery", "callsign", b"callsign", "casevac", b"casevac", "chat", b"chat", "cot_type_id", b"cot_type_id", "cot_type_str", b"cot_type_str", "course", b"course", "device_callsign", b"device_callsign", "emergency", b"emergency", "endpoint", b"endpoint", "environment", b"environment", "geo_src", b"geo_src", "how", b"how", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i", "marker", b"marker", "marti", b"marti", "payload_variant", b"payload_variant", "phone", b"phone", "rab", b"rab", "raw_detail", b"raw_detail", "remarks", b"remarks", "role", b"role", "route", b"route", "sensor_fov", b"sensor_fov", "shape", b"shape", "speed", b"speed", "stale_seconds", b"stale_seconds", "tak_device", b"tak_device", "tak_os", b"tak_os", "tak_platform", b"tak_platform", "tak_version", b"tak_version", "taktalk", b"taktalk", "taktalk_room", b"taktalk_room", "task", b"task", "team", b"team", "uid", b"uid"]
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__environment: typing_extensions.TypeAlias = typing.Literal["environment"]
-    _WhichOneofArgType__environment: typing_extensions.TypeAlias = typing.Literal["_environment", b"_environment"]
-    _WhichOneofReturnType__marti: typing_extensions.TypeAlias = typing.Literal["marti"]
-    _WhichOneofArgType__marti: typing_extensions.TypeAlias = typing.Literal["_marti", b"_marti"]
-    _WhichOneofReturnType__sensor_fov: typing_extensions.TypeAlias = typing.Literal["sensor_fov"]
-    _WhichOneofArgType__sensor_fov: typing_extensions.TypeAlias = typing.Literal["_sensor_fov", b"_sensor_fov"]
-    _WhichOneofReturnType_payload_variant: typing_extensions.TypeAlias = typing.Literal["chat", "aircraft", "raw_detail", "shape", "marker", "rab", "route", "casevac", "emergency", "task", "taktalk", "taktalk_room"]
-    _WhichOneofArgType_payload_variant: typing_extensions.TypeAlias = typing.Literal["payload_variant", b"payload_variant"]
+    def HasField(self, field_name: typing.Literal["_environment", b"_environment", "_marti", b"_marti", "_sensor_fov", b"_sensor_fov", "_start_epoch_lo14", b"_start_epoch_lo14", "aircraft", b"aircraft", "casevac", b"casevac", "chat", b"chat", "emergency", b"emergency", "environment", b"environment", "marker", b"marker", "marti", b"marti", "payload_variant", b"payload_variant", "rab", b"rab", "raw_detail", b"raw_detail", "route", b"route", "sensor_fov", b"sensor_fov", "shape", b"shape", "start_epoch_lo14", b"start_epoch_lo14", "taktalk", b"taktalk", "taktalk_room", b"taktalk_room", "task", b"task"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_environment", b"_environment", "_marti", b"_marti", "_sensor_fov", b"_sensor_fov", "_start_epoch_lo14", b"_start_epoch_lo14", "aircraft", b"aircraft", "alt_src", b"alt_src", "altitude", b"altitude", "battery", b"battery", "callsign", b"callsign", "casevac", b"casevac", "chat", b"chat", "cot_type_id", b"cot_type_id", "cot_type_str", b"cot_type_str", "course", b"course", "device_callsign", b"device_callsign", "emergency", b"emergency", "endpoint", b"endpoint", "environment", b"environment", "geo_src", b"geo_src", "how", b"how", "latitude_i", b"latitude_i", "longitude_i", b"longitude_i", "marker", b"marker", "marti", b"marti", "payload_variant", b"payload_variant", "phone", b"phone", "rab", b"rab", "raw_detail", b"raw_detail", "remarks", b"remarks", "role", b"role", "route", b"route", "sensor_fov", b"sensor_fov", "shape", b"shape", "speed", b"speed", "stale_seconds", b"stale_seconds", "start_epoch_lo14", b"start_epoch_lo14", "tak_device", b"tak_device", "tak_os", b"tak_os", "tak_platform", b"tak_platform", "tak_version", b"tak_version", "taktalk", b"taktalk", "taktalk_room", b"taktalk_room", "task", b"task", "team", b"team", "uid", b"uid"]) -> None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__environment) -> _WhichOneofReturnType__environment | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_environment", b"_environment"]) -> typing.Literal["environment"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__marti) -> _WhichOneofReturnType__marti | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_marti", b"_marti"]) -> typing.Literal["marti"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__sensor_fov) -> _WhichOneofReturnType__sensor_fov | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_sensor_fov", b"_sensor_fov"]) -> typing.Literal["sensor_fov"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_payload_variant) -> _WhichOneofReturnType_payload_variant | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["_start_epoch_lo14", b"_start_epoch_lo14"]) -> typing.Literal["start_epoch_lo14"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["payload_variant", b"payload_variant"]) -> typing.Literal["chat", "aircraft", "raw_detail", "shape", "marker", "rab", "route", "casevac", "emergency", "task", "taktalk", "taktalk_room"] | None: ...
 
-Global___TAKPacketV2: typing_extensions.TypeAlias = TAKPacketV2
+global___TAKPacketV2 = TAKPacketV2

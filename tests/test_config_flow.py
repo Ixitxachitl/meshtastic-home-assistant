@@ -1,0 +1,457 @@
+# SPDX-FileCopyrightText: 2026 James Rich
+#
+# SPDX-License-Identifier: MIT
+
+"""Config flow: manual TCP setup, duplicate gateway, connection errors and reconfigure."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+from homeassistant import config_entries
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.service_info.hassio import HassioServiceInfo
+
+from custom_components.meshtastic.api import MeshtasticApiClientCommunicationError
+from custom_components.meshtastic.config_flow import CannotConnectError, validate_input_for_connection
+from custom_components.meshtastic.const import (
+    CONF_CONNECTION_BLUETOOTH_ADDRESS,
+    CONF_CONNECTION_SERIAL_PORT,
+    CONF_CONNECTION_TCP_HOST,
+    CONF_CONNECTION_TCP_PORT,
+    CONF_CONNECTION_TYPE,
+    CONF_OPTION_FILTER_NODES,
+    CONF_OPTION_NODE,
+    CONF_OPTION_NOTIFY_PLATFORM,
+    CONF_OPTION_TCP_PROXY,
+    CONF_OPTION_WEB_CLIENT,
+    DOMAIN,
+)
+
+from .conftest import GATEWAY_KEY, GATEWAY_NUM, HOST, PEER_NUM, canonical, make_entry, make_node
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+    from pytest_homeassistant.common import MockConfigEntry
+
+NEW_HOST = "192.0.2.99"
+
+
+def _setup_entry_patch() -> Any:
+    return patch("custom_components.meshtastic.async_setup_entry", return_value=True)
+
+
+async def _start_manual_tcp(hass: HomeAssistant) -> str:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert result["type"] is FlowResultType.MENU
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "manual_tcp"})
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "manual_tcp"
+    return result["flow_id"]
+
+
+async def _discover_app(hass: HomeAssistant, **config: Any) -> config_entries.ConfigFlowResult:
+    return await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": config_entries.SOURCE_HASSIO},
+        data=HassioServiceInfo(
+            name="Mesh gateway",
+            slug="local_mesh_gateway",
+            uuid="a" * 32,
+            config=config,
+        ),
+    )
+
+
+@pytest.mark.parametrize(("config", "port"), [({}, 4403), ({"port": 4404, "host": NEW_HOST}, 4404)])
+async def test_hassio_discovery_waits_for_confirmation(
+    hass: HomeAssistant, validate_input: AsyncMock, config: dict, port: int
+) -> None:
+    result = await _discover_app(hass, **config)
+    assert result["step_id"] == "hassio_confirm"
+    assert result["description_placeholders"] == {
+        "name": "Mesh gateway",
+        "host": "local-mesh-gateway",
+        "port": str(port),
+    }
+    validate_input.assert_not_awaited()
+
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "node"
+    assert hass.config_entries.flow.async_get(result["flow_id"])["context"]["unique_id"] == str(GATEWAY_NUM)
+    validate_input.assert_awaited_once()
+    assert validate_input.await_args.args[1] == {
+        CONF_CONNECTION_TYPE: "tcp",
+        CONF_CONNECTION_TCP_HOST: "local-mesh-gateway",
+        CONF_CONNECTION_TCP_PORT: port,
+    }
+
+
+async def test_hassio_retry(hass: HomeAssistant, validate_input: AsyncMock) -> None:
+    result = await _discover_app(hass)
+    validate_input.side_effect = CannotConnectError
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "hassio_confirm"
+    assert result["errors"] == {"base": "cannot_connect"}
+
+    validate_input.side_effect = None
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "node"
+
+
+async def test_hassio_updates_existing_tcp_gateway_after_confirmation(
+    hass: HomeAssistant, entry: MockConfigEntry, validate_input: AsyncMock
+) -> None:
+    result = await _discover_app(hass, port=4404)
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == HOST
+    validate_input.assert_not_awaited()
+
+    with _setup_entry_patch():
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+        await hass.async_block_till_done()
+
+    assert result["reason"] == "already_configured"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == "local-mesh-gateway"
+    assert entry.data[CONF_CONNECTION_TCP_PORT] == 4404
+    assert hass.config_entries.async_entries(DOMAIN) == [entry]
+    assert (await _discover_app(hass, port=4404))["reason"] == "already_configured"
+    validate_input.assert_awaited_once()
+
+
+@pytest.mark.parametrize("key", [None, "b3RoZXI="])
+async def test_hassio_requires_known_key(hass: HomeAssistant, validate_input: AsyncMock, key: str | None) -> None:
+    entry = make_entry({CONF_OPTION_FILTER_NODES: [{"id": GATEWAY_NUM, "name": "Gateway", "public_key": GATEWAY_KEY}]})
+    entry.add_to_hass(hass)
+    other = make_node(GATEWAY_NUM, "Other", key)
+    validate_input.return_value = (other, {GATEWAY_NUM: other})
+
+    result = await _discover_app(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+
+    assert result["reason"] == "different_device"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == HOST
+
+
+@pytest.mark.usefixtures("validate_input")
+@pytest.mark.parametrize(
+    "connection",
+    [
+        {CONF_CONNECTION_TYPE: "serial", CONF_CONNECTION_SERIAL_PORT: "/dev/ttyACM0"},
+        {CONF_CONNECTION_TYPE: "bluetooth", CONF_CONNECTION_BLUETOOTH_ADDRESS: "AA:BB:CC:DD:EE:FF"},
+    ],
+)
+async def test_hassio_preserves_non_tcp_connection(
+    hass: HomeAssistant, entry: MockConfigEntry, connection: dict[str, str]
+) -> None:
+    hass.config_entries.async_update_entry(entry, data=connection)
+    result = await _discover_app(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+
+    assert result["reason"] == "already_configured"
+    assert entry.data == connection
+
+
+@pytest.mark.usefixtures("fake_client")
+async def test_hassio_moved_and_renumbered_unselected_gateway(hass: HomeAssistant, validate_input: AsyncMock) -> None:
+    entry = make_entry({CONF_OPTION_FILTER_NODES: [{"id": PEER_NUM, "name": "Peer"}]})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    renumbered = make_node(canonical(GATEWAY_KEY), "Gateway", GATEWAY_KEY)
+    validate_input.return_value = (renumbered, {renumbered["num"]: renumbered})
+    result = await _discover_app(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "gateway_renumbered"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == HOST
+    assert hass.config_entries.async_entries(DOMAIN) == [entry]
+
+
+async def test_hassio_duplicate_during_node_selection(hass: HomeAssistant, validate_input: AsyncMock) -> None:
+    result = await _discover_app(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "node"
+    assert (await _discover_app(hass))["reason"] == "already_in_progress"
+    assert (await _discover_app(hass, port=4404))["step_id"] == "hassio_confirm"
+    validate_input.assert_awaited_once()
+
+
+async def test_hassio_duplicate_discovery(hass: HomeAssistant, validate_input: AsyncMock) -> None:
+    result = await _discover_app(hass)
+    duplicate = await _discover_app(hass)
+    assert duplicate["reason"] == "already_in_progress"
+    hass.config_entries.flow.async_abort(result["flow_id"])
+
+    entry = make_entry()
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_CONNECTION_TCP_HOST: "local-mesh-gateway"})
+    assert (await _discover_app(hass))["reason"] == "already_configured"
+    assert (await _discover_app(hass, port=4404))["step_id"] == "hassio_confirm"
+    validate_input.assert_not_awaited()
+
+
+@pytest.mark.parametrize("port", [0, 65536, "invalid"])
+async def test_hassio_invalid_port(hass: HomeAssistant, validate_input: AsyncMock, port: int | str) -> None:
+    result = await _discover_app(hass, port=port)
+    assert result["reason"] == "invalid_discovery_port"
+    validate_input.assert_not_awaited()
+
+
+async def test_manual_tcp_flow_creates_entry_with_nodes_and_options(
+    hass: HomeAssistant, validate_input: AsyncMock
+) -> None:
+    flow_id = await _start_manual_tcp(hass)
+    connection = {CONF_CONNECTION_TCP_HOST: HOST, CONF_CONNECTION_TCP_PORT: 4403}
+
+    result = await hass.config_entries.flow.async_configure(flow_id, connection)
+    assert result["step_id"] == "node"
+    validate_input.assert_awaited_once()
+    assert validate_input.await_args.args[1] == {CONF_CONNECTION_TYPE: "tcp", **connection}
+
+    # the first pick asks for another, so the node step comes back without the picked node on offer
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_OPTION_NODE: str(PEER_NUM), "add_another_node": True}
+    )
+    assert result["step_id"] == "node"
+    assert str(PEER_NUM) not in str(result["data_schema"].schema[CONF_OPTION_NODE].config["options"])
+
+    result = await hass.config_entries.flow.async_configure(flow_id, {CONF_OPTION_NODE: str(GATEWAY_NUM)})
+    assert result["step_id"] == "notify_platform"
+    result = await hass.config_entries.flow.async_configure(flow_id, {"channels": False, "nodes": "selected"})
+    assert result["step_id"] == "web_client"
+    result = await hass.config_entries.flow.async_configure(flow_id, {"enable": False})
+    assert result["step_id"] == "tcp_proxy"
+    result = await hass.config_entries.flow.async_configure(flow_id, {"enable": False, "port": 4403})
+    assert result["step_id"] == "chat"
+
+    with _setup_entry_patch() as setup_entry:
+        result = await hass.config_entries.flow.async_configure(flow_id, {"enable": False})
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Gateway"
+    assert result["data"] == {CONF_CONNECTION_TYPE: "tcp", **connection}
+    # chat is off unless asked for; the other chat options keep their defaults
+    assert result["options"].pop("chat")["enable"] is False
+    assert result["options"] == {
+        CONF_OPTION_FILTER_NODES: [{"id": PEER_NUM, "name": "Peer"}, {"id": GATEWAY_NUM, "name": "Gateway"}],
+        CONF_OPTION_NOTIFY_PLATFORM: {"channels": False, "nodes": "selected"},
+        CONF_OPTION_WEB_CLIENT: {"enable": False},
+        CONF_OPTION_TCP_PROXY: {"enable": False, "port": 4403},
+    }
+    (entry,) = hass.config_entries.async_entries(DOMAIN)
+    assert entry.unique_id == str(GATEWAY_NUM)
+    setup_entry.assert_awaited_once()
+
+
+@pytest.mark.usefixtures("validate_input")
+async def test_duplicate_gateway_aborts_and_updates_the_connection(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    flow_id = await _start_manual_tcp(hass)
+
+    with _setup_entry_patch():
+        result = await hass.config_entries.flow.async_configure(
+            flow_id, {CONF_CONNECTION_TCP_HOST: NEW_HOST, CONF_CONNECTION_TCP_PORT: 4403}
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == NEW_HOST
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+
+
+async def test_cannot_connect_shows_the_form_again(hass: HomeAssistant, validate_input: AsyncMock) -> None:
+    validate_input.side_effect = CannotConnectError
+    flow_id = await _start_manual_tcp(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_CONNECTION_TCP_HOST: HOST, CONF_CONNECTION_TCP_PORT: 4403}
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "manual_tcp"
+    assert result["errors"] == {"base": "cannot_connect"}
+
+    validate_input.side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_CONNECTION_TCP_HOST: HOST, CONF_CONNECTION_TCP_PORT: 4403}
+    )
+    assert result["step_id"] == "node"
+
+
+async def test_unexpected_error_is_reported_as_unknown(hass: HomeAssistant, validate_input: AsyncMock) -> None:
+    validate_input.side_effect = RuntimeError
+    flow_id = await _start_manual_tcp(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_CONNECTION_TCP_HOST: HOST, CONF_CONNECTION_TCP_PORT: 4403}
+    )
+
+    assert result["errors"] == {"base": "unknown"}
+
+
+async def test_validate_input_maps_client_errors_to_cannot_connect(hass: HomeAssistant) -> None:
+    client = MagicMock()
+    client.__aenter__.side_effect = MeshtasticApiClientCommunicationError
+    with (
+        patch("custom_components.meshtastic.config_flow.MeshtasticApiClient", return_value=client),
+        pytest.raises(CannotConnectError),
+    ):
+        await validate_input_for_connection(
+            hass, {CONF_CONNECTION_TYPE: "tcp", CONF_CONNECTION_TCP_HOST: HOST, CONF_CONNECTION_TCP_PORT: 4403}
+        )
+
+
+async def _reconfigure(hass: HomeAssistant, entry: MockConfigEntry, host: str) -> Any:
+    result = await entry.start_reconfigure_flow(hass)
+    assert result["type"] is FlowResultType.MENU
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "reconfigure_tcp"})
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reconfigure_tcp"
+    with _setup_entry_patch():
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_CONNECTION_TCP_HOST: host, CONF_CONNECTION_TCP_PORT: 4403}
+        )
+        await hass.async_block_till_done()
+    return result
+
+
+async def test_reconfigure_updates_the_connection_of_the_same_gateway(
+    hass: HomeAssistant, validate_input: AsyncMock, entry: MockConfigEntry
+) -> None:
+    result = await _reconfigure(hass, entry, NEW_HOST)
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == NEW_HOST
+    assert validate_input.await_args.kwargs == {"no_nodes": True}
+
+
+async def test_reconfigure_keeps_a_gateway_that_was_renumbered_with_the_same_key(
+    hass: HomeAssistant, validate_input: AsyncMock
+) -> None:
+    entry = make_entry({CONF_OPTION_FILTER_NODES: [{"id": GATEWAY_NUM, "name": "Gateway", "public_key": GATEWAY_KEY}]})
+    entry.add_to_hass(hass)
+    renumbered = make_node(canonical(GATEWAY_KEY), "Gateway", GATEWAY_KEY)
+    validate_input.return_value = (renumbered, {renumbered["num"]: renumbered})
+
+    result = await _reconfigure(hass, entry, NEW_HOST)
+
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == NEW_HOST
+
+
+async def test_reconfigure_to_another_device_aborts_without_changes(
+    hass: HomeAssistant, validate_input: AsyncMock, entry: MockConfigEntry
+) -> None:
+    other = make_node(0x33333333, "Other", "b3RoZXI=")
+    validate_input.return_value = (other, {other["num"]: other})
+
+    result = await _reconfigure(hass, entry, NEW_HOST)
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "different_device"
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == HOST
+
+
+async def test_reconfigure_cannot_connect_shows_the_form_again(
+    hass: HomeAssistant, validate_input: AsyncMock, entry: MockConfigEntry
+) -> None:
+    validate_input.side_effect = CannotConnectError
+
+    result = await _reconfigure(hass, entry, NEW_HOST)
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
+    assert entry.data[CONF_CONNECTION_TCP_HOST] == HOST
+
+
+@pytest.mark.parametrize(
+    "user",
+    [
+        None,
+        {},
+        {"longName": "Known name"},
+        {"id": "!12345678"},
+        {"shortName": "Name"},
+        {"longName": "Known name", "id": "!12345678", "shortName": "Name"},
+    ],
+)
+async def test_partial_metadata_survives_setup_and_options_reload(
+    hass: HomeAssistant, validate_input: AsyncMock, fake_client: Any, user: dict[str, str] | None
+) -> None:
+    """Create and load a gateway, then add a peer through options with partial metadata."""
+    for node in fake_client.nodes.values():
+        if user is None:
+            node.pop("user")
+        else:
+            node["user"] = dict(user)
+    validate_input.return_value = (fake_client.nodes[GATEWAY_NUM], fake_client.nodes)
+    flow_id = await _start_manual_tcp(hass)
+    result = await hass.config_entries.flow.async_configure(
+        flow_id, {CONF_CONNECTION_TCP_HOST: HOST, CONF_CONNECTION_TCP_PORT: 4403}
+    )
+    assert result["step_id"] == "node"
+    selector_options = result["data_schema"].schema[CONF_OPTION_NODE].config["options"]
+    name = (user or {}).get("longName") or "Unknown"
+    user_id = (user or {}).get("id") or GATEWAY_NUM
+    assert {"value": str(GATEWAY_NUM), "label": f"{name} ({user_id})"} in selector_options
+    result = await hass.config_entries.flow.async_configure(flow_id, {CONF_OPTION_NODE: str(GATEWAY_NUM)})
+    assert result["step_id"] == "notify_platform"
+    await hass.config_entries.flow.async_configure(flow_id, {"channels": False, "nodes": "selected"})
+    await hass.config_entries.flow.async_configure(flow_id, {"enable": False})
+    result = await hass.config_entries.flow.async_configure(flow_id, {"enable": False, "port": 4403})
+    assert result["step_id"] == "chat"
+    result = await hass.config_entries.flow.async_configure(flow_id, {"enable": False})
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    expected_name = (user or {}).get("longName") or str(GATEWAY_NUM)
+    assert result["title"] == expected_name
+    (entry,) = hass.config_entries.async_entries(DOMAIN)
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.options[CONF_OPTION_FILTER_NODES] == [{"id": GATEWAY_NUM, "name": expected_name}]
+    gateway = dr.async_get(hass).async_get_device_by_identifier((DOMAIN, str(GATEWAY_NUM)), entry.entry_id)
+    registry = er.async_get(hass)
+    gateway_entity_id = registry.async_get_entity_id(DOMAIN, DOMAIN, f"{entry.entry_id}_gateway_{GATEWAY_NUM}")
+    assert gateway_entity_id is not None
+    assert hass.states.get(gateway_entity_id) is not None
+    assert registry.async_get_entity_id("notify", DOMAIN, f"meshtastic_node_{GATEWAY_NUM}") is not None
+    assert gateway.name == expected_name
+    assert gateway.serial_number == ((user or {}).get("id") or f"!{GATEWAY_NUM:08x}")
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] is FlowResultType.FORM
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {
+            CONF_OPTION_FILTER_NODES: [str(GATEWAY_NUM)],
+            CONF_OPTION_NODE: str(PEER_NUM),
+            CONF_OPTION_NOTIFY_PLATFORM: dict(entry.options[CONF_OPTION_NOTIFY_PLATFORM]),
+            CONF_OPTION_WEB_CLIENT: dict(entry.options[CONF_OPTION_WEB_CLIENT]),
+            CONF_OPTION_TCP_PROXY: dict(entry.options[CONF_OPTION_TCP_PROXY]),
+            "chat": dict(entry.options["chat"]),
+        },
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.state is ConfigEntryState.LOADED
+    peer_name = (user or {}).get("longName") or str(PEER_NUM)
+    assert entry.options[CONF_OPTION_FILTER_NODES] == [
+        {"id": GATEWAY_NUM, "name": expected_name},
+        {"id": PEER_NUM, "name": peer_name},
+    ]
+    peer = dr.async_get(hass).async_get_device_by_identifier((DOMAIN, str(PEER_NUM)), entry.entry_id)
+    assert peer.name == peer_name
+    assert peer.serial_number == ((user or {}).get("id") or f"!{PEER_NUM:08x}")
+    assert peer.via_device_id == gateway.id
+    assert registry.async_get_entity_id("notify", DOMAIN, f"meshtastic_node_{PEER_NUM}") is not None
